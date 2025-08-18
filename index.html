@@ -104,3 +104,466 @@
     cookie_flags: 'max-age=7200;secure;samesite=none'
   });
 </script>
+</head>
+<body>
+    <!-- Skip to Content for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+<!-- Header -->
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="/assets/images/logos/logo-primary.svg" alt="Wplace Color Converter" class="logo" width="180" height="60">
+                <div class="tagline">AI-Powered Pixel Art Conversion</div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#community" class="nav-link">Community</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main id="main-content" class="main-content" role="main">
+    <!-- Hero Section -->
+    <section class="hero-section" aria-label="Introduction">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Convert Images to <span class="highlight">Wplace Pixel Art</span> with AI
+                    </h1>
+                    <p class="hero-description">
+                        Free, privacy-first tool for converting images to Wplace-compatible pixel art. 
+                        Features AI optimization, batch processing, and real-time preview. 
+                        Made by community fans with ❤️
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature-tag">🤖 AI Optimization</div>
+                        <div class="feature-tag">🔄 Batch Processing</div>
+                        <div class="feature-tag">🔒 Privacy First</div>
+                        <div class="feature-tag">🆓 Completely Free</div>
+                    </div>
+                    <div class="cta-buttons">
+                        <button class="cta-primary" onclick="scrollToConverter()">
+                            Start Converting
+                        </button>
+                        <a href="#how-it-works" class="cta-secondary">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="conversion-demo">
+                        <div class="demo-step">
+                            <div class="demo-image original">🖼️</div>
+                            <div class="demo-arrow">→</div>
+                            <div class="demo-image converted">🎮</div>
+                        </div>
+                        <div class="demo-caption">Original → Pixel Art</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Converter Application -->
+    <section class="converter-section" id="converter" aria-label="Image converter tool">
+        <div class="app-container" role="application" aria-label="Wplace Color Converter">
+            <!-- Left Panel: Upload & Controls -->
+            <div class="left-panel panel" role="region" aria-label="Upload and controls">
+                <div class="panel-header">
+                    <h2 class="panel-title">🎨 Image Converter</h2>
+                    <div class="mode-selector" role="radiogroup" aria-label="Conversion mode">
+                        <button class="mode-btn active" data-mode="single" role="radio" aria-checked="true">
+                            Single Image
+                        </button>
+                        <button class="mode-btn" data-mode="batch" role="radio" aria-checked="false">
+                            Batch Process
+                        </button>
+                        <button class="mode-btn" data-mode="ai" role="radio" aria-checked="false">
+                            AI Optimize
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <!-- Upload Zone -->
+                    <div class="upload-zone" id="uploadZone" role="button" tabindex="0" 
+                         aria-label="Upload images by clicking or dragging files here">
+                        <div class="upload-content">
+                            <div class="upload-icon">📤</div>
+                            <h3 class="upload-title">Drop your images here</h3>
+                            <p class="upload-subtitle">or click to browse files</p>
+                            <div class="upload-info">
+                                <span>PNG, JPG, GIF, SVG • Up to 50MB</span>
+                            </div>
+                            <button class="upload-button">Choose Files</button>
+                        </div>
+                        <input type="file" id="fileInput" multiple accept="image/*" class="file-input" 
+                               aria-label="Select image files">
+                    </div>
+                    
+                    <!-- Control Panel -->
+                    <div class="controls-panel" role="group" aria-label="Conversion settings">
+                        <div class="control-group">
+                            <label for="pixelSize" class="control-label">Pixel Size</label>
+                            <div class="range-control">
+                                <input type="range" id="pixelSize" class="range-input" 
+                                       min="1" max="128" value="8" step="1"
+                                       aria-describedby="pixelSizeValue">
+                                <span id="pixelSizeValue" class="range-value">8px</span>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="scalingMethod" class="control-label">Scaling Method</label>
+                            <select id="scalingMethod" class="select-control" aria-describedby="scalingMethodHelp">
+                                <option value="nearest">Nearest Neighbor (Crisp)</option>
+                                <option value="bilinear">Bilinear (Smooth)</option>
+                                <option value="lanczos">Lanczos (High Quality)</option>
+                            </select>
+                            <div id="scalingMethodHelp" class="control-help">
+                                Choose how images are resized before pixelization
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="dithering" class="control-label">Dithering</label>
+                            <div class="toggle-control">
+                                <input type="checkbox" id="dithering" class="toggle-input" 
+                                       aria-describedby="ditheringHelp">
+                                <span class="toggle-slider" aria-hidden="true"></span>
+                            </div>
+                            <div id="ditheringHelp" class="control-help">
+                                Improves color transitions and detail preservation
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <button class="ai-optimize-btn" id="aiOptimizeBtn" 
+                                    aria-describedby="aiOptimizeHelp">
+                                🤖 AI Optimize Settings
+                            </button>
+                            <div id="aiOptimizeHelp" class="control-help">
+                                Let AI suggest optimal settings for quality vs cost
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Center Panel: Preview -->
+            <div class="center-panel panel" role="region" aria-label="Image preview">
+                <div class="panel-header">
+                    <h2 class="panel-title">👁️ Live Preview</h2>
+                    <div class="preview-tools" role="toolbar" aria-label="Preview tools">
+                        <button class="tool-btn" id="zoomIn" aria-label="Zoom in">🔍+</button>
+                        <button class="tool-btn" id="zoomOut" aria-label="Zoom out">🔍-</button>
+                        <button class="tool-btn" id="fitToScreen" aria-label="Fit to screen">⛶</button>
+                        <button class="tool-btn" id="toggleGrid" aria-label="Toggle grid">⊞</button>
+                    </div>
+                </div>
+                <div class="preview-container" role="img" aria-label="Converted image preview">
+                    <div class="preview-placeholder">
+                        <div class="placeholder-icon">🎨</div>
+                        <p class="placeholder-text">Upload an image to see the preview</p>
+                    </div>
+                    <canvas id="previewCanvas" class="preview-canvas hidden" 
+                            aria-label="Pixel art preview"></canvas>
+                    <div class="hover-info hidden" id="hoverInfo" role="tooltip">
+                        <div class="info-line">
+                            <span class="pixel-coord">X: 0, Y: 0</span>
+                        </div>
+                        <div class="info-line">
+                            <span class="pixel-color">#000000</span>
+                        </div>
+                        <div class="info-line">
+                            <span class="color-cost">Free</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel: Statistics & Palette -->
+            <div class="right-panel panel" role="region" aria-label="Statistics and color palette">
+                <!-- Statistics -->
+                <div class="stats-section">
+                    <div class="panel-header">
+                        <h2 class="panel-title">📊 Statistics</h2>
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats-grid" role="group" aria-label="Conversion statistics">
+                            <div class="stat-card">
+                                <span class="stat-label">Grid Size</span>
+                                <span class="stat-value" id="gridSize" aria-live="polite">0 × 0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Total Pixels</span>
+                                <span class="stat-value" id="totalPixels" aria-live="polite">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Colors Used</span>
+                                <span class="stat-value" id="colorsUsed" aria-live="polite">0/64</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Est. Cost</span>
+                                <span class="stat-value" id="estimatedCost" aria-live="polite">0 droplets</span>
+                            </div>
+                        </div>
+                        
+                        <div class="cost-breakdown" role="group" aria-label="Cost breakdown">
+                            <h3 class="breakdown-title">💰 Cost Breakdown</h3>
+                            <div class="cost-item">
+                                <span>Free Colors:</span>
+                                <span class="cost-free" id="freeCost" aria-live="polite">0 pixels</span>
+                            </div>
+                            <div class="cost-item">
+                                <span>Premium Colors:</span>
+                                <span class="cost-premium" id="premiumCost" aria-live="polite">0 pixels</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Color Palette -->
+                <div class="palette-section">
+                    <div class="panel-header">
+                        <h2 class="panel-title">🎨 Wplace Palette</h2>
+                        <div class="palette-filters" role="group" aria-label="Color filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="free">Free</button>
+                            <button class="filter-btn" data-filter="premium">Premium</button>
+                            <button class="filter-btn" data-filter="used">Used</button>
+                        </div>
+                    </div>
+                    <div class="palette-content">
+                        <div class="color-grid" id="colorPalette" role="grid" 
+                             aria-label="Wplace color palette">
+                            <!-- Colors will be generated by JavaScript -->
+                        </div>
+                        
+                        <div class="selected-color-info" role="group" aria-label="Selected color information">
+                            <div class="color-preview" id="selectedColorPreview" 
+                                 aria-label="Selected color preview"></div>
+                            <div class="color-details">
+                                <div class="color-hex" id="selectedColorHex">#000000</div>
+                                <div class="color-type" id="selectedColorType">Free</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Export Panel -->
+                <div class="export-section">
+                    <div class="panel-header">
+                        <h2 class="panel-title">💾 Export</h2>
+                    </div>
+                    <div class="export-content">
+                        <div class="export-buttons" role="group" aria-label="Export options">
+                            <button class="export-btn primary" id="downloadBtn" 
+                                    aria-describedby="downloadHelp">
+                                📥 Download PNG
+                            </button>
+                            <button class="export-btn" id="copyBtn" 
+                                    aria-describedby="copyHelp">
+                                📋 Copy to Clipboard
+                            </button>
+                            <button class="export-btn" id="shareBtn" 
+                                    aria-describedby="shareHelp">
+                                🔗 Share Link
+                            </button>
+                        </div>
+                        
+                        <div class="export-options" role="group" aria-label="Export settings">
+                            <label class="export-option">
+                                <input type="checkbox" id="includeGrid">
+                                Include Grid Lines
+                            </label>
+                            <label class="export-option">
+                                <input type="checkbox" id="includeStats">
+                                Include Statistics
+                            </label>
+                            <label class="export-option">
+                                <input type="checkbox" id="includeWatermark">
+                                Include Watermark
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features-section" id="features" aria-label="Key features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-subtitle">Everything you need for professional pixel art conversion</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI Optimization</h3>
+                    <p class="feature-description">
+                        Intelligent cost analysis and parameter suggestions for optimal quality vs cost balance
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3 class="feature-title">Batch Processing</h3>
+                    <p class="feature-description">
+                        Process multiple images simultaneously with unified settings and progress tracking
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Privacy First</h3>
+                    <p class="feature-description">
+                        All processing happens locally in your browser. No uploads, no data collection
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">
+                        WebGL acceleration and Web Workers for smooth, responsive processing
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Pixel Perfect</h3>
+                    <p class="feature-description">
+                        Professional algorithms ensure accurate color matching to Wplace's 64-color palette
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Mobile Ready</h3>
+                    <p class="feature-description">
+                        Responsive design works perfectly on desktop, tablet, and mobile devices
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-content">
+            <!-- Disclaimer Notice -->
+            <div class="disclaimer-notice">
+                <div class="disclaimer-icon">⚠️</div>
+                <div class="disclaimer-text">
+                    <p><strong>Community Project Disclaimer</strong></p>
+                    <p>This tool is made by Wplace community fans and has <strong>no affiliation</strong> with Wplace.live official. For educational and entertainment purposes only.</p>
+                    <p><strong>Made with ❤️ by Wplace Community Fans</strong></p>
+                </div>
+            </div>
+            
+            <!-- Footer Links -->
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="/disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#github" aria-label="GitHub Repository">GitHub</a></li>
+                        <li><a href="#discord" aria-label="Discord Community">Discord</a></li>
+                        <li><a href="#reddit" aria-label="Reddit Discussion">Reddit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#tutorial">Tutorial</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="https://wplace.live/" target="_blank" rel="noopener">Official Wplace</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer Meta -->
+            <div class="footer-meta">
+                <p>&copy; 2024 Wplace Color Converter Community Project</p>
+                <p>Open Source • Privacy First • Community Driven</p>
+                <div class="footer-badges">
+                    <span class="badge">GDPR Compliant</span>
+                    <span class="badge">CCPA Compliant</span>
+                    <span class="badge">Open Source</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- AI Optimization Modal -->
+<div class="modal hidden" id="aiModal" role="dialog" aria-labelledby="aiModalTitle" aria-hidden="true">
+    <div class="modal-backdrop" aria-hidden="true"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="aiModalTitle" class="modal-title">🤖 AI Cost Optimization</h3>
+            <button class="close-btn" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="ai-optimization">
+                <div class="optimization-progress" id="optimizationProgress">
+                    <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">Analyzing image...</div>
+                </div>
+                
+                <div class="optimization-results hidden" id="optimizationResults">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Indicator -->
+<div class="loading-overlay hidden" id="loadingOverlay" role="status" aria-label="Loading">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Processing...</div>
+</div>
+
+<!-- Notification Container -->
+<div class="notification-container" id="notificationContainer" aria-live="polite"></div>
+
+<!-- Scripts -->
+<script src="/assets/js/app.js" defer></script>
+
+<!-- Service Worker Registration -->
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => console.log('SW registered:', registration))
+                .catch(error => console.log('SW registration failed:', error));
+        });
+    }
+</script>
