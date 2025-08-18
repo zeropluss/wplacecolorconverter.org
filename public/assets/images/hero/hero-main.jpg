@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hero Image Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        canvas { border: 2px solid #ddd; margin: 20px 0; background: white; border-radius: 10px; }
+        button { padding: 15px 30px; margin: 10px; background: #6366f1; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #4f46e5; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { color: #333; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Wplace Color Converter - Image Generator</h1>
+        
+        <h3>Hero Image (1200x600)</h3>
+        <canvas id="heroCanvas" width="1200" height="600"></canvas>
+        <br>
+        <button onclick="downloadCanvas('heroCanvas', 'hero-main.jpg')">📥 Download Hero Image</button>
+        <button onclick="generateNewHero()">🔄 Generate New Version</button>
+        
+        <h3>Preview</h3>
+        <div style="max-width: 600px;">
+            <canvas id="previewCanvas" width="600" height="300"></canvas>
+        </div>
+    </div>
+
+    <script>
+        function createHeroImage() {
+            const canvas = document.getElementById('heroCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 清除画布
+            ctx.clearRect(0, 0, 1200, 600);
+            
+            // 创建渐变背景
+            const gradient = ctx.createLinearGradient(0, 0, 1200, 600);
+            gradient.addColorStop(0, '#6366f1');
+            gradient.addColorStop(0.3, '#8b5cf6');
+            gradient.addColorStop(0.7, '#f59e0b');
+            gradient.addColorStop(1, '#f97316');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 1200, 600);
+            
+            // 添加装饰性网格图案
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < 1200; x += 40) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, 600);
+                ctx.stroke();
+            }
+            for (let y = 0; y < 600; y += 40) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(1200, y);
+                ctx.stroke();
+            }
+            
+            // 左侧：原始图像示例
+            drawOriginalImage(ctx, 80, 100, 300, 200);
+            
+            // 中间：转换箭头
+            drawConversionArrow(ctx, 450, 200);
+            
+            // 右侧：像素艺术示例
+            drawPixelArt(ctx, 650, 100, 300, 200);
+            
+            // 底部文字
+            drawBottomText(ctx);
+            
+            // 顶部标题
+            drawTopTitle(ctx);
+            
+            // 创建预览版本
+            createPreview();
+        }
+        
+        function drawOriginalImage(ctx, x, y, width, height) {
+            // 模拟照片背景
+            const photoGradient = ctx.createRadialGradient(x + width/2, y + height/2, 0, x + width/2, y + height/2, width/2);
+            photoGradient.addColorStop(0, '#87ceeb');
+            photoGradient.addColorStop(0.5, '#4682b4');
+            photoGradient.addColorStop(1, '#2f4f4f');
+            
+            ctx.fillStyle = photoGradient;
+            ctx.fillRect(x, y, width, height);
+            
+            // 添加"照片"细节
+            // 山的轮廓
+            ctx.fillStyle = 'rgba(34, 139, 34, 0.8)';
+            ctx.beginPath();
+            ctx.moveTo(x, y + height);
+            ctx.lineTo(x + 50, y + height - 80);
+            ctx.lineTo(x + 120, y + height - 60);
+            ctx.lineTo(x + 180, y + height - 100);
+            ctx.lineTo(x + 250, y + height - 40);
+            ctx.lineTo(x + width, y + height - 20);
+            ctx.lineTo(x + width, y + height);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 太阳
+            ctx.fillStyle = 'rgba(255, 255, 0, 0.8)';
+            ctx.beginPath();
+            ctx.arc(x + width - 60, y + 40, 25, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 边框
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(x, y, width, height);
+            
+            // 标签
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRect(x, y + height - 40, width, 40);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Original Photo', x + width/2, y + height - 15);
+        }
+        
+        function drawPixelArt(ctx, x, y, width, height) {
+            const pixelSize = 20;
+            const cols = width / pixelSize;
+            const rows = height / pixelSize;
+            
+            // 像素艺术颜色
+            const colors = [
+                '#87ceeb', '#4682b4', '#2f4f4f', // 天空色调
+                '#228b22', '#32cd32', '#90ee90', // 绿色调
+                '#ffff00', '#ffd700', '#fff8dc'  // 黄色调
+            ];
+            
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const pixelX = x + col * pixelSize;
+                    const pixelY = y + row * pixelSize;
+                    
+                    // 根据位置选择颜色（模拟风景）
+                    let colorIndex;
+                    if (row < rows * 0.6) {
+                        colorIndex = Math.floor(Math.random() * 3); // 天空色
+                    } else if (row < rows * 0.8) {
+                        colorIndex = 3 + Math.floor(Math.random() * 3); // 绿色
+                    } else {
+                        colorIndex = 6 + Math.floor(Math.random() * 3); // 黄色
+                    }
+                    
+                    // 添加一些随机性
+                    if (Math.random() > 0.7) {
+                        colorIndex = Math.floor(Math.random() * colors.length);
+                    }
+                    
+                    ctx.fillStyle = colors[colorIndex];
+                    ctx.fillRect(pixelX, pixelY, pixelSize - 1, pixelSize - 1);
+                }
+            }
+            
+            // 边框
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(x, y, width, height);
+            
+            // 标签
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRe
