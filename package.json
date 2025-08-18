@@ -1,0 +1,59 @@
+{
+  "name": "wplace-color-converter",
+  "version": "1.0.0",
+  "description": "Free online Wplace pixel art conversion tool with AI optimization and batch processing",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "npx http-server public -p 3000 -c-1",
+    "build": "node build-tools/build.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix",
+    "format": "prettier --write \"src/**/*.{js,css,html}\"",
+    "deploy": "node build-tools/deploy.js"
+  },
+  "keywords": [
+    "wplace",
+    "pixel-art",
+    "image-converter",
+    "ai-optimization",
+    "batch-processing",
+    "free-tool"
+  ],
+  "author": "Wplace Community Fans",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wplace-community/color-converter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wplace-community/color-converter/issues"
+  },
+  "homepage": "https://wplacecolorconverter.org",
+  "devDependencies": {
+    "eslint": "^8.45.0",
+    "prettier": "^3.0.0",
+    "jest": "^29.6.0",
+    "http-server": "^14.1.1",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0",
+    "css-loader": "^6.8.1",
+    "mini-css-extract-plugin": "^2.7.6",
+    "html-webpack-plugin": "^5.5.3",
+    "terser-webpack-plugin": "^5.3.9"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "Chrome >= 80",
+    "Firefox >= 75",
+    "Safari >= 13",
+    "Edge >= 80"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
