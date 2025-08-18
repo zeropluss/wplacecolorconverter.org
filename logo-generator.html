@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Wplace Logo & Icon Generator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        canvas {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin: 15px 0;
+            display: block;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .download-all {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            font-size: 18px;
+            padding: 16px 32px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .instructions {
+            background: #f0f9ff;
+            border: 2px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .file-path {
+            background: #f3f4f6;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        h2 {
+            color: #1e293b;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 Wplace Color Converter - Complete Visual Assets</h1>
+    
+    <div class="instructions">
+        <h3>📋 使用指南：</h3>
+        <ol>
+            <li><strong>点击各个Download按钮</strong>下载对应图片</li>
+            <li><strong>将文件上传到GitHub</strong>对应的目录路径</li>
+            <li><strong>更新HTML引用</strong>确保正确显示</li>
+            <li><strong>启用GitHub Pages</strong>查看效果</li>
+        </ol>
+    </div>
+    
+    <div class="grid">
+        <!-- Primary Logo -->
+        <div class="card">
+            <h2>🏷️ Primary Logo (180x60)</h2>
+            <canvas id="primaryLogo" width="180" height="60"></canvas>
+            <button onclick="downloadCanvas('primaryLogo', 'logo-primary.png')">📥 Download Logo</button>
+            <div class="file-path">📁 public/assets/images/logos/logo-primary.png</div>
+        </div>
+        
+        <!-- Favicon 32x32 -->
+        <div class="card">
+            <h2>🔖 Favicon (32x32)</h2>
+            <canvas id="favicon32" width="32" height="32"></canvas>
+            <button onclick="downloadCanvas('favicon32', 'favicon-32x32.png')">📥 Download Favicon</button>
+            <div class="file-path">📁 public/assets/images/icons/favicon-32x32.png</div>
+        </div>
+        
+        <!-- Apple Touch Icon -->
+        <div class="card">
+            <h2>📱 Apple Touch Icon (180x180)</h2>
+            <canvas id="appleIcon" width="180" height="180"></canvas>
+            <button onclick="downloadCanvas('appleIcon', 'apple-touch-icon.png')">📥 Download Apple Icon</button>
+            <div class="file-path">📁 public/assets/images/icons/apple-touch-icon.png</div>
+        </div>
+    </div>
+    
+    <!-- Hero Image -->
+    <div class="card">
+        <h2>🖼️ Hero Banner (1200x600)</h2>
+        <canvas id="heroImage" width="1200" height="600" style="max-width: 100%; height: auto;"></canvas>
+        <button onclick="downloadCanvas('heroImage', 'hero-main.jpg')">📥 Download Hero Image</button>
+        <button onclick="regenerateHero()">🔄 Regenerate</button>
+        <div class="file-path">📁 public/assets/images/hero/hero-main.jpg</div>
+    </div>
+    
+    <!-- Additional Icons -->
+    <div class="grid">
+        <div class="card">
+            <h2>🌐 Favicon ICO (16x16)</h2>
+            <canvas id="favicon16" width="16" height="16"></canvas>
+            <button onclick="downloadCanvas('favicon16', 'favicon-16x16.png')">📥 Download 16x16</button>
+            <div class="file-path">📁 public/favicon.ico (convert from PNG)</div>
+        </div>
+        
+        <div class="card">
+            <h2>🎯 App Icon Large (512x512)</h2>
+            <canvas id="appIcon512" width="512" height="512"></canvas>
+            <button onclick="downloadCanvas('appIcon512', 'icon-512x512.png')">📥 Download Large Icon</button>
+            <div class="file-path">📁 public/assets/images/icons/icon-512x512.png</div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin: 40px 0;">
+        <button class="download-all" onclick="downloadAll()">📦 Download All Assets</button>
+    </div>
+
+    <script>
+        // 创建Primary Logo
+        function createPrimaryLogo() {
+            const canvas = document.getElementById('primaryLogo');
+            const ctx = canvas.getContext('2d');
+            
+            // 清除画布
+            ctx.clearRect(0, 0, 180, 60);
+            
+            // 创建渐变背景
+            const gradient = ctx.createLinearGradient(0, 0, 180, 60);
+            gradient.addColorStop(0, '#6366f1');
+            gradient.addColorStop(1, '#4f46e5');
+            
+            // 绘制圆角背景
+            ctx.fillStyle = gradient;
+            drawRoundedRect(ctx, 0, 0, 180, 60, 12);
+            
+            // 添加阴影效果
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetY = 3;
+            
+            // 绘制像素网格图标
+            ctx.shadowColor = 'transparent';
+            drawPixelGrid(ctx, 15, 15, 6, 3, 3);
+            
+            // 绘制转换箭头
+            drawArrow(ctx, 42, 30);
+            
+            // 添加品牌文字
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px Arial';
+            ctx.fillText('WPLACE', 70, 23);
+            
+            ctx.font = '8px Arial';
+            ctx.globalAlpha = 0.9;
+            ctx.fillText('COLOR CONVERTER', 70, 36);
+            
+            ctx.font = '6px Arial';
+            ctx.globalAlpha = 0.7;
+            ctx.fillText('Community Made', 70, 48);
+            
+            ctx.globalAlpha = 1;
+        }
+        
+        // 创建Favicon 32x32
+        function createFavicon32() {
+            const canvas = document.getElementById('favicon32');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, 32, 32);
+            
+            // 背景
+            const gradient = ctx.createLinearGradient(0, 0, 32, 32);
+            gradient.addColorStop(0, '#6366f1');
+            gradient.addColorStop(1, '#4f46e5');
+            
+            ctx.fillStyle = gradient;
+            drawRoundedRect(ctx, 0, 0, 32, 32, 6);
+            
+            // 像素网格
+            drawPixelGrid(ctx, 6, 6, 4, 4, 4);
+            
+            // 中央高亮
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(16, 16, 3, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        // 创建Apple Touch Icon
+        function createAppleIcon() {
+            const canvas = document.getElementById('appleIcon');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, 180, 180);
+            
+            // 渐变背景
+            const gradient = ctx.createRadialGradient(90, 90, 0, 90, 90, 90);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            ctx.fillStyle = gradient;
+            drawRoundedRect(ctx, 0, 0, 180, 180, 20);
+            
+            // 大网格
+            drawPixelGrid(ctx, 30, 30, 20, 6, 6);
+            
+            // 中央W字母
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('W', 90, 105);
+            ctx.textAlign = 'left';
+        }
+        
+        // 创建Hero图片
+        function createHeroImage() {
+            const canvas = document.getElementById('heroImage');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, 1200, 600);
+            
+            // 渐变背景
+            const gradient = ctx.createLinearGradient(0, 0, 1200, 600);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(0.3, '#764ba2');
+            gradient.addColorStop(0.7, '#f093fb');
+            gradient.addColorStop(1, '#f59e0b');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 1200, 600);
+            
+            // 装饰网格
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < 1200; x += 60) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, 600);
+                ctx.stroke();
+            }
+            for (let y = 0; y < 600; y += 60) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(1200, y);
+                ctx.stroke();
+            }
+            
+            // 左侧：原始图像示例
+            drawSamplePhoto(ctx, 150, 150, 280, 180);
+            
+            // 中间：转换箭头
+            drawLargeArrow(ctx, 500, 240);
+            
+            // 右侧：像素艺术示例
+            drawPixelArtExample(ctx, 650, 150, 280, 180);
+            
+            // 顶部标题
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 42px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('WPLACE COLOR CONVERTER', 600, 80);
+            
+            ctx.font = '18px Arial';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.fillText('Transform Any Image into Pixel Art', 600, 110);
+            
+            // 底部特性
+            ctx.font = 'bold 36px Arial';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('Free • AI-Powered • Privacy-First', 600, 450);
+            
+            const features = ['🤖 AI Optimization', '🔄 Batch Processing', '🔒 Local Processing'];
+            ctx.font = '20px Arial';
+            features.forEach((feature, index) => {
+                ctx.fillText(feature, 250 + index * 250, 500);
+            });
+            
+            ctx.textAlign = 'left';
+        }
+        
+        // 创建16x16 Favicon
+        function createFavicon16() {
+            const canvas = document.getElementById('favicon16');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, 16, 16);
+            
+            // 简化版背景
+            ctx.fillStyle = '#6366f1';
+            ctx.fillRect(0, 0, 16, 16);
+            
+            // 简化的像素图案
+            const colors = ['#ffffff', '#f59e0b'];
+            for (let y = 0; y < 3; y++) {
+                for (let x = 0; x < 3; x++) {
+                    ctx.fillStyle = colors[(x + y) % 2];
+                    ctx.fillRect(2 + x * 4, 2 + y * 4, 3, 3);
+                }
+            }
+        }
+        
+        // 创建512x512大图标
+        function createAppIcon512() {
+            const canvas = document.getElementById('appIcon512');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, 512, 512);
+            
+            // 大尺寸渐变
+            const gradient = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            ctx.fillStyle = gradient;
+            drawRoundedRect(ctx, 0, 0, 512, 512, 60);
+            
+            // 详细像素网格
+            drawPixelGrid(ctx, 80, 80, 50, 8, 8);
+            
+            // 大W字母
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 180px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('W', 256, 300);
+            ctx.textAlign = 'left';
+        }
+        
+        // 辅助函数
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            ctx.fill();
+        }
+        
+        function drawPixelGrid(ctx, startX, startY, pixelSize, cols, rows) {
+            const colors = ['#ffffff', '#f59e0b'];
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const x = startX + col * (pixelSize + 1);
+                    const y = startY + row * (pixelSize + 1);
+                    ctx.fillStyle = colors[(row + col) % 2];
+                    ctx.fillRect(x, y, pixelSize, pixelSize);
+                }
+            }
+        }
+        
+        function drawArrow(ctx, x, y) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + 15, y);
+            ctx.moveTo(x + 12, y - 3);
+            ctx.lineTo(x + 15, y);
+            ctx.lineTo(x + 12, y + 3);
+            ctx.stroke();
+        }
+        
+        function drawLargeArrow(ctx, x, y) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.moveTo(x, y - 30);
+            ctx.lineTo(x + 100, y - 30);
+            ctx.lineTo(x + 100, y - 50);
+            ctx.lineTo(x + 150, y);
+            ctx.lineTo(x + 100, y + 50);
+            ctx.lineTo(x + 100, y + 30);
+            ctx.lineTo(x, y + 30);
+            ctx.closePath();
+            ctx.fill();
+        }
+        
+        function drawSamplePhoto(ctx, x, y, w, h) {
+            // 模拟照片
+            const photoGrad = ctx.createLinearGradient(x, y, x, y + h);
+            photoGrad.addColorStop(0, '#87CEEB');
+            photoGrad.addColorStop(0.7, '#4682B4');
+            photoGrad.addColorStop(1, '#2F4F4F');
+            
+            ctx.fillStyle = photoGrad;
+            ctx.fillRect(x, y, w, h);
+            
+            // 山景
+            ctx.fillStyle = '#228B22';
+            ctx.beginPath();
+            ctx.moveTo(x, y + h);
+            ctx.lineTo(x + 70, y + h - 60);
+            ctx.lineTo(x + 140, y + h - 80);
+            ctx.lineTo(x + 210, y + h - 40);
+            ctx.lineTo(x + w, y + h - 20);
+            ctx.lineTo(x + w, y + h);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 太阳
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(x + w - 50, y + 40, 25, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(x, y, w, h);
+        }
+        
+        function drawPixelArtExample(ctx, x, y, w, h) {
+            const pixelSize = 14;
+            const colors = ['#87CEEB', '#4682B4', '#2F4F4F', '#228B22', '#FFD700'];
+            
+            for (let row = 0; row < Math.floor(h / pixelSize); row++) {
+                for (let col = 0; col < Math.floor(w / pixelSize); col++) {
+                    const px = x + col * pixelSize;
+                    const py = y + row * pixelSize;
+                    
+                    let colorIndex;
+                    if (row < 8) colorIndex = Math.floor(Math.random() * 3); // 天空
+                    else if (row < 12) colorIndex = 3; // 山
+                    else colorIndex = 4; // 太阳区域
+                    
+                    ctx.fillStyle = colors[colorIndex];
+                    ctx.fillRect(px, py, pixelSize - 1, pixelSize - 1);
+                }
+            }
+            
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(x, y, w, h);
+        }
+        
+        function regenerateHero() {
+            createHeroImage();
+        }
+        
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            
+            if (filename.endsWith('.jpg')) {
+                // 为JPG添加白色背景
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = canvas.width;
+                tempCanvas.height = canvas.height;
+                const tempCtx = tempCanvas.getContext('2d');
+                
+                tempCtx.fillStyle = '#ffffff';
+                tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+                tempCtx.drawImage(canvas, 0, 0);
+                
+                link.href = tempCanvas.toDataURL('image/jpeg', 0.9);
+            } else {
+                link.href = canvas.toDataURL('image/png');
+            }
+            
+            link.download = filename;
+            link.click();
+        }
+        
+        function downloadAll() {
+            const downloads = [
+                ['primaryLogo', 'logo-primary.png'],
+                ['favicon32', 'favicon-32x32.png'],
+                ['appleIcon', 'apple-touch-icon.png'],
+                ['heroImage', 'hero-main.jpg'],
+                ['favicon16', 'favicon-16x16.png'],
+                ['appIcon512', 'icon-512x512.png']
+            ];
+            
+            downloads.forEach(([canvasId, filename], index) => {
+                setTimeout(() => downloadCanvas(canvasId, filename), index * 500);
+            });
+            
+            alert('🎉 所有图片将依次下载！请等待完成后上传到GitHub对应目录。');
+        }
+        
+        // 初始化所有图片
+        window.onload = function() {
+            createPrimaryLogo();
+            createFavicon32();
+            createAppleIcon();
+            createHeroImage();
+            createFavicon16();
+            createAppIcon512();
+        };
+    </script>
+</body>
+</html>
