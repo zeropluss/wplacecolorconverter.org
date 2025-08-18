@@ -1,0 +1,77 @@
+{
+  "name": "Wplace Color Converter",
+  "short_name": "WConverter",
+  "description": "Free online Wplace pixel art conversion tool with AI optimization",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "categories": ["graphics", "productivity", "utilities"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/assets/images/icons/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/icons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/images/screenshots/desktop-1280x720.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Wplace Color Converter Desktop View"
+    },
+    {
+      "src": "/assets/images/screenshots/mobile-375x667.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Wplace Color Converter Mobile View"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Convert",
+      "short_name": "Convert",
+      "description": "Quickly convert an image to pixel art",
+      "url": "/?mode=quick",
+      "icons": [
+        {
+          "src": "/assets/images/icons/shortcut-convert.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Batch Process",
+      "short_name": "Batch",
+      "description": "Process multiple images at once",
+      "url": "/?mode=batch",
+      "icons": [
+        {
+          "src": "/assets/images/icons/shortcut-batch.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
