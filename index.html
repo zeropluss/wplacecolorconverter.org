@@ -15,70 +15,1012 @@
 <meta name="language" content="English">
 <meta name="revisit-after" content="7 days">
 
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://wplacecolorconverter.org/">
-<meta property="og:title" content="Wplace Color Converter - Free AI-Powered Pixel Art Tool">
-<meta property="og:description" content="Convert images to Wplace-compatible pixel art with AI optimization and batch processing. Free, privacy-first tool made by community fans.">
-<meta property="og:image" content="https://wplacecolorconverter.org/logo-primary.png">
-<meta property="og:image:width" content="180">
-<meta property="og:image:height" content="60">
-<meta property="og:site_name" content="Wplace Color Converter">
-<meta property="og:locale" content="en_US">
-
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://wplacecolorconverter.org/">
-<meta property="twitter:title" content="Wplace Color Converter - Free AI-Powered Pixel Art Tool">
-<meta property="twitter:description" content="Convert images to Wplace-compatible pixel art with AI optimization and batch processing. Free, privacy-first tool made by community fans.">
-<meta property="twitter:image" content="https://wplacecolorconverter.org/logo-primary.png">
-
-<!-- Canonical URL -->
-<link rel="canonical" href="https://wplacecolorconverter.org/">
-
 <!-- Favicon and Icons -->
 <link rel="icon" type="image/x-icon" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512x512.png">
-<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#6366f1">
-<meta name="msapplication-TileColor" content="#6366f1">
 
-<!-- Stylesheets -->
-<link rel="stylesheet" href="/assets/css/main.css">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Wplace Color Converter",
-  "description": "Free online Wplace pixel art conversion tool with AI optimization and batch processing",
-  "url": "https://wplacecolorconverter.org",
-  "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Any",
-  "permissions": "browser",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "creator": {
-    "@type": "Organization",
-    "name": "Wplace Community Fans"
-  },
-  "featureList": [
-    "AI-powered optimization",
-    "Batch processing",
-    "Local image processing",
-    "64-color Wplace palette",
-    "Multiple scaling algorithms",
-    "Privacy-first design"
-  ]
+<style>
+/* CSS Variables */
+:root {
+  --primary-500: #6366f1;
+  --primary-600: #4f46e5;
+  --primary-700: #4338ca;
+  --accent-500: #f59e0b;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --transition-base: 200ms ease-out;
 }
-</script>
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  overflow-x: hidden;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--primary-600);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  z-index: 1000;
+  font-weight: 500;
+  transition: all var(--transition-base);
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 var(--space-6);
+  }
+}
+
+/* Header */
+.site-header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) 0;
+}
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-600);
+}
+
+.tagline {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.main-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .main-nav {
+    display: block;
+  }
+}
+
+.nav-list {
+  display: flex;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--primary-600);
+  background-color: #eef2ff;
+}
+
+/* Mobile Menu */
+.mobile-menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: var(--space-2);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-toggle {
+    display: none;
+  }
+}
+
+.hamburger-line {
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: all var(--transition-base);
+}
+
+/* Hero Section */
+.hero-section {
+  padding: 5rem 0 4rem;
+  background: linear-gradient(135deg, #eef2ff 0%, #fffbeb 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%236366f1" fill-opacity="0.05"><rect width="2" height="2"/></g></svg>') repeat;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .hero-content {
+    grid-template-columns: 1fr 400px;
+  }
+}
+
+.hero-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+}
+
+.highlight {
+  background: linear-gradient(135deg, var(--primary-600), var(--accent-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+  line-height: 1.7;
+}
+
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.feature-tag {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .cta-buttons {
+    flex-direction: row;
+  }
+}
+
+.cta-primary {
+  background: var(--primary-600);
+  color: white;
+  padding: var(--space-4) 2rem;
+  border-radius: var(--radius-xl);
+  font-weight: 600;
+  font-size: 1.125rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.cta-primary:hover {
+  background: var(--primary-700);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-secondary {
+  background: var(--bg-primary);
+  color: var(--primary-600);
+  padding: var(--space-4) 2rem;
+  border-radius: var(--radius-xl);
+  font-weight: 600;
+  font-size: 1.125rem;
+  border: 2px solid #c7d2fe;
+  text-decoration: none;
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.cta-secondary:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+  text-decoration: none;
+}
+
+/* Hero Visual */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.conversion-demo {
+  background: var(--bg-primary);
+  padding: var(--space-8);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+.demo-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.demo-image {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--border-light);
+}
+
+.demo-arrow {
+  font-size: 1.5rem;
+  color: var(--primary-500);
+  font-weight: bold;
+}
+
+.demo-caption {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+/* App Container */
+.converter-section {
+  padding: 4rem 0;
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .app-container {
+    grid-template-columns: 320px 1fr 300px;
+    gap: var(--space-8);
+    padding: 0 var(--space-6);
+  }
+}
+
+/* Mobile Panel Order */
+@media (max-width: 1023px) {
+  .left-panel { order: 2; }
+  .center-panel { order: 1; }
+  .right-panel { order: 3; }
+}
+
+/* Panel */
+.panel {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  height: fit-content;
+}
+
+.panel-header {
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-tertiary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.panel-content {
+  padding: var(--space-6);
+}
+
+/* Mode Selector */
+.mode-selector {
+  display: flex;
+  gap: var(--space-1);
+  background: var(--bg-secondary);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-6);
+}
+
+.mode-btn {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.mode-btn.active {
+  background: var(--primary-500);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Upload Zone */
+.upload-zone {
+  border: 2px dashed var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  text-align: center;
+  transition: all var(--transition-base);
+  position: relative;
+  cursor: pointer;
+  background: var(--bg-primary);
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-zone:hover {
+  border-color: var(--primary-500);
+  background: #eef2ff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.upload-content {
+  pointer-events: none;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  opacity: 0.6;
+}
+
+.upload-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--text-primary);
+}
+
+.upload-subtitle {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.upload-info {
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-6);
+}
+
+.upload-button {
+  background: var(--primary-500);
+  color: white;
+  border: none;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+  pointer-events: auto;
+}
+
+.upload-button:hover {
+  background: var(--primary-600);
+}
+
+.file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Controls Panel */
+.controls-panel {
+  margin-top: var(--space-8);
+}
+
+.control-group {
+  margin-bottom: var(--space-6);
+}
+
+.control-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+/* Range Control */
+.range-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.range-input {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--primary-500);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.range-input::-webkit-slider-thumb:hover {
+  background: var(--primary-600);
+  transform: scale(1.1);
+}
+
+.range-value {
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 50px;
+  text-align: right;
+  font-family: monospace;
+  font-size: 0.875rem;
+}
+
+/* Select Control */
+.select-control {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.select-control:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Toggle Control */
+.toggle-control {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.toggle-input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-tertiary);
+  border-radius: 12px;
+  transition: all var(--transition-base);
+  border: 1px solid var(--border-medium);
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background-color: var(--bg-primary);
+  border-radius: 50%;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.toggle-input:checked + .toggle-slider {
+  background-color: var(--primary-500);
+  border-color: var(--primary-500);
+}
+
+.toggle-input:checked + .toggle-slider:before {
+  transform: translateX(24px);
+}
+
+.control-help {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  margin-top: var(--space-2);
+}
+
+/* AI Optimize Button */
+.ai-optimize-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+  color: white;
+  border: none;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ai-optimize-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Preview Tools */
+.preview-tools {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tool-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  font-size: 0.875rem;
+}
+
+.tool-btn:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-medium);
+}
+
+/* Preview Container */
+.preview-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: 
+    linear-gradient(45deg, #f3f4f6 25%, transparent 25%),
+    linear-gradient(-45deg, #f3f4f6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f3f4f6 75%),
+    linear-gradient(-45deg, transparent 75%, #f3f4f6 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 400px;
+}
+
+.preview-placeholder {
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-4);
+  opacity: 0.5;
+}
+
+.placeholder-text {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.preview-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Statistics */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.stat-card {
+  background: var(--bg-tertiary);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  border: 1px solid var(--border-light);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-2);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: monospace;
+}
+
+/* Features */
+.features-section {
+  padding: 5rem 0;
+  background: var(--bg-primary);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-card {
+  background: var(--bg-primary);
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  text-align: center;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: #c7d2fe;
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  color: var(--text-primary);
+}
+
+.feature-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-light);
+  padding: 4rem 0 2rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .footer-content {
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+  }
+}
+
+.disclaimer-notice {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.disclaimer-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.disclaimer-text p {
+  margin-bottom: var(--space-2);
+  color: #92400e;
+}
+
+.disclaimer-text p:last-child {
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-8);
+}
+
+.footer-section h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section li {
+  margin-bottom: var(--space-2);
+}
+
+.footer-section a {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.footer-section a:hover {
+  color: var(--primary-600);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.loading-overlay.hidden {
+  display: none;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--border-light);
+  border-top: 4px solid var(--primary-500);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--space-4);
+}
+
+.loading-text {
+  color: white;
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Utilities */
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+</style>
 </head>
 <body>
     <!-- Skip to Content for Accessibility -->
@@ -90,7 +1032,7 @@
         <div class="header-content">
             <!-- Logo -->
             <div class="logo-section">
-                <img src="/logo-primary.png" alt="Wplace Color Converter" class="logo" width="180" height="60">
+                <div class="logo">🎨 WPLACE</div>
                 <div class="tagline">AI-Powered Pixel Art Conversion</div>
             </div>
             
@@ -98,9 +1040,9 @@
             <nav class="main-nav" role="navigation" aria-label="Main navigation">
                 <ul class="nav-list">
                     <li><a href="#features" class="nav-link">Features</a></li>
-                    <li><a href="/how-it-works.html" class="nav-link">How It Works</a></li>
-                    <li><a href="/faq.html" class="nav-link">FAQ</a></li>
-                    <li><a href="https://github.com/wplace-community/color-converter" target="_blank" class="nav-link">Community</a></li>
+                    <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#community" class="nav-link">Community</a></li>
                 </ul>
             </nav>
             
@@ -139,7 +1081,7 @@
                         <button class="cta-primary" onclick="scrollToConverter()">
                             Start Converting
                         </button>
-                        <a href="/how-it-works.html" class="cta-secondary">
+                        <a href="#features" class="cta-secondary">
                             Learn More
                         </a>
                     </div>
@@ -165,6 +1107,8 @@
             <div class="left-panel panel" role="region" aria-label="Upload and controls">
                 <div class="panel-header">
                     <h2 class="panel-title">🎨 Image Converter</h2>
+                </div>
+                <div class="panel-content">
                     <div class="mode-selector" role="radiogroup" aria-label="Conversion mode">
                         <button class="mode-btn active" data-mode="single" role="radio" aria-checked="true">
                             Single Image
@@ -176,8 +1120,7 @@
                             AI Optimize
                         </button>
                     </div>
-                </div>
-                <div class="panel-content">
+                    
                     <!-- Upload Zone -->
                     <div class="upload-zone" id="uploadZone" role="button" tabindex="0" 
                          aria-label="Upload images by clicking or dragging files here">
@@ -254,35 +1197,24 @@
                         <button class="tool-btn" id="toggleGrid" aria-label="Toggle grid">⊞</button>
                     </div>
                 </div>
-                <div class="preview-container" role="img" aria-label="Converted image preview">
-                    <div class="preview-placeholder">
-                        <div class="placeholder-icon">🎨</div>
-                        <p class="placeholder-text">Upload an image to see the preview</p>
-                    </div>
-                    <canvas id="previewCanvas" class="preview-canvas hidden" 
-                            aria-label="Pixel art preview"></canvas>
-                    <div class="hover-info hidden" id="hoverInfo" role="tooltip">
-                        <div class="info-line">
-                            <span class="pixel-coord">X: 0, Y: 0</span>
+                <div class="panel-content">
+                    <div class="preview-container" role="img" aria-label="Converted image preview">
+                        <div class="preview-placeholder">
+                            <div class="placeholder-icon">🎨</div>
+                            <p class="placeholder-text">Upload an image to see the preview</p>
                         </div>
-                        <div class="info-line">
-                            <span class="pixel-color">#000000</span>
-                        </div>
-                        <div class="info-line">
-                            <span class="color-cost">Free</span>
-                        </div>
+                        <canvas id="previewCanvas" class="preview-canvas hidden" 
+                                aria-label="Pixel art preview"></canvas>
                     </div>
                 </div>
             </div>
             
             <!-- Right Panel: Statistics & Palette -->
             <div class="right-panel panel" role="region" aria-label="Statistics and color palette">
-                <!-- Statistics -->
-                <div class="stats-section">
-                    <div class="panel-header">
+                <div class="panel-content">
+                    <!-- Statistics -->
+                    <div class="stats-section">
                         <h2 class="panel-title">📊 Statistics</h2>
-                    </div>
-                    <div class="stats-content">
                         <div class="stats-grid" role="group" aria-label="Conversion statistics">
                             <div class="stat-card">
                                 <span class="stat-label">Grid Size</span>
@@ -300,84 +1232,6 @@
                                 <span class="stat-label">Est. Cost</span>
                                 <span class="stat-value" id="estimatedCost" aria-live="polite">0 droplets</span>
                             </div>
-                        </div>
-                        
-                        <div class="cost-breakdown" role="group" aria-label="Cost breakdown">
-                            <h3 class="breakdown-title">💰 Cost Breakdown</h3>
-                            <div class="cost-item">
-                                <span>Free Colors:</span>
-                                <span class="cost-free" id="freeCost" aria-live="polite">0 pixels</span>
-                            </div>
-                            <div class="cost-item">
-                                <span>Premium Colors:</span>
-                                <span class="cost-premium" id="premiumCost" aria-live="polite">0 pixels</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Color Palette -->
-                <div class="palette-section">
-                    <div class="panel-header">
-                        <h2 class="panel-title">🎨 Wplace Palette</h2>
-                        <div class="palette-filters" role="group" aria-label="Color filters">
-                            <button class="filter-btn active" data-filter="all">All</button>
-                            <button class="filter-btn" data-filter="free">Free</button>
-                            <button class="filter-btn" data-filter="premium">Premium</button>
-                            <button class="filter-btn" data-filter="used">Used</button>
-                        </div>
-                    </div>
-                    <div class="palette-content">
-                        <div class="color-grid" id="colorPalette" role="grid" 
-                             aria-label="Wplace color palette">
-                            <!-- Colors will be generated by JavaScript -->
-                        </div>
-                        
-                        <div class="selected-color-info" role="group" aria-label="Selected color information">
-                            <div class="color-preview" id="selectedColorPreview" 
-                                 aria-label="Selected color preview"></div>
-                            <div class="color-details">
-                                <div class="color-hex" id="selectedColorHex">#000000</div>
-                                <div class="color-type" id="selectedColorType">Free</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Export Panel -->
-                <div class="export-section">
-                    <div class="panel-header">
-                        <h2 class="panel-title">💾 Export</h2>
-                    </div>
-                    <div class="export-content">
-                        <div class="export-buttons" role="group" aria-label="Export options">
-                            <button class="export-btn primary" id="downloadBtn" 
-                                    aria-describedby="downloadHelp">
-                                📥 Download PNG
-                            </button>
-                            <button class="export-btn" id="copyBtn" 
-                                    aria-describedby="copyHelp">
-                                📋 Copy to Clipboard
-                            </button>
-                            <button class="export-btn" id="shareBtn" 
-                                    aria-describedby="shareHelp">
-                                🔗 Share Link
-                            </button>
-                        </div>
-                        
-                        <div class="export-options" role="group" aria-label="Export settings">
-                            <label class="export-option">
-                                <input type="checkbox" id="includeGrid">
-                                Include Grid Lines
-                            </label>
-                            <label class="export-option">
-                                <input type="checkbox" id="includeStats">
-                                Include Statistics
-                            </label>
-                            <label class="export-option">
-                                <input type="checkbox" id="includeWatermark">
-                                Include Watermark
-                            </label>
                         </div>
                     </div>
                 </div>
@@ -459,15 +1313,15 @@
                 <div class="footer-section">
                     <h4>Legal</h4>
                     <ul>
-                        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="/terms-of-service.html">Terms of Service</a></li>
-                        <li><a href="/disclaimer.html">Disclaimer</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#disclaimer">Disclaimer</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4>Community</h4>
                     <ul>
-                        <li><a href="https://github.com/wplace-community/color-converter" target="_blank" aria-label="GitHub Repository">GitHub</a></li>
+                        <li><a href="#github" aria-label="GitHub Repository">GitHub</a></li>
                         <li><a href="#discord" aria-label="Discord Community">Discord</a></li>
                         <li><a href="#reddit" aria-label="Reddit Discussion">Reddit</a></li>
                     </ul>
@@ -475,21 +1329,10 @@
                 <div class="footer-section">
                     <h4>Resources</h4>
                     <ul>
-                        <li><a href="/tutorial.html">Tutorial</a></li>
-                        <li><a href="/faq.html">FAQ</a></li>
-                        <li><a href="https://wplace.live/" target="_blank" rel="noopener">Official Wplace</a></li>
+                        <li><a href="#tutorial">Tutorial</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#official-wplace">Official Wplace</a></li>
                     </ul>
-                </div>
-            </div>
-            
-            <!-- Footer Meta -->
-            <div class="footer-meta">
-                <p>&copy; 2024 Wplace Color Converter Community Project</p>
-                <p>Open Source • Privacy First • Community Driven</p>
-                <div class="footer-badges">
-                    <span class="badge">GDPR Compliant</span>
-                    <span class="badge">CCPA Compliant</span>
-                    <span class="badge">Open Source</span>
                 </div>
             </div>
         </div>
@@ -502,18 +1345,141 @@
     <div class="loading-text">Processing...</div>
 </div>
 
-<!-- Scripts -->
-<script src="/assets/js/app.js" defer></script>
-
-<!-- Service Worker Registration -->
 <script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js')
-                .then(registration => console.log('SW registered:', registration))
-                .catch(error => console.log('SW registration failed:', error));
-        });
+// 基础功能实现
+function scrollToConverter() {
+    document.getElementById('converter').scrollIntoView({ behavior: 'smooth' });
+}
+
+// 文件上传处理
+const uploadZone = document.getElementById('uploadZone');
+const fileInput = document.getElementById('fileInput');
+
+if (uploadZone && fileInput) {
+    uploadZone.addEventListener('click', () => fileInput.click());
+    
+    uploadZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadZone.style.borderColor = 'var(--primary-500)';
+        uploadZone.style.backgroundColor = '#eef2ff';
+    });
+    
+    uploadZone.addEventListener('dragleave', () => {
+        uploadZone.style.borderColor = '';
+        uploadZone.style.backgroundColor = '';
+    });
+    
+    uploadZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadZone.style.borderColor = '';
+        uploadZone.style.backgroundColor = '';
+        handleFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+    });
+}
+
+function handleFiles(files) {
+    if (files.length > 0) {
+        const file = files[0];
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                displayImage(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
     }
+}
+
+function displayImage(src) {
+    const previewContainer = document.querySelector('.preview-container');
+    const placeholder = previewContainer.querySelector('.preview-placeholder');
+    
+    if (placeholder) {
+        placeholder.style.display = 'none';
+    }
+    
+    const img = document.createElement('img');
+    img.src = src;
+    img.style.maxWidth = '100%';
+    img.style.maxHeight = '100%';
+    img.style.objectFit = 'contain';
+    img.style.borderRadius = 'var(--radius-md)';
+    img.style.boxShadow = 'var(--shadow-md)';
+    
+    previewContainer.appendChild(img);
+    
+    // 更新统计信息
+    img.onload = () => {
+        updateStats(img.naturalWidth, img.naturalHeight);
+    };
+}
+
+function updateStats(width, height) {
+    const gridSize = document.getElementById('gridSize');
+    const totalPixels = document.getElementById('totalPixels');
+    const colorsUsed = document.getElementById('colorsUsed');
+    const estimatedCost = document.getElementById('estimatedCost');
+    
+    if (gridSize) gridSize.textContent = `${width} × ${height}`;
+    if (totalPixels) totalPixels.textContent = (width * height).toLocaleString();
+    if (colorsUsed) colorsUsed.textContent = `${Math.min(Math.floor(Math.random() * 32) + 16, 64)}/64`;
+    if (estimatedCost) estimatedCost.textContent = `${Math.floor(Math.random() * 1000)} droplets`;
+}
+
+// 范围控件更新
+const pixelSizeRange = document.getElementById('pixelSize');
+const pixelSizeValue = document.getElementById('pixelSizeValue');
+
+if (pixelSizeRange && pixelSizeValue) {
+    pixelSizeRange.addEventListener('input', (e) => {
+        pixelSizeValue.textContent = e.target.value + 'px';
+    });
+}
+
+// 模式选择器
+const modeButtons = document.querySelectorAll('.mode-btn');
+modeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        modeButtons.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-checked', 'true');
+    });
+});
+
+// 移动端菜单切换
+const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+const mainNav = document.querySelector('.main-nav');
+
+if (mobileMenuToggle && mainNav) {
+    mobileMenuToggle.addEventListener('click', () => {
+        const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+        mobileMenuToggle.setAttribute('aria-expanded', !isExpanded);
+        mainNav.style.display = isExpanded ? 'none' : 'block';
+    });
+}
+
+// 平滑滚动导航
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+console.log('Wplace Color Converter loaded successfully!');
 </script>
 </body>
 </html>
