@@ -1,0 +1,53 @@
+# Wplace Color Converter
+
+> Free online Wplace pixel art conversion tool with AI optimization and batch processing. Made by community fans, not affiliated with Wplace.live official.
+
+This is a professional image-to-pixel-art conversion tool specifically optimized for the Wplace.live platform. The tool is completely free, requires no registration, and all processing is done locally in your browser to protect user privacy.
+
+The tool uses the PIXEL-CRAFT architecture (Performant Intelligent eXtensible Enterprise-Level - Component Reactive Architecture Framework for Transformation) to deliver enterprise-grade performance and reliability.
+
+## Core Features
+- [Homepage](https://wplacecolorconverter.org/): Image upload and real-time pixel art conversion with live preview
+- [AI Optimization](https://wplacecolorconverter.org/#ai-optimize): Intelligent cost optimization suggestions and parameter recommendations
+- [Batch Processing](https://wplacecolorconverter.org/#batch-mode): Multi-file parallel processing with Web Workers
+- [Color Palette](https://wplacecolorconverter.org/#color-palette): Complete 64-color Wplace palette with free/premium indicators
+- [Advanced Controls](https://wplacecolorconverter.org/#controls): Pixel size adjustment, scaling methods, dithering options
+
+## Technical Features
+- [Local Processing](https://wplacecolorconverter.org/#privacy): All image processing done locally in browser using Canvas API and Web Workers
+- [PIXEL-CRAFT Architecture](https://wplacecolorconverter.org/#architecture): Enterprise-grade frontend architecture with dependency injection and strategy patterns
+- [Multi-format Support](https://wplacecolorconverter.org/#formats): PNG, JPG, GIF, SVG format support up to 50MB per file
+- [Performance Optimization](https://wplacecolorconverter.org/#performance): WebGL acceleration, intelligent caching, and memory management
+- [Responsive Design](https://wplacecolorconverter.org/#responsive): Perfect adaptation for desktop, tablet, and mobile devices
+
+## Conversion Algorithms
+- [Nearest Neighbor Scaling](https://wplacecolorconverter.org/#nearest): Pixel-perfect scaling for crisp edges
+- [Bilinear Interpolation](https://wplacecolorconverter.org/#bilinear): Smooth scaling for photographic content
+- [Lanczos Resampling](https://wplacecolorconverter.org/#lanczos): High-quality scaling with artifact reduction
+- [Floyd-Steinberg Dithering](https://wplacecolorconverter.org/#dithering): Professional dithering for smooth color transitions
+- [Delta-E Color Matching](https://wplacecolorconverter.org/#color-matching): Perceptually accurate color distance calculation
+
+## AI Optimization Features
+- [Cost Analysis](https://wplacecolorconverter.org/#cost-analysis): Intelligent analysis of free vs premium color usage
+- [Parameter Recommendations](https://wplacecolorconverter.org/#recommendations): AI-suggested optimal settings for quality vs cost balance
+- [Batch Optimization](https://wplacecolorconverter.org/#batch-optimization): Unified optimization across multiple images
+- [Quality Prediction](https://wplacecolorconverter.org/#quality-prediction): Estimated output quality before processing
+
+## Legal Information
+- [Privacy Policy](https://wplacecolorconverter.org/privacy-policy.html): Detailed privacy protection statement with GDPR/CCPA compliance
+- [Terms of Service](https://wplacecolorconverter.org/terms-of-service.html): Usage terms, limitations, and user responsibilities
+- [Disclaimer](https://wplacecolorconverter.org/disclaimer.html): Community project disclaimer and official relationship clarification
+
+## Technical Documentation
+- [API Reference](https://wplacecolorconverter.org/#api): JavaScript API for developers and integrations
+- [Architecture Guide](https://wplacecolorconverter.org/#architecture-guide): PIXEL-CRAFT architecture implementation details
+- [Performance Guide](https://wplacecolorconverter.org/#performance-guide): Optimization techniques and best practices
+- [Contributing Guide](https://wplacecolorconverter.org/#contributing): How to contribute to the open source project
+
+## Optional
+- [Usage Tutorial](https://wplacecolorconverter.org/#tutorial): Step-by-step guide for new users
+- [FAQ](https://wplacecolorconverter.org/#faq): Frequently asked questions and troubleshooting
+- [Community Forum](https://wplacecolorconverter.org/#community): User discussions and feature requests
+- [GitHub Repository](https://github.com/wplace-community/color-converter): Open source code and issue tracking
+- [Official Wplace](https://wplace.live/): Official Wplace platform link (external)
+- [Wplace Documentation](https://docs.wplace.live/): Official platform documentation (external)
