@@ -168,4 +168,122 @@
             
             // 标签
             ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-            ctx.fillRe
+            ctx.fillRect(x, y + height - 40, width, 40);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Pixel Art Result', x + width/2, y + height - 15);
+        }
+        
+        function drawConversionArrow(ctx, x, y) {
+            // 大箭头
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.moveTo(x, y - 20);
+            ctx.lineTo(x + 80, y - 20);
+            ctx.lineTo(x + 80, y - 40);
+            ctx.lineTo(x + 120, y);
+            ctx.lineTo(x + 80, y + 40);
+            ctx.lineTo(x + 80, y + 20);
+            ctx.lineTo(x, y + 20);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 箭头阴影
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.beginPath();
+            ctx.moveTo(x + 5, y - 15);
+            ctx.lineTo(x + 85, y - 15);
+            ctx.lineTo(x + 85, y - 35);
+            ctx.lineTo(x + 125, y + 5);
+            ctx.lineTo(x + 85, y + 45);
+            ctx.lineTo(x + 85, y + 25);
+            ctx.lineTo(x + 5, y + 25);
+            ctx.closePath();
+            ctx.fill();
+            
+            // AI图标
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(x + 60, y - 60, 20, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('AI', x + 60, y - 55);
+        }
+        
+        function drawBottomText(ctx) {
+            // 主标题
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Transform Any Image into Pixel Art', 600, 450);
+            
+            // 副标题
+            ctx.font = '24px Arial';
+            ctx.fillText('Free • AI-Powered • Privacy-First', 600, 490);
+            
+            // 特性标签
+            const features = ['🤖 AI Optimization', '🔄 Batch Processing', '🔒 Local Processing'];
+            ctx.font = '18px Arial';
+            let startX = 300;
+            features.forEach((feature, index) => {
+                ctx.fillText(feature, startX + index * 200, 530);
+            });
+        }
+        
+        function drawTopTitle(ctx) {
+            // 顶部Logo区域
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.font = 'bold 36px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('WPLACE COLOR CONVERTER', 600, 50);
+            
+            ctx.font = '16px Arial';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.fillText('Made by Community Fans • No Official Affiliation', 600, 75);
+        }
+        
+        function createPreview() {
+            const heroCanvas = document.getElementById('heroCanvas');
+            const previewCanvas = document.getElementById('previewCanvas');
+            const previewCtx = previewCanvas.getContext('2d');
+            
+            // 缩放到预览尺寸
+            previewCtx.drawImage(heroCanvas, 0, 0, 1200, 600, 0, 0, 600, 300);
+        }
+        
+        function generateNewHero() {
+            createHeroImage();
+        }
+        
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            
+            // 创建临时canvas转换为JPG
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            // 白色背景
+            tempCtx.fillStyle = '#ffffff';
+            tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+            
+            // 绘制原图
+            tempCtx.drawImage(canvas, 0, 0);
+            
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = tempCanvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+        }
+        
+        // 页面加载时生成图片
+        window.onload = function() {
+            createHeroImage();
+        };
+    </script>
+</body>
+</html>
