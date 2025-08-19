@@ -1047,6 +1047,8 @@ body {
 
 .upload-content {
   pointer-events: none;
+  z-index: 1;
+  position: relative;
 }
 
 .upload-icon {
@@ -1107,6 +1109,7 @@ body {
   height: 100%;
   opacity: 0;
   cursor: pointer;
+  z-index: 2;
 }
 
 /* Controls Panel */
@@ -2965,16 +2968,49 @@ class WplaceConverter {
 
     setupModeSelection() {
         const modeButtons = document.querySelectorAll('.mode-btn');
+        console.log('Found mode buttons:', modeButtons.length);
+        
         modeButtons.forEach(btn => {
             btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                console.log('Mode button clicked:', e.target.textContent.trim());
+                
+                // Remove active class from all buttons
                 modeButtons.forEach(b => {
                     b.classList.remove('active');
                     b.setAttribute('aria-checked', 'false');
                 });
+                
+                // Add active class to clicked button
                 e.target.classList.add('active');
                 e.target.setAttribute('aria-checked', 'true');
+                
+                // Handle mode-specific logic
+                const mode = e.target.getAttribute('data-mode');
+                this.handleModeChange(mode);
             });
         });
+    }
+    
+    handleModeChange(mode) {
+        console.log('Mode changed to:', mode);
+        
+        switch(mode) {
+            case 'single':
+                // Single image mode logic
+                document.getElementById('fileInput').removeAttribute('multiple');
+                break;
+            case 'batch':
+                // Batch processing mode logic
+                document.getElementById('fileInput').setAttribute('multiple', 'true');
+                break;
+            case 'ai':
+                // AI optimization mode logic
+                document.getElementById('fileInput').removeAttribute('multiple');
+                break;
+        }
     }
 
     setupSmoothScrolling() {
@@ -3067,9 +3103,54 @@ window.addEventListener('unhandledrejection', (event) => {
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
+    console.log('DOM Content Loaded - Starting application initialization...');
+    
     try {
+        console.log('Creating WplaceConverter instance...');
         const app = new WplaceConverter();
+        
+        console.log('Initializing color palette...');
         app.initializeColorPalette();
+        
+        console.log('Application initialized successfully!');
+        
+        // 检查关键元素是否存在
+        const modeButtons = document.querySelectorAll('.mode-btn');
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        
+        console.log('Mode buttons found:', modeButtons.length);
+        console.log('Upload zone found:', !!uploadZone);
+        console.log('File input found:', !!fileInput);
+        
+        // 添加一些调试信息到页面
+        const debugInfo = document.createElement('div');
+        debugInfo.style.cssText = `
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 10000;
+            display: none;
+        `;
+        debugInfo.innerHTML = `
+            <div>Mode Buttons: ${modeButtons.length}</div>
+            <div>Upload Zone: ${!!uploadZone}</div>
+            <div>File Input: ${!!fileInput}</div>
+        `;
+        document.body.appendChild(debugInfo);
+        
+        // 按F12显示调试信息
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F12') {
+                debugInfo.style.display = debugInfo.style.display === 'none' ? 'block' : 'none';
+            }
+        });
+        
     } catch (error) {
         console.error('Application initialization error:', error);
         // 显示友好的错误消息
@@ -3090,7 +3171,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         errorDiv.innerHTML = `
             <div>应用加载失败</div>
-            <div style="font-size: 14px; margin-top: 10px;">请刷新页面重试</div>
+            <div style="font-size: 14px; margin-top: 10px;">错误: ${error.message}</div>
             <button onclick="location.reload()" style="margin-top: 10px; padding: 8px 16px; border: none; border-radius: 4px; background: white; color: #ef4444; cursor: pointer;">刷新页面</button>
         `;
         document.body.appendChild(errorDiv);
