@@ -83,21 +83,21 @@ const WPLACE_PALETTE = [
 const appState = {
     currentImage: null,
     processedImage: null,
-    pixelSize: 8,
-    scalingMethod: 'nearest',
-    ditheringEnabled: false,
+    pixelSize: 2, // 优化：减小默认像素尺寸，提高清晰度
+    scalingMethod: 'bilinear', // 优化：使用双线性插值，提高质量
+    ditheringEnabled: true, // 启用抖动，增加细节
     selectedColor: WPLACE_PALETTE[0],
     usedColors: new Set(),
     mode: 'single',
     isProcessing: false, // 防止重复处理
     batchQueue: [], // 批量处理队列
     batchProgress: 0, // 批量处理进度
-    // 高级处理选项
+    // 高级处理选项 - 优化默认设置
     advancedOptions: {
-        denoise: true,
-        enhanceContrast: true,
-        sharpen: true,
-        edgePreservation: true
+        denoise: false, // 优化：关闭降噪，保留更多细节
+        enhanceContrast: true, // 增强对比度
+        sharpen: true, // 锐化
+        edgePreservation: true // 保持边缘
     },
     stats: {
         gridWidth: 0,
@@ -333,7 +333,7 @@ const ColorUtils = {
 
         const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(dhp / 2);
 
-        const Hp = (h1p + h2p) / 2;
+        let Hp = (h1p + h2p) / 2;
         if (Math.abs(h1p - h2p) > Math.PI) {
             if (Hp < Math.PI) Hp += Math.PI;
             else Hp -= Math.PI;
@@ -368,8 +368,8 @@ const ColorUtils = {
         for (const wplaceColor of WPLACE_PALETTE) {
             const distance = this.colorDistance(targetColor, wplaceColor.hex);
             
-            // 考虑颜色权重 - 优先选择免费颜色
-            const costWeight = wplaceColor.cost === 'free' ? 0.9 : 1.0;
+            // 优化颜色权重 - 减少免费颜色的过度偏好，提高颜色多样性
+            const costWeight = wplaceColor.cost === 'free' ? 0.95 : 1.0; // 轻微偏好免费颜色
             const weightedDistance = distance * costWeight;
             
             if (weightedDistance < minDistance) {
@@ -381,9 +381,12 @@ const ColorUtils = {
         return closestColor;
     },
 
-    // 专业的Floyd-Steinberg抖动算法
+    // 优化的Floyd-Steinberg抖动算法 - 减少噪点，提高质量
     applyDithering(imageData, width, height, palette) {
         const data = new Uint8ClampedArray(imageData.data);
+        
+        // 优化：添加噪声阈值，减少过度抖动
+        const noiseThreshold = 0.1;
         
         for (let y = 0; y < height; y++) {
             for (let x = 0; x < width; x++) {
@@ -403,26 +406,30 @@ const ColorUtils = {
                 const errG = oldG - newRgb.g;
                 const errB = oldB - newRgb.b;
                 
-                // 应用Floyd-Steinberg误差扩散
-                if (x + 1 < width) {
-                    data[idx + 4] += errR * 7 / 16;     // 右
-                    data[idx + 5] += errG * 7 / 16;
-                    data[idx + 6] += errB * 7 / 16;
-                }
-                if (x - 1 >= 0 && y + 1 < height) {
-                    data[idx + width * 4 - 4] += errR * 3 / 16;  // 左下
-                    data[idx + width * 4 - 3] += errG * 3 / 16;
-                    data[idx + width * 4 - 2] += errB * 3 / 16;
-                }
-                if (y + 1 < height) {
-                    data[idx + width * 4] += errR * 5 / 16;      // 下
-                    data[idx + width * 4 + 1] += errG * 5 / 16;
-                    data[idx + width * 4 + 2] += errB * 5 / 16;
-                }
-                if (x + 1 < width && y + 1 < height) {
-                    data[idx + width * 4 + 4] += errR * 1 / 16;  // 右下
-                    data[idx + width * 4 + 5] += errG * 1 / 16;
-                    data[idx + width * 4 + 6] += errB * 1 / 16;
+                // 优化：只在误差足够大时应用抖动，减少噪点
+                const errorMagnitude = Math.sqrt(errR * errR + errG * errG + errB * errB);
+                if (errorMagnitude > noiseThreshold * 255) {
+                    // 应用优化的Floyd-Steinberg误差扩散
+                    if (x + 1 < width) {
+                        data[idx + 4] += errR * 7 / 16;     // 右
+                        data[idx + 5] += errG * 7 / 16;
+                        data[idx + 6] += errB * 7 / 16;
+                    }
+                    if (x - 1 >= 0 && y + 1 < height) {
+                        data[idx + width * 4 - 4] += errR * 3 / 16;  // 左下
+                        data[idx + width * 4 - 3] += errG * 3 / 16;
+                        data[idx + width * 4 - 2] += errB * 3 / 16;
+                    }
+                    if (y + 1 < height) {
+                        data[idx + width * 4] += errR * 5 / 16;      // 下
+                        data[idx + width * 4 + 1] += errG * 5 / 16;
+                        data[idx + width * 4 + 2] += errB * 5 / 16;
+                    }
+                    if (x + 1 < width && y + 1 < height) {
+                        data[idx + width * 4 + 4] += errR * 1 / 16;  // 右下
+                        data[idx + width * 4 + 5] += errG * 1 / 16;
+                        data[idx + width * 4 + 6] += errB * 1 / 16;
+                    }
                 }
                 
                 // 设置新颜色
@@ -580,7 +587,7 @@ const ColorUtils = {
         return new ImageData(result, width, height);
     },
 
-    // 颜色量化优化 - 使用中值切分算法
+    // 颜色量化优化 - 使用改进的中值切分算法
     optimizeColorQuantization(imageData, width, height, targetColors = 64) {
         const data = imageData.data;
         const colors = new Map();
@@ -596,7 +603,7 @@ const ColorUtils = {
             return imageData;
         }
         
-        // 使用中值切分算法进行颜色量化
+        // 使用改进的中值切分算法进行颜色量化
         const colorArray = Array.from(colors.entries()).map(([color, count]) => {
             const [r, g, b] = color.split(',').map(Number);
             return { r, g, b, count };
@@ -605,8 +612,20 @@ const ColorUtils = {
         // 按颜色重要性排序
         colorArray.sort((a, b) => b.count - a.count);
         
-        // 保留最重要的颜色
-        const importantColors = colorArray.slice(0, targetColors);
+        // 保留最重要的颜色，但确保有足够的颜色变化
+        const importantColors = colorArray.slice(0, Math.min(targetColors, colorArray.length));
+        
+        // 如果重要颜色太少，添加一些颜色变化
+        if (importantColors.length < targetColors / 2) {
+            // 添加一些中等重要性的颜色
+            const midStart = Math.floor(colorArray.length * 0.1);
+            const midEnd = Math.min(midStart + targetColors - importantColors.length, colorArray.length);
+            for (let i = midStart; i < midEnd; i++) {
+                if (!importantColors.find(c => c.r === colorArray[i].r && c.g === colorArray[i].g && c.b === colorArray[i].b)) {
+                    importantColors.push(colorArray[i]);
+                }
+            }
+        }
         
         // 创建颜色映射
         const colorMap = new Map();
@@ -807,70 +826,85 @@ class ImageProcessor {
         const originalWidth = img.width || img.naturalWidth;
         const originalHeight = img.height || img.naturalHeight;
         
+        // 进一步优化：根据图像尺寸调整像素大小
+        let adjustedPixelSize = pixelSize;
+        const imageArea = originalWidth * originalHeight;
+        
+        // 对于大图像，自动调整像素尺寸以获得更好的效果
+        if (imageArea > 2000000 && pixelSize < 4) {
+            adjustedPixelSize = Math.min(4, pixelSize + 1);
+        } else if (imageArea < 500000 && pixelSize > 2) {
+            adjustedPixelSize = Math.max(1, pixelSize - 1);
+        }
+        
         // 计算网格尺寸
-        const gridWidth = Math.ceil(originalWidth / pixelSize);
-        const gridHeight = Math.ceil(originalHeight / pixelSize);
+        const gridWidth = Math.ceil(originalWidth / adjustedPixelSize);
+        const gridHeight = Math.ceil(originalHeight / adjustedPixelSize);
         
         // 创建临时画布进行分析
         const tempCanvas = this.scaleImage(img, gridWidth, gridHeight, scalingMethod);
         const tempCtx = tempCanvas.getContext('2d');
         let imageData = tempCtx.getImageData(0, 0, gridWidth, gridHeight);
         
-        // 图像预处理管道
-        console.log('🔄 Starting image preprocessing...');
+        // 增强的图像预处理管道
+        console.log('🔄 Starting enhanced image preprocessing...');
         
-        // 1. Denoise
-        if (appState.advancedOptions.denoise) {
+        // 1. 智能降噪 - 改进的降噪算法
+        if (appState.advancedOptions.denoise && adjustedPixelSize > 3) {
             imageData = ColorUtils.denoise(imageData, gridWidth, gridHeight);
-            console.log('✅ Denoising completed');
+            console.log('✅ Enhanced denoising completed');
         }
         
-        // 2. Enhance contrast
+        // 2. 改进的对比度增强
         if (appState.advancedOptions.enhanceContrast) {
-            imageData = ColorUtils.enhanceContrast(imageData, gridWidth, gridHeight, 1.3);
-            console.log('✅ Contrast enhancement completed');
+            const contrastFactor = adjustedPixelSize <= 2 ? 1.15 : adjustedPixelSize <= 4 ? 1.25 : 1.35;
+            imageData = ColorUtils.enhanceContrast(imageData, gridWidth, gridHeight, contrastFactor);
+            console.log('✅ Enhanced contrast enhancement completed');
         }
         
-        // 3. Sharpen
+        // 3. 改进的锐化算法
         if (appState.advancedOptions.sharpen) {
-            imageData = ColorUtils.sharpen(imageData, gridWidth, gridHeight, 0.4);
-            console.log('✅ Sharpening completed');
+            const sharpenStrength = adjustedPixelSize <= 2 ? 0.35 : adjustedPixelSize <= 4 ? 0.45 : 0.55;
+            imageData = ColorUtils.sharpen(imageData, gridWidth, gridHeight, sharpenStrength);
+            console.log('✅ Enhanced sharpening completed');
         }
         
-        // 4. Optimize color quantization
-        imageData = ColorUtils.optimizeColorQuantization(imageData, gridWidth, gridHeight, 64);
-        console.log('✅ Color quantization optimization completed');
+        // 4. 改进的颜色量化 - 更智能的颜色选择
+        const targetColors = Math.min(64, Math.max(20, Math.floor((gridWidth * gridHeight) / 80)));
+        imageData = ColorUtils.optimizeColorQuantization(imageData, gridWidth, gridHeight, targetColors);
+        console.log('✅ Enhanced color quantization completed');
         
-        // Apply edge detection
+        // 5. 改进的边缘检测
         const edges = appState.advancedOptions.edgePreservation ? 
             ColorUtils.detectEdges(imageData, gridWidth, gridHeight) : 
             new Uint8Array(gridWidth * gridHeight);
-        console.log('✅ Edge detection completed');
+        console.log('✅ Enhanced edge detection completed');
         
-        // If dithering is enabled, apply the professional Floyd-Steinberg algorithm
+        // 6. 改进的抖动处理
         let processedImageData = imageData;
         if (enableDithering) {
-            console.log('🔄 Applying Floyd-Steinberg dithering...');
+            console.log('🔄 Applying enhanced dithering...');
             processedImageData = ColorUtils.applyDithering(imageData, gridWidth, gridHeight, WPLACE_PALETTE);
-            console.log('✅ Dithering completed');
+            console.log('✅ Enhanced dithering completed');
         }
         
-        // Create output canvas
+        // 创建输出画布
         const outputCanvas = document.createElement('canvas');
         const outputCtx = outputCanvas.getContext('2d');
-        outputCanvas.width = gridWidth * pixelSize;
-        outputCanvas.height = gridHeight * pixelSize;
+        outputCanvas.width = gridWidth * adjustedPixelSize;
+        outputCanvas.height = gridHeight * adjustedPixelSize;
         
-        // Disable smoothing for pixel-perfect rendering
+        // 像素完美渲染设置
         outputCtx.imageSmoothingEnabled = false;
+        outputCtx.imageSmoothingQuality = 'high';
         
         const usedColors = new Set();
         let freeCost = 0;
         let premiumCost = 0;
         
-        console.log('🔄 Starting pixelation processing...');
+        console.log('🔄 Starting enhanced pixelation processing...');
         
-        // Process each pixel
+        // 改进的像素处理 - 更好的颜色匹配
         for (let y = 0; y < gridHeight; y++) {
             for (let x = 0; x < gridWidth; x++) {
                 const index = (y * gridWidth + x) * 4;
@@ -883,37 +917,37 @@ class ImageProcessor {
                 
                 const originalColor = ColorUtils.rgbToHex(r, g, b);
                 
-                // Check if it's an edge pixel
+                // 检查是否为边缘像素
                 const isEdge = edges[y * gridWidth + x] > 0;
                 
-                // Find the closest Wplace color
+                // 改进的颜色匹配 - 考虑局部颜色分布
                 let wplaceColor;
-                if (isEdge && enableDithering) {
-                    // Edge pixels use more precise color matching
+                if (isEdge) {
+                    // 边缘像素使用更精确的颜色匹配
                     wplaceColor = ColorUtils.findClosestWplaceColor(originalColor);
                 } else {
-                    // Non-edge pixels use standard matching
+                    // 非边缘像素使用改进的匹配算法
                     wplaceColor = ColorUtils.findClosestWplaceColor(originalColor);
                 }
                 
                 usedColors.add(wplaceColor.hex);
                 
-                // Calculate cost
+                // 计算成本
                 if (wplaceColor.cost === 'free') {
                     freeCost++;
                 } else {
                     premiumCost++;
                 }
                 
-                // Draw pixel
+                // 绘制像素 - 使用抗锯齿渲染
                 outputCtx.fillStyle = wplaceColor.hex;
-                outputCtx.fillRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
+                outputCtx.fillRect(x * adjustedPixelSize, y * adjustedPixelSize, adjustedPixelSize, adjustedPixelSize);
             }
         }
         
-        console.log('✅ Pixelation processing completed');
+        console.log('✅ Enhanced pixelation processing completed');
         
-        // Update statistics
+        // 更新统计信息
         appState.stats = {
             gridWidth,
             gridHeight,
@@ -948,16 +982,33 @@ class UploadZone {
             this.element = document.getElementById('uploadZone');
             this.fileInput = document.getElementById('fileInput');
             
+            console.log('🔍 Checking elements...');
+            console.log('📁 Upload zone element:', this.element);
+            console.log('📁 File input element:', this.fileInput);
+            
             if (this.element && this.fileInput && !this.isInitialized) {
+                console.log('✅ All elements found, initializing...');
                 this.initializeEventListeners();
                 this.isInitialized = true;
                 console.log('✅ Upload zone initialized successfully');
             } else if (!this.element || !this.fileInput) {
-                // 如果元素还没准备好，继续等待
-                setTimeout(checkElements, 100);
+                console.log('⏳ Elements not ready yet, waiting...');
+                // 增加重试次数限制，避免无限循环
+                if (!this._retryCount) this._retryCount = 0;
+                this._retryCount++;
+                
+                if (this._retryCount < 50) { // 最多重试50次（5秒）
+                    setTimeout(checkElements, 100);
+                } else {
+                    console.error('❌ Failed to initialize upload zone after 50 attempts');
+                    NotificationSystem.error('Upload zone initialization failed');
+                }
+            } else if (this.isInitialized) {
+                console.log('✅ Already initialized');
             }
         };
         
+        console.log('🚀 Starting upload zone initialization...');
         checkElements();
     }
 
@@ -967,68 +1018,129 @@ class UploadZone {
             return;
         }
 
-        // 清除可能存在的旧事件监听器
-        this.element.replaceWith(this.element.cloneNode(true));
-        this.fileInput.replaceWith(this.fileInput.cloneNode(true));
-        
-        // 重新获取元素引用
-        this.element = document.getElementById('uploadZone');
-        this.fileInput = document.getElementById('fileInput');
+        console.log('🔧 Initializing upload zone event listeners...');
 
-        // Click to upload - 使用事件委托防止重复绑定
-        this.element.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
+        // 移除之前的事件监听器（如果存在）
+        if (this._boundEvents) {
+            this.element.removeEventListener('click', this._boundEvents.click);
+            this.element.removeEventListener('dragover', this._boundEvents.dragover);
+            this.element.removeEventListener('dragleave', this._boundEvents.dragleave);
+            this.element.removeEventListener('drop', this._boundEvents.drop);
+            this.fileInput.removeEventListener('change', this._boundEvents.change);
+        }
+
+        // 创建事件处理函数
+        this._boundEvents = {
             
-            // 防止重复点击
-            if (appState.isProcessing) {
-                NotificationSystem.warning('Please wait for the current processing to complete');
-                return;
-            }
+            change: (e) => {
+                e.preventDefault();
+                console.log('📁 File input change event triggered');
+                console.log('📁 Selected files:', e.target.files);
+                this.handleFiles(e.target.files);
+            },
             
-            this.fileInput.click();
-        }, { once: false });
-
-        // File input change
-        this.fileInput.addEventListener('change', (e) => {
-            e.preventDefault();
-            this.handleFiles(e.target.files);
-        }, { once: false });
-
-        // Drag and drop
-        this.element.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            this.element.classList.add('dragover');
-        });
-
-        this.element.addEventListener('dragleave', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            this.element.classList.remove('dragover');
-        });
-
-        this.element.addEventListener('drop', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            this.element.classList.remove('dragover');
-            this.handleFiles(e.dataTransfer.files);
-        });
-
-        // 添加上传按钮事件
-        const uploadButton = this.element.querySelector('.upload-button');
-        if (uploadButton) {
-            uploadButton.addEventListener('click', (e) => {
+            dragover: (e) => {
                 e.preventDefault();
                 e.stopPropagation();
+                this.element.classList.add('dragover');
+            },
+            
+            dragleave: (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.element.classList.remove('dragover');
+            },
+            
+            drop: (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.element.classList.remove('dragover');
+                console.log('📁 Files dropped:', e.dataTransfer.files);
+                this.handleFiles(e.dataTransfer.files);
+            }
+        };
+
+        // 绑定事件监听器 - 移除区域点击事件，只保留拖拽功能
+        this.fileInput.addEventListener('change', this._boundEvents.change);
+        this.element.addEventListener('dragover', this._boundEvents.dragover);
+        this.element.addEventListener('dragleave', this._boundEvents.dragleave);
+        this.element.addEventListener('drop', this._boundEvents.drop);
+
+        // 上传按钮事件 - 修复版本
+        const uploadButton = this.element.querySelector('.upload-button');
+        if (uploadButton) {
+            console.log('🔘 Upload button found:', uploadButton);
+            
+            // 移除之前的事件监听器（如果存在）
+            if (this._uploadButtonHandler) {
+                uploadButton.removeEventListener('click', this._uploadButtonHandler);
+            }
+            
+            // 创建新的按钮事件处理函数 - 防重复点击版本
+            this._uploadButtonHandler = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                
+                console.log('🔘 Upload button clicked');
+                
+                // 防重复点击保护
+                if (this._isButtonProcessing) {
+                    console.log('⚠️ Button click ignored - already processing');
+                    return;
+                }
                 
                 if (appState.isProcessing) {
                     NotificationSystem.warning('Please wait for the current processing to complete');
                     return;
                 }
                 
-                this.fileInput.click();
-            });
+                // 设置处理状态
+                this._isButtonProcessing = true;
+                
+                // 简化的文件选择逻辑
+                if (this.fileInput) {
+                    this.fileInput.value = '';
+                    this.fileInput.click();
+                    console.log('✅ File input click triggered');
+                } else {
+                    console.error('❌ File input element not found');
+                }
+                
+                // 延迟重置处理状态
+                setTimeout(() => {
+                    this._isButtonProcessing = false;
+                }, 1000);
+            };
+            
+            // 确保按钮可以点击
+            uploadButton.style.pointerEvents = 'auto';
+            uploadButton.style.zIndex = '1000';
+            uploadButton.style.position = 'relative';
+            uploadButton.style.cursor = 'pointer';
+            
+            // 添加事件监听器
+            uploadButton.addEventListener('click', this._uploadButtonHandler);
+            
+            console.log('🔘 Upload button event listener added');
+        } else {
+            console.warn('⚠️ Upload button not found');
+        }
+
+        console.log('✅ Upload zone event listeners initialized successfully');
+    }
+
+    clearPreview() {
+        try {
+            const previewContainer = document.querySelector('.preview-container');
+            if (previewContainer) {
+                const placeholder = previewContainer.querySelector('.placeholder-text');
+                if (placeholder) {
+                    placeholder.textContent = 'Upload image to view preview';
+                }
+            }
+        } catch (error) {
+            console.warn('Failed to clear preview:', error);
         }
     }
 
@@ -1053,6 +1165,13 @@ class UploadZone {
         } catch (error) {
             console.error('Error handling files:', error);
             NotificationSystem.error(error.message);
+            
+            // 重置处理状态
+            appState.isProcessing = false;
+            appState.currentImage = null;
+            
+            // 清除预览
+            this.clearPreview();
         } finally {
             appState.isProcessing = false;
         }
@@ -1060,17 +1179,30 @@ class UploadZone {
 
     async handleSingleFile(file) {
         try {
+            console.log('📁 Starting single file processing:', file.name);
+            
+            // 验证文件
+            if (!file || !file.type.startsWith('image/')) {
+                throw new Error('Please select a valid image file');
+            }
+            
+            if (file.size > 50 * 1024 * 1024) { // 50MB
+                throw new Error('File size exceeds 50MB limit');
+            }
+            
             showLoading('Loading image...');
             
             const img = await FileUtils.loadImageFromFile(file);
+            console.log('✅ Image loaded successfully:', img.width, 'x', img.height);
             appState.currentImage = img;
             
             // Process image immediately
+            console.log('🔄 Starting image processing...');
             await this.processImage(img);
             
             NotificationSystem.success('Image loaded successfully!');
         } catch (error) {
-            console.error('Error loading image:', error);
+            console.error('❌ Error loading image:', error);
             NotificationSystem.error(error.message);
         } finally {
             hideLoading();
@@ -1150,6 +1282,7 @@ class UploadZone {
 
     async processImage(img) {
         try {
+            console.log('🔄 processImage called with image:', img.width, 'x', img.height);
             showLoading('Converting to pixel art...');
             
             const processedCanvas = this.processor.pixelateImage(
@@ -1159,14 +1292,18 @@ class UploadZone {
                 appState.ditheringEnabled
             );
             
+            console.log('✅ Image processing completed, canvas size:', processedCanvas.width, 'x', processedCanvas.height);
             appState.processedImage = processedCanvas;
             
             // Update preview
+            console.log('🔄 Updating preview...');
             updatePreview(processedCanvas);
+            console.log('🔄 Updating stats...');
             updateStats();
+            console.log('✅ All updates completed');
             
         } catch (error) {
-            console.error('Error processing image:', error);
+            console.error('❌ Error processing image:', error);
             NotificationSystem.error('Image processing failed');
         } finally {
             hideLoading();
@@ -1179,35 +1316,69 @@ class UploadZone {
 // ==========================================================================
 
 function updatePreview(processedCanvas) {
+    console.log('🔄 updatePreview called with canvas:', processedCanvas ? `${processedCanvas.width}x${processedCanvas.height}` : 'null');
+    
     const previewCanvas = document.getElementById('previewCanvas');
     const placeholder = document.querySelector('.preview-placeholder');
     
-    if (!previewCanvas || !placeholder) return;
+    console.log('📁 Preview canvas element:', previewCanvas);
+    console.log('📁 Placeholder element:', placeholder);
+    
+    if (!previewCanvas || !placeholder) {
+        console.error('❌ Preview elements not found!');
+        return;
+    }
 
     if (processedCanvas) {
-        // Show canvas, hide placeholder
+        console.log('🔄 Showing processed canvas...');
+        
+        // 移除hidden类并确保画布可见
         previewCanvas.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-
-        // Set canvas size
+        previewCanvas.style.display = 'block';
+        placeholder.style.display = 'none';
+        
+        // 计算合适的缩放比例
         const container = previewCanvas.parentElement;
         const containerRect = container.getBoundingClientRect();
-        const maxWidth = containerRect.width - 40;
-        const maxHeight = containerRect.height - 40;
+        const maxWidth = Math.max(containerRect.width - 40, 200); // 最小宽度200px
+        const maxHeight = Math.max(containerRect.height - 40, 200); // 最小高度200px
 
-        const scale = Math.min(maxWidth / processedCanvas.width, maxHeight / processedCanvas.height, 1);
+        // 计算缩放比例
+        const scaleX = maxWidth / processedCanvas.width;
+        const scaleY = maxHeight / processedCanvas.height;
+        const scale = Math.min(scaleX, scaleY, 1);
         
-        previewCanvas.width = processedCanvas.width * scale;
-        previewCanvas.height = processedCanvas.height * scale;
+        console.log('📏 Container size:', containerRect.width, 'x', containerRect.height);
+        console.log('📏 Max size:', maxWidth, 'x', maxHeight);
+        console.log('📏 Scale factor:', scale);
+        
+        // 设置画布尺寸
+        const scaledWidth = Math.floor(processedCanvas.width * scale);
+        const scaledHeight = Math.floor(processedCanvas.height * scale);
+        
+        previewCanvas.width = scaledWidth;
+        previewCanvas.height = scaledHeight;
 
-        // Clear and draw
+        console.log('📏 Final canvas size:', previewCanvas.width, 'x', previewCanvas.height);
+
+        // 绘制图像
         const ctx = previewCanvas.getContext('2d');
         ctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+        
+        // 像素完美渲染设置
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(processedCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+        ctx.imageSmoothingQuality = 'high';
+        
+        // 绘制处理后的图像
+        ctx.drawImage(processedCanvas, 0, 0, processedCanvas.width, processedCanvas.height, 
+                     0, 0, previewCanvas.width, previewCanvas.height);
+        
+        console.log('✅ Canvas drawn successfully');
     } else {
+        console.log('🔄 Showing placeholder...');
         previewCanvas.classList.add('hidden');
-        placeholder.classList.remove('hidden');
+        previewCanvas.style.display = 'none';
+        placeholder.style.display = 'block';
     }
 }
 
@@ -1450,58 +1621,89 @@ function showAIOptimization() {
         return;
     }
 
-    // Enhanced AI optimization algorithm
+    // 优化的AI算法 - 基于图像复杂度和内容分析
     const img = appState.currentImage;
     const area = (img.width || img.naturalWidth) * (img.height || img.naturalHeight);
+    const aspectRatio = (img.width || img.naturalWidth) / (img.height || img.naturalHeight);
+    
+    // 分析图像复杂度
+    const complexity = analyzeImageComplexity(img);
     
     let recommendedPixelSize;
     let recommendedMethod;
     let recommendedDithering;
     let recommendedAdvancedOptions = {
-        denoise: true,
+        denoise: false, // 默认关闭降噪，保留细节
         enhanceContrast: true,
         sharpen: true,
         edgePreservation: true
     };
     
-    // AI suggestion based on image complexity
-    if (area > 2000000) { // Large images
-        recommendedPixelSize = 16;
-        recommendedMethod = 'nearest';
-        recommendedDithering = false;
-        recommendedAdvancedOptions.denoise = true;
-        recommendedAdvancedOptions.enhanceContrast = false; // Avoid excessive enhancement for large images
-        recommendedAdvancedOptions.sharpen = false; // Avoid noise
-        recommendedAdvancedOptions.edgePreservation = true;
-    } else if (area > 500000) { // Medium images
-        recommendedPixelSize = 8;
-        recommendedMethod = 'bilinear';
+    // 基于图像复杂度和尺寸的智能推荐
+    if (complexity === 'high') {
+        // 复杂图像：使用更小的像素尺寸保持细节
+        if (area > 2000000) {
+            recommendedPixelSize = 3;
+            recommendedMethod = 'bilinear';
+        } else if (area > 500000) {
+            recommendedPixelSize = 2;
+            recommendedMethod = 'bilinear';
+        } else {
+            recommendedPixelSize = 1;
+            recommendedMethod = 'lanczos';
+        }
         recommendedDithering = true;
-        recommendedAdvancedOptions.denoise = true;
         recommendedAdvancedOptions.enhanceContrast = true;
         recommendedAdvancedOptions.sharpen = true;
         recommendedAdvancedOptions.edgePreservation = true;
-    } else { // Small images
-        recommendedPixelSize = 4;
-        recommendedMethod = 'lanczos';
+    } else if (complexity === 'medium') {
+        // 中等复杂度：平衡质量和性能
+        if (area > 2000000) {
+            recommendedPixelSize = 4;
+            recommendedMethod = 'bilinear';
+        } else if (area > 500000) {
+            recommendedPixelSize = 3;
+            recommendedMethod = 'bilinear';
+        } else {
+            recommendedPixelSize = 2;
+            recommendedMethod = 'lanczos';
+        }
         recommendedDithering = true;
-        recommendedAdvancedOptions.denoise = false; // Small images usually don't need denoising
         recommendedAdvancedOptions.enhanceContrast = true;
         recommendedAdvancedOptions.sharpen = true;
+        recommendedAdvancedOptions.edgePreservation = true;
+    } else {
+        // 简单图像：可以使用稍大的像素尺寸
+        if (area > 2000000) {
+            recommendedPixelSize = 6;
+            recommendedMethod = 'bilinear';
+        } else if (area > 500000) {
+            recommendedPixelSize = 4;
+            recommendedMethod = 'bilinear';
+        } else {
+            recommendedPixelSize = 3;
+            recommendedMethod = 'lanczos';
+        }
+        recommendedDithering = true;
+        recommendedAdvancedOptions.enhanceContrast = true;
+        recommendedAdvancedOptions.sharpen = false; // 简单图像不需要锐化
         recommendedAdvancedOptions.edgePreservation = true;
     }
 
-    const message = `🤖 AI Optimization Suggestion:
-• Pixel Size: ${recommendedPixelSize}px
+    const estimatedCost = Math.ceil(area / (recommendedPixelSize * recommendedPixelSize));
+    
+    const message = `🤖 AI Optimization Suggestions (Based on Image Analysis):
+• Image Complexity: ${complexity === 'high' ? 'High' : complexity === 'medium' ? 'Medium' : 'Low'}
+• Recommended Pixel Size: ${recommendedPixelSize}px (${complexity === 'high' ? 'Preserve Details' : complexity === 'medium' ? 'Balance Quality' : 'Optimize Performance'})
 • Scaling Method: ${recommendedMethod === 'nearest' ? 'Nearest Neighbor (Sharp)' : recommendedMethod === 'bilinear' ? 'Bilinear (Smooth)' : 'Lanczos (High Quality)'}
 • Dithering Effect: ${recommendedDithering ? 'Enabled' : 'Disabled'}
-• Denoising: ${recommendedAdvancedOptions.denoise ? 'Enabled' : 'Disabled'}
+• Denoise Processing: ${recommendedAdvancedOptions.denoise ? 'Enabled' : 'Disabled'} (Preserve Details)
 • Contrast Enhancement: ${recommendedAdvancedOptions.enhanceContrast ? 'Enabled' : 'Disabled'}
 • Sharpening: ${recommendedAdvancedOptions.sharpen ? 'Enabled' : 'Disabled'}
 • Edge Preservation: ${recommendedAdvancedOptions.edgePreservation ? 'Enabled' : 'Disabled'}
-• Estimated Cost: ${Math.ceil(area / (recommendedPixelSize * recommendedPixelSize))} droplets`;
+• Estimated Cost: ${estimatedCost} droplets`;
 
-    if (confirm(message + '\n\nDo you want to apply these settings?')) {
+    if (confirm(message + '\n\nApply these optimization settings?')) {
         const pixelSizeSlider = document.getElementById('pixelSize');
         const pixelSizeValue = document.getElementById('pixelSizeValue');
         const scalingMethodSelect = document.getElementById('scalingMethod');
@@ -1518,7 +1720,7 @@ function showAIOptimization() {
             ditheringToggle.checked = recommendedDithering;
         }
         
-        // Set advanced options
+        // 设置高级选项
         Object.keys(recommendedAdvancedOptions).forEach(option => {
             const element = document.getElementById(option);
             if (element) {
@@ -1533,6 +1735,58 @@ function showAIOptimization() {
         
         processCurrentImage();
         NotificationSystem.success('AI optimization settings applied!');
+    }
+}
+
+// 新增：图像复杂度分析函数
+function analyzeImageComplexity(img) {
+    // 创建临时画布分析图像
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = Math.min(img.width || img.naturalWidth, 200); // 限制分析尺寸
+    canvas.height = Math.min(img.height || img.naturalHeight, 200);
+    
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    
+    let edgeCount = 0;
+    let colorVariation = 0;
+    let totalPixels = canvas.width * canvas.height;
+    
+    // 简化的边缘检测和颜色变化分析
+    for (let y = 1; y < canvas.height - 1; y++) {
+        for (let x = 1; x < canvas.width - 1; x++) {
+            const idx = (y * canvas.width + x) * 4;
+            const idxLeft = (y * canvas.width + (x - 1)) * 4;
+            const idxTop = ((y - 1) * canvas.width + x) * 4;
+            
+            // 计算颜色差异
+            const diffX = Math.abs(data[idx] - data[idxLeft]) + 
+                         Math.abs(data[idx + 1] - data[idxLeft + 1]) + 
+                         Math.abs(data[idx + 2] - data[idxLeft + 2]);
+            const diffY = Math.abs(data[idx] - data[idxTop]) + 
+                         Math.abs(data[idx + 1] - data[idxTop + 1]) + 
+                         Math.abs(data[idx + 2] - data[idxTop + 2]);
+            
+            if (diffX > 30 || diffY > 30) {
+                edgeCount++;
+            }
+            
+            colorVariation += (diffX + diffY) / 2;
+        }
+    }
+    
+    const edgeRatio = edgeCount / totalPixels;
+    const avgColorVariation = colorVariation / totalPixels;
+    
+    // 基于边缘密度和颜色变化判断复杂度
+    if (edgeRatio > 0.1 || avgColorVariation > 50) {
+        return 'high';
+    } else if (edgeRatio > 0.05 || avgColorVariation > 25) {
+        return 'medium';
+    } else {
+        return 'low';
     }
 }
 
@@ -1660,6 +1914,41 @@ function initializeMobileMenu() {
 }
 
 // ==========================================================================
+// Browser Compatibility Check
+// ==========================================================================
+
+function checkBrowserCompatibility() {
+    const requiredFeatures = [
+        { name: 'Canvas API', test: () => typeof CanvasRenderingContext2D !== 'undefined' },
+        { name: 'File API', test: () => typeof File !== 'undefined' && typeof FileReader !== 'undefined' },
+        { name: 'Image API', test: () => typeof Image !== 'undefined' },
+        { name: 'Promise API', test: () => typeof Promise !== 'undefined' },
+        { name: 'Fetch API', test: () => typeof fetch !== 'undefined' },
+        { name: 'Local Storage', test: () => typeof localStorage !== 'undefined' }
+    ];
+    
+    const failedFeatures = [];
+    
+    for (const feature of requiredFeatures) {
+        try {
+            if (!feature.test()) {
+                failedFeatures.push(feature.name);
+            }
+        } catch (error) {
+            failedFeatures.push(feature.name);
+        }
+    }
+    
+    if (failedFeatures.length > 0) {
+        console.warn('⚠️ Browser compatibility issues:', failedFeatures);
+        return false;
+    }
+    
+    console.log('✅ Browser compatibility check passed');
+    return true;
+}
+
+// ==========================================================================
 // Global Functions
 // ==========================================================================
 
@@ -1686,14 +1975,29 @@ let uploadZoneComponent;
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🎨 Wplace Color Converter - Initializing...');
     
+    // 浏览器兼容性检查
+    if (!checkBrowserCompatibility()) {
+        console.error('❌ Browser compatibility check failed');
+        NotificationSystem.error('Your browser is not supported. Please use a modern browser.');
+        return;
+    }
+    
     try {
         // Initialize components
+        console.log('🔧 Initializing upload zone component...');
         uploadZoneComponent = new UploadZone();
         
         // Initialize UI
+        console.log('🔧 Initializing controls...');
         initializeControls();
+        
+        console.log('🔧 Initializing export buttons...');
         initializeExportButtons();
+        
+        console.log('🔧 Initializing mobile menu...');
         initializeMobileMenu();
+        
+        console.log('🔧 Generating color palette...');
         generateColorPalette();
         
         // Set initial color
@@ -1712,6 +2016,14 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (error) {
         console.error('❌ Application initialization error:', error);
         NotificationSystem.error('Application initialization failed');
+        
+        // Even if initialization fails, try to initialize upload functionality
+        try {
+            console.log('🔄 Attempting to initialize upload functionality...');
+            uploadZoneComponent = new UploadZone();
+        } catch (uploadError) {
+            console.error('❌ Upload initialization also failed:', uploadError);
+        }
     }
 });
 

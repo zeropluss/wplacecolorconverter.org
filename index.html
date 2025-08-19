@@ -2726,9 +2726,9 @@ body {
                         <div class="control-group">
                             <label for="pixelSize" class="control-label">
                                 Pixel Size
-                                <span id="pixelSizeValue">8px</span>
+                                <span id="pixelSizeValue">2px</span>
                             </label>
-                            <input type="range" id="pixelSize" min="2" max="32" value="8" 
+                                                          <input type="range" id="pixelSize" min="1" max="32" value="2"  
                                    class="control-slider" aria-describedby="pixelSizeHelp">
                             <div id="pixelSizeHelp" class="control-help">
                                 Control the size of each pixel in the output
@@ -2767,10 +2767,10 @@ body {
                             <div class="advanced-options">
                                 <div class="option-item">
                                     <label for="denoise" class="option-label">
-                                        <input type="checkbox" id="denoise" class="option-checkbox" checked>
+                                        <input type="checkbox" id="denoise" class="option-checkbox">
                                         Denoise Processing
                                     </label>
-                                    <div class="option-help">Reduce image noise, improve clarity</div>
+                                    <div class="option-help">Reduce image noise, improve clarity (disabled by default to preserve details)</div>
                                 </div>
                                 
                                 <div class="option-item">
