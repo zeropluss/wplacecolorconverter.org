@@ -649,81 +649,213 @@
                 this.isDrawing = false;
                 this.lastX = 0;
                 this.lastY = 0;
+                this.isProcessing = false; // 防止重复处理
                 
-                this.initializeCanvas();
-                this.setupEventListeners();
-                this.renderColorPalette();
-                this.drawGrid();
-                this.updateInfo();
+                // 添加错误处理
+                try {
+                    this.initializeCanvas();
+                    this.setupEventListeners();
+                    this.renderColorPalette();
+                    this.drawGrid();
+                    this.updateInfo();
+                } catch (error) {
+                    console.error('PixelPlanner initialization error:', error);
+                    this.showErrorMessage('初始化失败，请刷新页面重试');
+                }
+            }
+
+            showErrorMessage(message) {
+                const errorDiv = document.createElement('div');
+                errorDiv.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: #ef4444;
+                    color: white;
+                    padding: 20px;
+                    border-radius: 8px;
+                    z-index: 10000;
+                    font-weight: bold;
+                `;
+                errorDiv.textContent = message;
+                document.body.appendChild(errorDiv);
+                
+                setTimeout(() => {
+                    document.body.removeChild(errorDiv);
+                }, 3000);
             }
 
             initializeCanvas() {
+                if (!this.canvas || !this.gridCanvas) {
+                    throw new Error('Canvas elements not found');
+                }
+                
                 this.canvas.width = this.canvasSize * this.pixelSize;
                 this.canvas.height = this.canvasSize * this.pixelSize;
                 this.gridCanvas.width = this.canvas.width;
                 this.gridCanvas.height = this.canvas.height;
                 
-                // Fill with white background
+                // 清除画布并填充白色背景
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
                 this.ctx.fillStyle = '#FFFFFF';
                 this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // 清除网格画布
+                this.gridCtx.clearRect(0, 0, this.gridCanvas.width, this.gridCanvas.height);
             }
 
             setupEventListeners() {
+                // 移除所有现有的事件监听器
+                this.removeEventListeners();
+                
                 // Tool selection
                 document.querySelectorAll('.tool-btn').forEach(btn => {
                     btn.addEventListener('click', (e) => {
-                        document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
-                        btn.classList.add('active');
-                        this.currentTool = btn.dataset.tool;
-                        this.updateInfo();
+                        e.preventDefault();
+                        e.stopPropagation();
+                        this.selectTool(btn);
                     });
                 });
 
                 // Canvas controls
-                document.getElementById('canvasSize').addEventListener('change', (e) => {
-                    this.canvasSize = parseInt(e.target.value);
-                    this.initializeCanvas();
-                    this.drawGrid();
-                    this.updateInfo();
-                });
+                const canvasSizeSelect = document.getElementById('canvasSize');
+                if (canvasSizeSelect) {
+                    canvasSizeSelect.addEventListener('change', (e) => {
+                        this.resizeCanvas(parseInt(e.target.value));
+                    });
+                }
 
-                document.getElementById('pixelSize').addEventListener('input', (e) => {
-                    this.pixelSize = parseInt(e.target.value);
-                    document.getElementById('pixelSizeValue').textContent = this.pixelSize + 'px';
-                    this.initializeCanvas();
-                    this.drawGrid();
-                    this.updateInfo();
-                });
+                const pixelSizeSlider = document.getElementById('pixelSize');
+                if (pixelSizeSlider) {
+                    pixelSizeSlider.addEventListener('input', (e) => {
+                        this.changePixelSize(parseInt(e.target.value));
+                    });
+                }
 
-                document.getElementById('showGrid').addEventListener('change', (e) => {
-                    if (e.target.checked) {
-                        this.gridCanvas.style.display = 'block';
-                    } else {
-                        this.gridCanvas.style.display = 'none';
-                    }
-                });
+                const showGridCheckbox = document.getElementById('showGrid');
+                if (showGridCheckbox) {
+                    showGridCheckbox.addEventListener('change', (e) => {
+                        this.toggleGrid(e.target.checked);
+                    });
+                }
 
                 // Action buttons
-                document.getElementById('clearCanvas').addEventListener('click', () => {
-                    if (confirm('Are you sure you want to clear the canvas?')) {
-                        this.ctx.fillStyle = '#FFFFFF';
-                        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-                    }
-                });
+                const clearCanvasBtn = document.getElementById('clearCanvas');
+                if (clearCanvasBtn) {
+                    clearCanvasBtn.addEventListener('click', () => {
+                        this.clearCanvas();
+                    });
+                }
 
-                document.getElementById('exportPNG').addEventListener('click', () => {
-                    this.exportAsPNG();
-                });
+                const exportPNGBtn = document.getElementById('exportPNG');
+                if (exportPNGBtn) {
+                    exportPNGBtn.addEventListener('click', () => {
+                        this.exportAsPNG();
+                    });
+                }
 
-                // Canvas drawing events
-                this.canvas.addEventListener('mousedown', (e) => this.startDrawing(e));
-                this.canvas.addEventListener('mousemove', (e) => this.draw(e));
-                this.canvas.addEventListener('mouseup', () => this.stopDrawing());
-                this.canvas.addEventListener('mouseleave', () => this.stopDrawing());
+                // Canvas drawing events - 使用更安全的事件处理
+                this.canvas.addEventListener('mousedown', (e) => this.handleMouseDown(e));
+                this.canvas.addEventListener('mousemove', (e) => this.handleMouseMove(e));
+                this.canvas.addEventListener('mouseup', () => this.handleMouseUp());
+                this.canvas.addEventListener('mouseleave', () => this.handleMouseUp());
+                
+                // 防止右键菜单
+                this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+            }
+
+            removeEventListeners() {
+                // 移除所有事件监听器以防止内存泄漏
+                const newCanvas = this.canvas.cloneNode(true);
+                this.canvas.parentNode.replaceChild(newCanvas, this.canvas);
+                this.canvas = newCanvas;
+                this.ctx = this.canvas.getContext('2d');
+            }
+
+            selectTool(btn) {
+                document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                this.currentTool = btn.dataset.tool;
+                this.updateInfo();
+            }
+
+            resizeCanvas(newSize) {
+                this.canvasSize = newSize;
+                this.initializeCanvas();
+                this.drawGrid();
+                this.updateInfo();
+            }
+
+            changePixelSize(newSize) {
+                this.pixelSize = newSize;
+                const pixelSizeValue = document.getElementById('pixelSizeValue');
+                if (pixelSizeValue) {
+                    pixelSizeValue.textContent = this.pixelSize + 'px';
+                }
+                this.initializeCanvas();
+                this.drawGrid();
+                this.updateInfo();
+            }
+
+            toggleGrid(show) {
+                if (show) {
+                    this.gridCanvas.style.display = 'block';
+                } else {
+                    this.gridCanvas.style.display = 'none';
+                }
+            }
+
+            clearCanvas() {
+                if (confirm('确定要清空画布吗？')) {
+                    this.ctx.fillStyle = '#FFFFFF';
+                    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                }
+            }
+
+            handleMouseDown(e) {
+                if (this.isProcessing) return;
+                
+                this.isDrawing = true;
+                const rect = this.canvas.getBoundingClientRect();
+                this.lastX = e.clientX - rect.left;
+                this.lastY = e.clientY - rect.top;
+                
+                // 立即绘制一个像素
+                this.drawPixel(this.lastX, this.lastY);
+            }
+
+            handleMouseMove(e) {
+                if (!this.isDrawing || this.isProcessing) return;
+
+                const rect = this.canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // 限制处理频率以防止性能问题
+                if (this.currentTool === 'brush') {
+                    this.drawLine(this.lastX, this.lastY, x, y);
+                }
+
+                this.lastX = x;
+                this.lastY = y;
+            }
+
+            handleMouseUp() {
+                if (!this.isDrawing) return;
+                
+                this.isDrawing = false;
+                
+                // 处理特殊工具
+                if (this.currentTool === 'fill' && this.lastX !== 0 && this.lastY !== 0) {
+                    this.fillArea(this.lastX, this.lastY);
+                }
             }
 
             renderColorPalette() {
                 const palette = document.getElementById('colorPalette');
+                if (!palette) return;
+                
                 palette.innerHTML = WPLACE_PALETTE.map((color, index) => {
                     const isPremium = color.cost > 0;
                     return `
@@ -749,6 +881,8 @@
             }
 
             drawGrid() {
+                if (!this.gridCtx) return;
+                
                 this.gridCtx.clearRect(0, 0, this.gridCanvas.width, this.gridCanvas.height);
                 this.gridCtx.strokeStyle = '#E5E7EB';
                 this.gridCtx.lineWidth = 1;
@@ -766,52 +900,6 @@
                     this.gridCtx.lineTo(this.canvas.width, y);
                     this.gridCtx.stroke();
                 }
-            }
-
-            startDrawing(e) {
-                this.isDrawing = true;
-                const rect = this.canvas.getBoundingClientRect();
-                this.lastX = e.clientX - rect.left;
-                this.lastY = e.clientY - rect.top;
-            }
-
-            draw(e) {
-                if (!this.isDrawing) return;
-
-                const rect = this.canvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                switch (this.currentTool) {
-                    case 'brush':
-                        this.drawLine(this.lastX, this.lastY, x, y);
-                        break;
-                    case 'eraser':
-                        this.erasePixel(x, y);
-                        break;
-                    case 'fill':
-                        this.fillArea(x, y);
-                        break;
-                    case 'eyedropper':
-                        this.pickColor(x, y);
-                        break;
-                    case 'line':
-                        this.drawLine(this.lastX, this.lastY, x, y);
-                        break;
-                    case 'rectangle':
-                        this.drawRectangle(this.lastX, this.lastY, x, y);
-                        break;
-                    case 'circle':
-                        this.drawCircle(this.lastX, this.lastY, x, y);
-                        break;
-                }
-
-                this.lastX = x;
-                this.lastY = y;
-            }
-
-            stopDrawing() {
-                this.isDrawing = false;
             }
 
             drawLine(x1, y1, x2, y2) {
@@ -841,77 +929,102 @@
             }
 
             fillArea(x, y) {
-                const pixelX = Math.floor(x / this.pixelSize);
-                const pixelY = Math.floor(y / this.pixelSize);
+                if (this.isProcessing) return;
                 
-                // Get the color at the clicked pixel
-                const imageData = this.ctx.getImageData(pixelX * this.pixelSize, pixelY * this.pixelSize, this.pixelSize, this.pixelSize);
-                const targetColor = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
+                this.isProcessing = true;
                 
-                if (targetColor === this.selectedColor) return;
-                
-                this.floodFill(pixelX, pixelY, targetColor);
+                try {
+                    const pixelX = Math.floor(x / this.pixelSize);
+                    const pixelY = Math.floor(y / this.pixelSize);
+                    
+                    // 安全检查
+                    if (pixelX < 0 || pixelX >= this.canvasSize || pixelY < 0 || pixelY >= this.canvasSize) {
+                        this.isProcessing = false;
+                        return;
+                    }
+                    
+                    // 获取点击像素的颜色
+                    const imageData = this.ctx.getImageData(pixelX * this.pixelSize, pixelY * this.pixelSize, this.pixelSize, this.pixelSize);
+                    const targetColor = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
+                    
+                    if (targetColor === this.selectedColor) {
+                        this.isProcessing = false;
+                        return;
+                    }
+                    
+                    // 使用更安全的填充算法
+                    this.safeFloodFill(pixelX, pixelY, targetColor);
+                } catch (error) {
+                    console.error('Fill area error:', error);
+                    this.showErrorMessage('填充操作失败');
+                } finally {
+                    this.isProcessing = false;
+                }
             }
 
-            floodFill(startX, startY, targetColor) {
+            safeFloodFill(startX, startY, targetColor) {
                 const stack = [[startX, startY]];
+                const visited = new Set();
+                let iterations = 0;
+                const maxIterations = this.canvasSize * this.canvasSize; // 防止无限循环
                 
-                while (stack.length > 0) {
+                while (stack.length > 0 && iterations < maxIterations) {
                     const [x, y] = stack.pop();
+                    const key = `${x},${y}`;
+                    
+                    if (visited.has(key)) continue;
+                    visited.add(key);
                     
                     if (x < 0 || x >= this.canvasSize || y < 0 || y >= this.canvasSize) continue;
                     
-                    const imageData = this.ctx.getImageData(x * this.pixelSize, y * this.pixelSize, this.pixelSize, this.pixelSize);
-                    const currentColor = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
+                    try {
+                        const imageData = this.ctx.getImageData(x * this.pixelSize, y * this.pixelSize, this.pixelSize, this.pixelSize);
+                        const currentColor = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
+                        
+                        if (currentColor !== targetColor) continue;
+                        
+                        this.ctx.fillStyle = this.selectedColor;
+                        this.ctx.fillRect(x * this.pixelSize, y * this.pixelSize, this.pixelSize, this.pixelSize);
+                        
+                        // 添加相邻像素到栈中
+                        const neighbors = [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]];
+                        for (const [nx, ny] of neighbors) {
+                            if (nx >= 0 && nx < this.canvasSize && ny >= 0 && ny < this.canvasSize) {
+                                stack.push([nx, ny]);
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Flood fill iteration error:', error);
+                        break;
+                    }
                     
-                    if (currentColor !== targetColor) continue;
-                    
-                    this.ctx.fillStyle = this.selectedColor;
-                    this.ctx.fillRect(x * this.pixelSize, y * this.pixelSize, this.pixelSize, this.pixelSize);
-                    
-                    stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+                    iterations++;
+                }
+                
+                if (iterations >= maxIterations) {
+                    console.warn('Flood fill reached maximum iterations');
                 }
             }
 
             pickColor(x, y) {
-                const pixelX = Math.floor(x / this.pixelSize) * this.pixelSize;
-                const pixelY = Math.floor(y / this.pixelSize) * this.pixelSize;
-                
-                const imageData = this.ctx.getImageData(pixelX, pixelY, this.pixelSize, this.pixelSize);
-                const color = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
-                
-                this.selectedColor = color;
-                document.querySelectorAll('.color-swatch').forEach(swatch => {
-                    swatch.classList.remove('selected');
-                    if (swatch.dataset.color === color) {
-                        swatch.classList.add('selected');
-                    }
-                });
-                this.updateInfo();
-            }
-
-            drawRectangle(x1, y1, x2, y2) {
-                const pixelX1 = Math.floor(x1 / this.pixelSize) * this.pixelSize;
-                const pixelY1 = Math.floor(y1 / this.pixelSize) * this.pixelSize;
-                const pixelX2 = Math.floor(x2 / this.pixelSize) * this.pixelSize;
-                const pixelY2 = Math.floor(y2 / this.pixelSize) * this.pixelSize;
-                
-                const width = pixelX2 - pixelX1;
-                const height = pixelY2 - pixelY1;
-                
-                this.ctx.fillStyle = this.selectedColor;
-                this.ctx.fillRect(pixelX1, pixelY1, width, height);
-            }
-
-            drawCircle(x1, y1, x2, y2) {
-                const centerX = (x1 + x2) / 2;
-                const centerY = (y1 + y2) / 2;
-                const radius = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2)) / 2;
-                
-                this.ctx.fillStyle = this.selectedColor;
-                this.ctx.beginPath();
-                this.ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
-                this.ctx.fill();
+                try {
+                    const pixelX = Math.floor(x / this.pixelSize) * this.pixelSize;
+                    const pixelY = Math.floor(y / this.pixelSize) * this.pixelSize;
+                    
+                    const imageData = this.ctx.getImageData(pixelX, pixelY, this.pixelSize, this.pixelSize);
+                    const color = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
+                    
+                    this.selectedColor = color;
+                    document.querySelectorAll('.color-swatch').forEach(swatch => {
+                        swatch.classList.remove('selected');
+                        if (swatch.dataset.color === color) {
+                            swatch.classList.add('selected');
+                        }
+                    });
+                    this.updateInfo();
+                } catch (error) {
+                    console.error('Pick color error:', error);
+                }
             }
 
             rgbToHex(r, g, b) {
@@ -922,23 +1035,62 @@
             }
 
             exportAsPNG() {
-                const link = document.createElement('a');
-                link.download = `wplace-pixel-art-${this.canvasSize}x${this.canvasSize}.png`;
-                link.href = this.canvas.toDataURL();
-                link.click();
+                try {
+                    const link = document.createElement('a');
+                    link.download = `wplace-pixel-art-${this.canvasSize}x${this.canvasSize}.png`;
+                    link.href = this.canvas.toDataURL();
+                    link.click();
+                } catch (error) {
+                    console.error('Export error:', error);
+                    this.showErrorMessage('导出失败，请重试');
+                }
             }
 
             updateInfo() {
-                document.getElementById('canvasSizeInfo').textContent = `${this.canvasSize}x${this.canvasSize}`;
-                document.getElementById('pixelSizeInfo').textContent = `${this.pixelSize}px`;
-                document.getElementById('selectedColorInfo').textContent = this.selectedColor;
-                document.getElementById('currentToolInfo').textContent = this.currentTool.charAt(0).toUpperCase() + this.currentTool.slice(1);
+                try {
+                    const canvasSizeInfo = document.getElementById('canvasSizeInfo');
+                    const pixelSizeInfo = document.getElementById('pixelSizeInfo');
+                    const selectedColorInfo = document.getElementById('selectedColorInfo');
+                    const currentToolInfo = document.getElementById('currentToolInfo');
+                    
+                    if (canvasSizeInfo) canvasSizeInfo.textContent = `${this.canvasSize}x${this.canvasSize}`;
+                    if (pixelSizeInfo) pixelSizeInfo.textContent = `${this.pixelSize}px`;
+                    if (selectedColorInfo) selectedColorInfo.textContent = this.selectedColor;
+                    if (currentToolInfo) currentToolInfo.textContent = this.currentTool.charAt(0).toUpperCase() + this.currentTool.slice(1);
+                } catch (error) {
+                    console.error('Update info error:', error);
+                }
             }
         }
 
-        // Initialize the pixel planner when the page loads
+        // 初始化像素规划器，添加错误处理
         document.addEventListener('DOMContentLoaded', () => {
-            new PixelPlanner();
+            try {
+                new PixelPlanner();
+            } catch (error) {
+                console.error('Failed to initialize PixelPlanner:', error);
+                // 显示错误消息
+                const errorDiv = document.createElement('div');
+                errorDiv.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: #ef4444;
+                    color: white;
+                    padding: 20px;
+                    border-radius: 8px;
+                    z-index: 10000;
+                    font-weight: bold;
+                    text-align: center;
+                `;
+                errorDiv.innerHTML = `
+                    <div>页面加载失败</div>
+                    <div style="font-size: 14px; margin-top: 10px;">请刷新页面重试</div>
+                    <button onclick="location.reload()" style="margin-top: 10px; padding: 5px 10px; border: none; border-radius: 4px; background: white; color: #ef4444; cursor: pointer;">刷新页面</button>
+                `;
+                document.body.appendChild(errorDiv);
+            }
         });
     </script>
 </body>

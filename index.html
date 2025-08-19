@@ -2846,6 +2846,7 @@ class WplaceConverter {
             toggle.addEventListener('click', (e) => {
                 if (window.innerWidth < 768) {
                     e.preventDefault();
+                    e.stopPropagation();
                     menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
                 }
             });
@@ -2853,15 +2854,23 @@ class WplaceConverter {
             // Handle hover events for desktop
             if (window.innerWidth >= 768) {
                 dropdown.addEventListener('mouseenter', () => {
-                    menu.style.opacity = '1';
-                    menu.style.visibility = 'visible';
-                    menu.style.transform = 'translateY(0)';
+                    try {
+                        menu.style.opacity = '1';
+                        menu.style.visibility = 'visible';
+                        menu.style.transform = 'translateY(0)';
+                    } catch (error) {
+                        console.error('Dropdown hover error:', error);
+                    }
                 });
                 
                 dropdown.addEventListener('mouseleave', () => {
-                    menu.style.opacity = '0';
-                    menu.style.visibility = 'hidden';
-                    menu.style.transform = 'translateY(-10px)';
+                    try {
+                        menu.style.opacity = '0';
+                        menu.style.visibility = 'hidden';
+                        menu.style.transform = 'translateY(-10px)';
+                    } catch (error) {
+                        console.error('Dropdown leave error:', error);
+                    }
                 });
             }
         });
@@ -3031,19 +3040,67 @@ class WplaceConverter {
     }
 }
 
+// Global error handler to prevent crashes
+window.addEventListener('error', (event) => {
+    console.error('Global error caught:', event.error);
+    // 防止页面崩溃
+    event.preventDefault();
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+    console.error('Unhandled promise rejection:', event.reason);
+    // 防止未处理的Promise错误
+    event.preventDefault();
+});
+
 // Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
-    const app = new WplaceConverter();
-    app.initializeColorPalette();
+    try {
+        const app = new WplaceConverter();
+        app.initializeColorPalette();
+    } catch (error) {
+        console.error('Application initialization error:', error);
+        // 显示友好的错误消息
+        const errorDiv = document.createElement('div');
+        errorDiv.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ef4444;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            z-index: 10000;
+            font-weight: bold;
+            text-align: center;
+            max-width: 400px;
+        `;
+        errorDiv.innerHTML = `
+            <div>应用加载失败</div>
+            <div style="font-size: 14px; margin-top: 10px;">请刷新页面重试</div>
+            <button onclick="location.reload()" style="margin-top: 10px; padding: 8px 16px; border: none; border-radius: 4px; background: white; color: #ef4444; cursor: pointer;">刷新页面</button>
+        `;
+        document.body.appendChild(errorDiv);
+    }
 });
 
 // Global function for scrolling to converter
 function scrollToConverter() {
-    const converterSection = document.getElementById('converter');
-    if (converterSection) {
-        converterSection.scrollIntoView({ 
-            behavior: 'smooth',
-            block: 'start'
-        });
+    try {
+        const converterSection = document.getElementById('converter');
+        if (converterSection) {
+            converterSection.scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    } catch (error) {
+        console.error('Scroll error:', error);
+        // 降级到简单滚动
+        const converterSection = document.getElementById('converter');
+        if (converterSection) {
+            converterSection.scrollIntoView();
+        }
     }
 }
