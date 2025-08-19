@@ -3286,6 +3286,9 @@ window.addEventListener('unhandledrejection', (event) => {
 document.addEventListener('DOMContentLoaded', () => {
     console.log('DOM Content Loaded - Starting application initialization...');
     
+    // 立即测试基本功能
+    testBasicFunctionality();
+    
     try {
         console.log('Creating WplaceConverter instance...');
         const app = new WplaceConverter();
@@ -3304,6 +3307,41 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('Upload zone found:', !!uploadZone);
         console.log('File input found:', !!fileInput);
         
+        // 强制重新绑定事件
+        if (modeButtons.length > 0) {
+            console.log('Re-binding mode button events...');
+            modeButtons.forEach(btn => {
+                btn.onclick = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('Mode button clicked:', e.target.textContent.trim());
+                    
+                    modeButtons.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-checked', 'false');
+                    });
+                    
+                    e.target.classList.add('active');
+                    e.target.setAttribute('aria-checked', 'true');
+                };
+            });
+        }
+        
+        if (uploadZone && fileInput) {
+            console.log('Re-binding upload events...');
+            uploadZone.onclick = () => {
+                console.log('Upload zone clicked');
+                fileInput.click();
+            };
+            
+            fileInput.onchange = (e) => {
+                console.log('File input changed:', e.target.files);
+                if (e.target.files.length > 0) {
+                    app.handleFiles(e.target.files);
+                }
+            };
+        }
+        
         // 添加一些调试信息到页面
         const debugInfo = document.createElement('div');
         debugInfo.style.cssText = `
@@ -3316,21 +3354,24 @@ document.addEventListener('DOMContentLoaded', () => {
             border-radius: 5px;
             font-size: 12px;
             z-index: 10000;
-            display: none;
+            display: block;
         `;
         debugInfo.innerHTML = `
+            <div>✅ App Loaded</div>
             <div>Mode Buttons: ${modeButtons.length}</div>
             <div>Upload Zone: ${!!uploadZone}</div>
             <div>File Input: ${!!fileInput}</div>
+            <div>Click to test!</div>
         `;
         document.body.appendChild(debugInfo);
         
-        // 按F12显示调试信息
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'F12') {
-                debugInfo.style.display = debugInfo.style.display === 'none' ? 'block' : 'none';
+        // 点击调试信息测试功能
+        debugInfo.onclick = () => {
+            console.log('Debug info clicked - testing functionality...');
+            if (uploadZone) {
+                uploadZone.click();
             }
-        });
+        };
         
     } catch (error) {
         console.error('Application initialization error:', error);
@@ -3358,6 +3399,24 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.appendChild(errorDiv);
     }
 });
+
+// 测试基本功能
+function testBasicFunctionality() {
+    console.log('Testing basic functionality...');
+    
+    // 测试DOM元素是否存在
+    const testElements = [
+        '.mode-btn',
+        '#uploadZone', 
+        '#fileInput',
+        '.preview-container'
+    ];
+    
+    testElements.forEach(selector => {
+        const element = document.querySelector(selector);
+        console.log(`${selector}: ${element ? '✅ Found' : '❌ Not found'}`);
+    });
+}
 
 // Global function for scrolling to converter
 function scrollToConverter() {
