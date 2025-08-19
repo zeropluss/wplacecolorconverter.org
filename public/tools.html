@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools & Scripts - Wplace Color Converter</title>
+    <meta name="description" content="Enhance your Wplace experience with powerful tools and scripts. Discover Blue Marble template overlay and other community tools for pixel art creation.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="canonical" href="https://wplacecolorconverter.org/tools.html">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Analytics -->
+    <script defer data-domain="wplacecolorconverter.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVTD6JN9XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PVTD6JN9XZ');
+    </script>
+    
+    <style>
+        .content-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-4);
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            background: linear-gradient(135deg, var(--primary-600), var(--accent-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-6);
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--space-8);
+            margin-bottom: var(--space-12);
+        }
+        
+        .tool-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card:hover {
+            border-color: var(--primary-300);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .tool-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .tool-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .tool-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-6);
+        }
+        
+        .tool-features {
+            margin-bottom: var(--space-6);
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+            padding: var(--space-3);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+        
+        .feature-icon {
+            color: var(--primary-500);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .feature-text {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        .tool-stats {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .stat-icon {
+            font-size: 1rem;
+        }
+        
+        .tool-actions {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: var(--primary-600);
+            color: white;
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--border-light);
+            transition: all var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-300);
+            text-decoration: none;
+        }
+        
+        .installation-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-12);
+        }
+        
+        .installation-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: var(--space-6);
+            color: var(--text-primary);
+            text-align: center;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+        }
+        
+        .step-card {
+            text-align: center;
+            padding: var(--space-6);
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-600);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto var(--space-4);
+        }
+        
+        .step-title {
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+            color: var(--text-primary);
+        }
+        
+        .step-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .community-section {
+            text-align: center;
+            padding: var(--space-8);
+            background: linear-gradient(135deg, var(--primary-50), var(--accent-50));
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--space-8);
+        }
+        
+        .community-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+        
+        .community-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .community-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+        
+        .community-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-6);
+            background: var(--primary-600);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            transition: all var(--transition-base);
+        }
+        
+        .community-link:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-card {
+                padding: var(--space-6);
+            }
+            
+            .tool-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .community-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-page">
+        <a href="../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="page-header">
+            <h1 class="page-title">Tools & Scripts</h1>
+            <p class="page-subtitle">Enhance your Wplace experience with powerful tools and scripts designed to make pixel art creation more efficient and enjoyable</p>
+        </div>
+        
+        <div class="tools-grid">
+            <!-- Blue Marble Tool -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">🔵</div>
+                    <div>
+                        <h2 class="tool-title">Blue Marble</h2>
+                        <p class="tool-subtitle">Template Overlay Userscript</p>
+                    </div>
+                </div>
+                
+                <p class="tool-description">
+                    A versatile template overlay userscript for wplace.live that adds powerful features to help you create pixel art more efficiently. Layer your reference images directly onto the canvas for easy tracing and precise positioning.
+                </p>
+                
+                <div class="tool-features">
+                    <h3>Key Features</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">🖼️</span>
+                            <span class="feature-text">Template overlay with perfect alignment system</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <span class="feature-text">Tile and pixel coordinates for precise positioning</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🎨</span>
+                            <span class="feature-text">Enhanced UI with movable color palette</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📊</span>
+                            <span class="feature-text">Shows pixels needed to level up</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🔍</span>
+                            <span class="feature-text">Eyedropper tool for template colors</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">⚙️</span>
+                            <span class="feature-text">Customizable display settings</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="tool-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">⭐</span>
+                        <span>277 stars</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🍴</span>
+                        <span>73 forks</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">📄</span>
+                        <span>MPL-2.0 license</span>
+                    </div>
+                </div>
+                
+                <div class="tool-actions">
+                    <a href="https://github.com/blue-marble/blue-marble" class="btn-primary" target="_blank">
+                        <span>View on GitHub</span>
+                    </a>
+                    <a href="https://github.com/blue-marble/blue-marble/releases" class="btn-secondary" target="_blank">
+                        <span>Download Latest</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Wplace Color Converter -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">🎨</div>
+                    <div>
+                        <h2 class="tool-title">Wplace Color Converter</h2>
+                        <p class="tool-subtitle">Image to Pixel Art Converter</p>
+                    </div>
+                </div>
+                
+                <p class="tool-description">
+                    Our flagship tool that converts any image into pixel art using the official Wplace 64-color palette. Features advanced color matching algorithms, multiple scaling methods, and real-time preview.
+                </p>
+                
+                <div class="tool-features">
+                    <h3>Key Features</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">🖼️</span>
+                            <span class="feature-text">Convert any image to pixel art</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <span class="feature-text">64-color Wplace palette support</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">⚡</span>
+                            <span class="feature-text">Multiple scaling algorithms</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🔍</span>
+                            <span class="feature-text">Real-time preview</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📱</span>
+                            <span class="feature-text">Mobile-friendly interface</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🔒</span>
+                            <span class="feature-text">Privacy-first design</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="tool-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🚀</span>
+                        <span>100% Free</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🌐</span>
+                        <span>Browser-based</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🔒</span>
+                        <span>No uploads</span>
+                    </div>
+                </div>
+                
+                <div class="tool-actions">
+                    <a href="../index.html" class="btn-primary">
+                        <span>Try Converter</span>
+                    </a>
+                    <a href="tutorial.html" class="btn-secondary">
+                        <span>View Tutorial</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Pixel Planner -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">✏️</div>
+                    <div>
+                        <h2 class="tool-title">Pixel Planner</h2>
+                        <p class="tool-subtitle">Interactive Drawing Tool</p>
+                    </div>
+                </div>
+                
+                <p class="tool-description">
+                    Create pixel art from scratch with our interactive drawing tool. Features multiple drawing tools, grid display, and export functionality perfect for planning your Wplace artwork.
+                </p>
+                
+                <div class="tool-features">
+                    <h3>Key Features</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">🖌️</span>
+                            <span class="feature-text">Multiple drawing tools</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🎨</span>
+                            <span class="feature-text">Wplace color palette integration</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📐</span>
+                            <span class="feature-text">Adjustable canvas size</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🔍</span>
+                            <span class="feature-text">Zoom and pan controls</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">💾</span>
+                            <span class="feature-text">Export as PNG</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📱</span>
+                            <span class="feature-text">Mobile responsive</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="tool-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🚀</span>
+                        <span>100% Free</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🎯</span>
+                        <span>8 Tools</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">📐</span>
+                        <span>16x16 to 128x128</span>
+                    </div>
+                </div>
+                
+                <div class="tool-actions">
+                    <a href="pixel-planner.html" class="btn-primary">
+                        <span>Open Planner</span>
+                    </a>
+                    <a href="faq.html" class="btn-secondary">
+                        <span>Learn More</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Installation Guide -->
+        <div class="installation-section">
+            <h2 class="installation-title">Quick Installation Guide</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Install TamperMonkey</h3>
+                    <p class="step-description">Download and install the TamperMonkey browser extension from your browser's extension store</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Install Blue Marble</h3>
+                    <p class="step-description">Click the one-click install link from the GitHub repository to automatically install the script</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Refresh wplace.live</h3>
+                    <p class="step-description">Refresh the wplace.live page to activate the Blue Marble script and see the new features</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Start Creating</h3>
+                    <p class="step-description">Use the template overlay and enhanced tools to create pixel art more efficiently</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Community Section -->
+        <div class="community-section">
+            <h2 class="community-title">Join the Community</h2>
+            <p class="community-description">
+                Connect with other Wplace creators, share your artwork, and get help with tools and scripts. Our community is always growing and welcoming new members!
+            </p>
+            <div class="community-links">
+                <a href="https://discord.gg/wplace" class="community-link" target="_blank">
+                    💬 Join Discord
+                </a>
+                <a href="https://reddit.com/r/wplace" class="community-link" target="_blank">
+                    🔴 Reddit Community
+                </a>
+                <a href="https://youtube.com/@wplace" class="community-link" target="_blank">
+                    📺 YouTube Channel
+                </a>
+                <a href="https://github.com/wplace-community" class="community-link" target="_blank">
+                    💻 GitHub
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

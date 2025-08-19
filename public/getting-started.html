@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started - Wplace Color Converter</title>
+    <meta name="description" content="Learn how to get started with Wplace Color Converter in just four simple steps. Join the creative pixel art community and begin your digital art journey.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="canonical" href="https://wplacecolorconverter.org/getting-started.html">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Analytics -->
+    <script defer data-domain="wplacecolorconverter.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVTD6JN9XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PVTD6JN9XZ');
+    </script>
+    
+    <style>
+        .content-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-4);
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            background: linear-gradient(135deg, var(--primary-600), var(--accent-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-6);
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .intro-section {
+            background: linear-gradient(135deg, var(--primary-50), var(--accent-50));
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-12);
+            text-align: center;
+        }
+        
+        .intro-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+        
+        .intro-description {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .steps-section {
+            margin-bottom: var(--space-12);
+        }
+        
+        .steps-title {
+            font-size: 2rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: var(--space-8);
+            color: var(--text-primary);
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-8);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .step-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            text-align: center;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-card:hover {
+            border-color: var(--primary-300);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-600), var(--accent-500));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto var(--space-6);
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+        
+        .step-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-6);
+        }
+        
+        .step-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: var(--space-6);
+        }
+        
+        .step-features li {
+            padding: var(--space-2) 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .step-features li::before {
+            content: "✓";
+            color: var(--primary-500);
+            font-weight: bold;
+            margin-right: var(--space-2);
+        }
+        
+        .step-action {
+            background: var(--primary-600);
+            color: white;
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-base);
+            display: inline-block;
+        }
+        
+        .step-action:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        .tools-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-12);
+        }
+        
+        .tools-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: var(--space-6);
+            color: var(--text-primary);
+        }
+        
+        .tools-description {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+        }
+        
+        .tool-item {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-base);
+        }
+        
+        .tool-item:hover {
+            border-color: var(--primary-300);
+            transform: translateY(-2px);
+        }
+        
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-3);
+        }
+        
+        .tool-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .tool-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .community-section {
+            background: linear-gradient(135deg, var(--accent-50), var(--primary-50));
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-8);
+            text-align: center;
+        }
+        
+        .community-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+        
+        .community-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .community-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+        
+        .community-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-6);
+            background: var(--primary-600);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            transition: all var(--transition-base);
+        }
+        
+        .community-link:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        .tips-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+        }
+        
+        .tips-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: var(--space-6);
+            color: var(--text-primary);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+        }
+        
+        .tip-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            border: 1px solid var(--border-light);
+        }
+        
+        .tip-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+        
+        .tip-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-600);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .tip-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .tip-content {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-card {
+                padding: var(--space-6);
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .community-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-page">
+        <a href="../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="page-header">
+            <h1 class="page-title">Getting Started</h1>
+            <p class="page-subtitle">Just four simple steps to join Wplace's creative and vibrant global pixel art community and begin your digital art creation journey</p>
+        </div>
+        
+        <!-- Introduction Section -->
+        <div class="intro-section">
+            <h2 class="intro-title">Welcome to Wplace Color Converter!</h2>
+            <p class="intro-description">
+                Whether you're a seasoned pixel artist or just starting your creative journey, our tools are designed to make pixel art creation accessible, enjoyable, and efficient. Follow these simple steps to get started and join our growing community of creators.
+            </p>
+        </div>
+        
+        <!-- Steps Section -->
+        <div class="steps-section">
+            <h2 class="steps-title">Four Steps to Get Started</h2>
+            <div class="steps-grid">
+                <!-- Step 1 -->
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Visit Platform</h3>
+                    <p class="step-description">
+                        Go to wplace.live to see the real-time collaborative Wplace pixel art canvas. Open your browser, enter the Wplace URL to access immediately, no software download required.
+                    </p>
+                    <ul class="step-features">
+                        <li>No registration required</li>
+                        <li>Instant access to canvas</li>
+                        <li>Works on all devices</li>
+                    </ul>
+                    <a href="https://wplace.live" class="step-action" target="_blank">
+                        Visit Wplace.live
+                    </a>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Explore Canvas</h3>
+                    <p class="step-description">
+                        Browse the canvas to see other users' creations and understand how the platform works. Use zoom and pan functions to discover amazing pixel artworks from around the world.
+                    </p>
+                    <ul class="step-features">
+                        <li>Explore global artwork</li>
+                        <li>Learn from others</li>
+                        <li>Understand the system</li>
+                    </ul>
+                    <a href="tutorial.html" class="step-action">
+                        View Tutorial
+                    </a>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Start Creating</h3>
+                    <p class="step-description">
+                        Select colors and click positions to place pixels, contributing to collaborative artworks. Every pixel matters, each of your strokes becomes part of a global artwork.
+                    </p>
+                    <ul class="step-features">
+                        <li>Use our color converter</li>
+                        <li>Plan with pixel planner</li>
+                        <li>Contribute to community</li>
+                    </ul>
+                    <a href="../index.html" class="step-action">
+                        Start Converting
+                    </a>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Join Community</h3>
+                    <p class="step-description">
+                        Connect with other users, participate in collaborative projects and make creative friends. Join discussion groups, participate in large projects, work with like-minded creators.
+                    </p>
+                    <ul class="step-features">
+                        <li>Join Discord server</li>
+                        <li>Follow on social media</li>
+                        <li>Share your artwork</li>
+                    </ul>
+                    <a href="https://discord.gg/wplace" class="step-action" target="_blank">
+                        Join Discord
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tools Section -->
+        <div class="tools-section">
+            <h2 class="tools-title">Essential Tools for Success</h2>
+            <p class="tools-description">
+                Our comprehensive suite of tools is designed to enhance your Wplace experience and make pixel art creation more efficient and enjoyable.
+            </p>
+            <div class="tools-grid">
+                <div class="tool-item">
+                    <div class="tool-icon">🎨</div>
+                    <h3 class="tool-name">Color Converter</h3>
+                    <p class="tool-description">Convert any image to pixel art using the official Wplace 64-color palette with advanced algorithms.</p>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon">✏️</div>
+                    <h3 class="tool-name">Pixel Planner</h3>
+                    <p class="tool-description">Create pixel art from scratch with our interactive drawing tool and multiple drawing instruments.</p>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon">🎯</div>
+                    <h3 class="tool-name">Color Palette</h3>
+                    <p class="tool-description">Explore the complete 64-color Wplace palette with hex codes and color information.</p>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon">🔵</div>
+                    <h3 class="tool-name">Blue Marble</h3>
+                    <p class="tool-description">Template overlay userscript for enhanced drawing experience on wplace.live.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Community Section -->
+        <div class="community-section">
+            <h2 class="community-title">Join Our Creative Community</h2>
+            <p class="community-description">
+                Connect with millions of Wplace creators from around the world. Share your artwork, get inspired by others, and participate in collaborative projects. Our community is always growing and welcoming new members!
+            </p>
+            <div class="community-links">
+                <a href="https://discord.gg/wplace" class="community-link" target="_blank">
+                    💬 Join Discord
+                </a>
+                <a href="https://reddit.com/r/wplace" class="community-link" target="_blank">
+                    🔴 Reddit Community
+                </a>
+                <a href="https://youtube.com/@wplace" class="community-link" target="_blank">
+                    📺 YouTube Channel
+                </a>
+                <a href="https://github.com/wplace-community" class="community-link" target="_blank">
+                    💻 GitHub
+                </a>
+            </div>
+        </div>
+        
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <h2 class="tips-title">Pro Tips for Beginners</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <div class="tip-icon">🎨</div>
+                        <h3 class="tip-title">Start Simple</h3>
+                    </div>
+                    <p class="tip-content">
+                        Begin with simple designs and gradually work your way up to more complex artwork. Practice with basic shapes and limited color palettes to build your skills.
+                    </p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <div class="tip-icon">🔍</div>
+                        <h3 class="tip-title">Use References</h3>
+                    </div>
+                    <p class="tip-content">
+                        Use our color converter to convert reference images into pixel art. This helps you understand how real-world objects translate to pixel form.
+                    </p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <div class="tip-icon">👥</div>
+                        <h3 class="tip-title">Collaborate</h3>
+                    </div>
+                    <p class="tip-content">
+                        Join collaborative projects and work with other artists. This is a great way to learn new techniques and make friends in the community.
+                    </p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <div class="tip-icon">📱</div>
+                        <h3 class="tip-title">Plan Ahead</h3>
+                    </div>
+                    <p class="tip-content">
+                        Use our pixel planner to sketch out your ideas before placing pixels on the main canvas. This saves time and helps avoid mistakes.
+                    </p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <div class="tip-icon">🎯</div>
+                        <h3 class="tip-title">Learn the Palette</h3>
+                    </div>
+                    <p class="tip-content">
+                        Familiarize yourself with the Wplace color palette. Understanding which colors work well together will improve your artwork significantly.
+                    </p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <div class="tip-icon">⏰</div>
+                        <h3 class="tip-title">Be Patient</h3>
+                    </div>
+                    <p class="tip-content">
+                        Pixel art takes time to master. Don't get discouraged if your first attempts don't look perfect. Keep practicing and you'll improve over time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

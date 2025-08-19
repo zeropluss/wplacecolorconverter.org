@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wplace Pixel Planner - Create Pixel Art</title>
+    <meta name="description" content="Plan and create pixel art for Wplace.live with our interactive pixel planner. Draw, design, and export your pixel art using the official Wplace 64-color palette.">
+    <link rel="icon" href="../favicon-32x32.png" type="image/png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    
+    <!-- Analytics -->
+    <script defer data-domain="wplacecolorconverter.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVTD6JN9XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PVTD6JN9XZ');
+    </script>
+    
+    <style>
+        :root {
+            --primary-50: #f0f9ff;
+            --primary-100: #e0f2fe;
+            --primary-200: #bae6fd;
+            --primary-300: #7dd3fc;
+            --primary-400: #38bdf8;
+            --primary-500: #0ea5e9;
+            --primary-600: #0284c7;
+            --primary-700: #0369a1;
+            --primary-800: #075985;
+            --primary-900: #0c4a6e;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --success-500: #10b981;
+            --warning-500: #f59e0b;
+            --error-500: #ef4444;
+            --border-light: #e5e7eb;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius-sm: 0.25rem;
+            --radius-md: 0.375rem;
+            --radius-lg: 0.5rem;
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --transition-base: 0.15s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .content-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding: var(--space-6) 0;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--space-4);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-4);
+            transition: color var(--transition-base);
+        }
+
+        .back-link:hover {
+            color: var(--primary-600);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: var(--space-8);
+            padding: var(--space-8) 0;
+            flex: 1;
+        }
+
+        .main-content {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+
+        .panel {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: var(--space-6);
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+
+        /* Canvas Container */
+        .canvas-container {
+            position: relative;
+            background: var(--bg-secondary);
+            padding: var(--space-6);
+            min-height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: white;
+        }
+
+        #pixelCanvas {
+            display: block;
+            cursor: crosshair;
+        }
+
+        .canvas-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Tools Panel */
+        .tools-panel {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding: var(--space-4);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+        }
+
+        .tool-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--space-3);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tool-btn:hover {
+            border-color: var(--primary-300);
+            background: var(--primary-50);
+        }
+
+        .tool-btn.active {
+            border-color: var(--primary-500);
+            background: var(--primary-100);
+            color: var(--primary-700);
+        }
+
+        .tool-icon {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-1);
+        }
+
+        /* Canvas Controls */
+        .canvas-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-3);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .control-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .control-input {
+            padding: var(--space-2) var(--space-3);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            background: var(--bg-primary);
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        /* Color Palette */
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: var(--space-1);
+            margin-bottom: var(--space-4);
+        }
+
+        .color-swatch {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border-light);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+            z-index: 10;
+        }
+
+        .color-swatch.selected {
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+        }
+
+        .color-swatch.premium::after {
+            content: '💎';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 0.6rem;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+        }
+
+        .btn {
+            padding: var(--space-3) var(--space-6);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+        }
+
+        .btn-primary {
+            background: var(--primary-600);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-700);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-200);
+        }
+
+        .btn-danger {
+            background: var(--error-500);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* Info Panel */
+        .info-panel {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: var(--space-6);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                gap: var(--space-6);
+            }
+
+            .sidebar {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .canvas-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .color-palette {
+                grid-template-columns: repeat(6, 1fr);
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-8);
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-light);
+            border-top: 2px solid var(--primary-500);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: var(--space-2);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-page">
+        <header class="page-header">
+            <div class="container">
+                <a href="../index.html" class="back-link">
+                    ← Back to Home
+                </a>
+                <h1 class="page-title">🎨 Wplace Pixel Planner</h1>
+                <p class="page-subtitle">
+                    Create and plan your pixel art for Wplace.live. Draw on the canvas, use the official 64-color palette, and export your designs.
+                </p>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="main-layout">
+                <div class="main-content">
+                    <div class="tools-panel">
+                        <div class="tools-grid">
+                            <button class="tool-btn active" data-tool="brush">
+                                <span class="tool-icon">🖌️</span>
+                                <span>Brush</span>
+                            </button>
+                            <button class="tool-btn" data-tool="eraser">
+                                <span class="tool-icon">🧽</span>
+                                <span>Eraser</span>
+                            </button>
+                            <button class="tool-btn" data-tool="fill">
+                                <span class="tool-icon">🪣</span>
+                                <span>Fill</span>
+                            </button>
+                            <button class="tool-btn" data-tool="eyedropper">
+                                <span class="tool-icon">👁️</span>
+                                <span>Pick</span>
+                            </button>
+                            <button class="tool-btn" data-tool="line">
+                                <span class="tool-icon">📏</span>
+                                <span>Line</span>
+                            </button>
+                            <button class="tool-btn" data-tool="rectangle">
+                                <span class="tool-icon">⬜</span>
+                                <span>Rect</span>
+                            </button>
+                            <button class="tool-btn" data-tool="circle">
+                                <span class="tool-icon">⭕</span>
+                                <span>Circle</span>
+                            </button>
+                            <button class="tool-btn" data-tool="move">
+                                <span class="tool-icon">✋</span>
+                                <span>Move</span>
+                            </button>
+                        </div>
+
+                        <div class="canvas-controls">
+                            <div class="control-group">
+                                <label class="control-label">Canvas Size</label>
+                                <select id="canvasSize" class="control-input">
+                                    <option value="16">16x16</option>
+                                    <option value="32" selected>32x32</option>
+                                    <option value="64">64x64</option>
+                                    <option value="128">128x128</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label class="control-label">Pixel Size</label>
+                                <input type="range" id="pixelSize" class="control-input" min="4" max="32" value="16">
+                                <span id="pixelSizeValue">16px</span>
+                            </div>
+                            <div class="control-group">
+                                <label class="control-label">Show Grid</label>
+                                <input type="checkbox" id="showGrid" class="control-input" checked>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <div class="canvas-wrapper">
+                            <canvas id="pixelCanvas" width="512" height="512"></canvas>
+                            <canvas id="gridCanvas" class="canvas-grid" width="512" height="512"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <div class="panel">
+                        <h2 class="panel-title">🎨 Color Palette</h2>
+                        <div class="color-palette" id="colorPalette">
+                            <!-- Colors will be populated by JavaScript -->
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary" id="clearCanvas">
+                                🗑️ Clear Canvas
+                            </button>
+                            <button class="btn btn-primary" id="exportPNG">
+                                📥 Export PNG
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <h2 class="panel-title">📊 Canvas Info</h2>
+                        <div class="info-item">
+                            <span class="info-label">Canvas Size:</span>
+                            <span class="info-value" id="canvasSizeInfo">32x32</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Pixel Size:</span>
+                            <span class="info-value" id="pixelSizeInfo">16px</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Selected Color:</span>
+                            <span class="info-value" id="selectedColorInfo">#000000</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Tool:</span>
+                            <span class="info-value" id="currentToolInfo">Brush</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Wplace Color Palette (64 colors)
+        const WPLACE_PALETTE = [
+            { hex: '#000000', name: 'Black', cost: 0 },
+            { hex: '#FFFFFF', name: 'White', cost: 0 },
+            { hex: '#FF0000', name: 'Red', cost: 0 },
+            { hex: '#00FF00', name: 'Green', cost: 0 },
+            { hex: '#0000FF', name: 'Blue', cost: 0 },
+            { hex: '#FFFF00', name: 'Yellow', cost: 0 },
+            { hex: '#FF00FF', name: 'Magenta', cost: 0 },
+            { hex: '#00FFFF', name: 'Cyan', cost: 0 },
+            { hex: '#808080', name: 'Gray', cost: 0 },
+            { hex: '#800000', name: 'Maroon', cost: 0 },
+            { hex: '#008000', name: 'Dark Green', cost: 0 },
+            { hex: '#000080', name: 'Navy', cost: 0 },
+            { hex: '#808000', name: 'Olive', cost: 0 },
+            { hex: '#800080', name: 'Purple', cost: 0 },
+            { hex: '#008080', name: 'Teal', cost: 0 },
+            { hex: '#C0C0C0', name: 'Silver', cost: 0 },
+            { hex: '#FF4444', name: 'Light Red', cost: 2000 },
+            { hex: '#44FF44', name: 'Light Green', cost: 2000 },
+            { hex: '#4444FF', name: 'Light Blue', cost: 2000 },
+            { hex: '#FFAA44', name: 'Orange', cost: 2000 },
+            { hex: '#AA44FF', name: 'Light Purple', cost: 2000 },
+            { hex: '#44AAFF', name: 'Sky Blue', cost: 2000 },
+            { hex: '#FF8888', name: 'Pink', cost: 2000 },
+            { hex: '#88FF88', name: 'Mint Green', cost: 2000 },
+            { hex: '#8888FF', name: 'Lavender', cost: 2000 },
+            { hex: '#FFCC88', name: 'Peach', cost: 2000 },
+            { hex: '#CC88FF', name: 'Lilac', cost: 2000 },
+            { hex: '#88CCFF', name: 'Baby Blue', cost: 2000 },
+            { hex: '#FFAAAA', name: 'Salmon', cost: 2000 },
+            { hex: '#AAFFAA', name: 'Light Mint', cost: 2000 },
+            { hex: '#AAAAFF', name: 'Periwinkle', cost: 2000 },
+            { hex: '#FFDDAA', name: 'Cream', cost: 2000 },
+            { hex: '#DDAACC', name: 'Rose', cost: 2000 },
+            { hex: '#AADDFF', name: 'Powder Blue', cost: 2000 },
+            { hex: '#FFBBBB', name: 'Light Pink', cost: 2000 },
+            { hex: '#BBFFBB', name: 'Pale Green', cost: 2000 },
+            { hex: '#BBBBFF', name: 'Light Lavender', cost: 2000 },
+            { hex: '#FFEECC', name: 'Ivory', cost: 2000 },
+            { hex: '#EECCFF', name: 'Light Rose', cost: 2000 },
+            { hex: '#CCEEFF', name: 'Alice Blue', cost: 2000 },
+            { hex: '#FFCCCC', name: 'Misty Rose', cost: 2000 },
+            { hex: '#CCFFCC', name: 'Honeydew', cost: 2000 },
+            { hex: '#CCCCFF', name: 'Ghost White', cost: 2000 },
+            { hex: '#FFF2E6', name: 'Seashell', cost: 2000 },
+            { hex: '#F2E6FF', name: 'Lavender Blush', cost: 2000 },
+            { hex: '#E6F2FF', name: 'Azure', cost: 2000 },
+            { hex: '#FFE6E6', name: 'Lavender Mist', cost: 2000 },
+            { hex: '#E6FFE6', name: 'Mint Cream', cost: 2000 },
+            { hex: '#E6E6FF', name: 'Lavender White', cost: 2000 },
+            { hex: '#FFF8F0', name: 'Floral White', cost: 2000 },
+            { hex: '#F8F0FF', name: 'Lavender Lace', cost: 2000 },
+            { hex: '#F0F8FF', name: 'Alice Blue', cost: 2000 },
+            { hex: '#FFF0F0', name: 'Lavender Mist', cost: 2000 },
+            { hex: '#F0FFF0', name: 'Honeydew', cost: 2000 },
+            { hex: '#F0F0FF', name: 'Ghost White', cost: 2000 },
+            { hex: '#FFFAFA', name: 'Snow', cost: 2000 },
+            { hex: '#FAFAFF', name: 'Ghost White', cost: 2000 },
+            { hex: '#FAFFFA', name: 'Mint Cream', cost: 2000 },
+            { hex: '#FFFFFA', name: 'Floral White', cost: 2000 }
+        ];
+
+        class PixelPlanner {
+            constructor() {
+                this.canvas = document.getElementById('pixelCanvas');
+                this.gridCanvas = document.getElementById('gridCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.gridCtx = this.gridCanvas.getContext('2d');
+                
+                this.canvasSize = 32;
+                this.pixelSize = 16;
+                this.selectedColor = '#000000';
+                this.currentTool = 'brush';
+                this.isDrawing = false;
+                this.lastX = 0;
+                this.lastY = 0;
+                
+                this.initializeCanvas();
+                this.setupEventListeners();
+                this.renderColorPalette();
+                this.drawGrid();
+                this.updateInfo();
+            }
+
+            initializeCanvas() {
+                this.canvas.width = this.canvasSize * this.pixelSize;
+                this.canvas.height = this.canvasSize * this.pixelSize;
+                this.gridCanvas.width = this.canvas.width;
+                this.gridCanvas.height = this.canvas.height;
+                
+                // Fill with white background
+                this.ctx.fillStyle = '#FFFFFF';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+            }
+
+            setupEventListeners() {
+                // Tool selection
+                document.querySelectorAll('.tool-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        this.currentTool = btn.dataset.tool;
+                        this.updateInfo();
+                    });
+                });
+
+                // Canvas controls
+                document.getElementById('canvasSize').addEventListener('change', (e) => {
+                    this.canvasSize = parseInt(e.target.value);
+                    this.initializeCanvas();
+                    this.drawGrid();
+                    this.updateInfo();
+                });
+
+                document.getElementById('pixelSize').addEventListener('input', (e) => {
+                    this.pixelSize = parseInt(e.target.value);
+                    document.getElementById('pixelSizeValue').textContent = this.pixelSize + 'px';
+                    this.initializeCanvas();
+                    this.drawGrid();
+                    this.updateInfo();
+                });
+
+                document.getElementById('showGrid').addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        this.gridCanvas.style.display = 'block';
+                    } else {
+                        this.gridCanvas.style.display = 'none';
+                    }
+                });
+
+                // Action buttons
+                document.getElementById('clearCanvas').addEventListener('click', () => {
+                    if (confirm('Are you sure you want to clear the canvas?')) {
+                        this.ctx.fillStyle = '#FFFFFF';
+                        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                    }
+                });
+
+                document.getElementById('exportPNG').addEventListener('click', () => {
+                    this.exportAsPNG();
+                });
+
+                // Canvas drawing events
+                this.canvas.addEventListener('mousedown', (e) => this.startDrawing(e));
+                this.canvas.addEventListener('mousemove', (e) => this.draw(e));
+                this.canvas.addEventListener('mouseup', () => this.stopDrawing());
+                this.canvas.addEventListener('mouseleave', () => this.stopDrawing());
+            }
+
+            renderColorPalette() {
+                const palette = document.getElementById('colorPalette');
+                palette.innerHTML = WPLACE_PALETTE.map((color, index) => {
+                    const isPremium = color.cost > 0;
+                    return `
+                        <div class="color-swatch ${isPremium ? 'premium' : ''} ${index === 0 ? 'selected' : ''}" 
+                             style="background-color: ${color.hex};" 
+                             data-color="${color.hex}"
+                             title="${color.name} (${isPremium ? color.cost + ' Droplets' : 'Free'})">
+                        </div>
+                    `;
+                }).join('');
+
+                // Color selection
+                palette.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('color-swatch')) {
+                        document.querySelectorAll('.color-swatch').forEach(swatch => {
+                            swatch.classList.remove('selected');
+                        });
+                        e.target.classList.add('selected');
+                        this.selectedColor = e.target.dataset.color;
+                        this.updateInfo();
+                    }
+                });
+            }
+
+            drawGrid() {
+                this.gridCtx.clearRect(0, 0, this.gridCanvas.width, this.gridCanvas.height);
+                this.gridCtx.strokeStyle = '#E5E7EB';
+                this.gridCtx.lineWidth = 1;
+
+                for (let x = 0; x <= this.canvas.width; x += this.pixelSize) {
+                    this.gridCtx.beginPath();
+                    this.gridCtx.moveTo(x, 0);
+                    this.gridCtx.lineTo(x, this.canvas.height);
+                    this.gridCtx.stroke();
+                }
+
+                for (let y = 0; y <= this.canvas.height; y += this.pixelSize) {
+                    this.gridCtx.beginPath();
+                    this.gridCtx.moveTo(0, y);
+                    this.gridCtx.lineTo(this.canvas.width, y);
+                    this.gridCtx.stroke();
+                }
+            }
+
+            startDrawing(e) {
+                this.isDrawing = true;
+                const rect = this.canvas.getBoundingClientRect();
+                this.lastX = e.clientX - rect.left;
+                this.lastY = e.clientY - rect.top;
+            }
+
+            draw(e) {
+                if (!this.isDrawing) return;
+
+                const rect = this.canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                switch (this.currentTool) {
+                    case 'brush':
+                        this.drawLine(this.lastX, this.lastY, x, y);
+                        break;
+                    case 'eraser':
+                        this.erasePixel(x, y);
+                        break;
+                    case 'fill':
+                        this.fillArea(x, y);
+                        break;
+                    case 'eyedropper':
+                        this.pickColor(x, y);
+                        break;
+                    case 'line':
+                        this.drawLine(this.lastX, this.lastY, x, y);
+                        break;
+                    case 'rectangle':
+                        this.drawRectangle(this.lastX, this.lastY, x, y);
+                        break;
+                    case 'circle':
+                        this.drawCircle(this.lastX, this.lastY, x, y);
+                        break;
+                }
+
+                this.lastX = x;
+                this.lastY = y;
+            }
+
+            stopDrawing() {
+                this.isDrawing = false;
+            }
+
+            drawLine(x1, y1, x2, y2) {
+                this.ctx.strokeStyle = this.selectedColor;
+                this.ctx.lineWidth = this.pixelSize;
+                this.ctx.lineCap = 'square';
+                this.ctx.beginPath();
+                this.ctx.moveTo(x1, y1);
+                this.ctx.lineTo(x2, y2);
+                this.ctx.stroke();
+            }
+
+            drawPixel(x, y) {
+                const pixelX = Math.floor(x / this.pixelSize) * this.pixelSize;
+                const pixelY = Math.floor(y / this.pixelSize) * this.pixelSize;
+                
+                this.ctx.fillStyle = this.selectedColor;
+                this.ctx.fillRect(pixelX, pixelY, this.pixelSize, this.pixelSize);
+            }
+
+            erasePixel(x, y) {
+                const pixelX = Math.floor(x / this.pixelSize) * this.pixelSize;
+                const pixelY = Math.floor(y / this.pixelSize) * this.pixelSize;
+                
+                this.ctx.fillStyle = '#FFFFFF';
+                this.ctx.fillRect(pixelX, pixelY, this.pixelSize, this.pixelSize);
+            }
+
+            fillArea(x, y) {
+                const pixelX = Math.floor(x / this.pixelSize);
+                const pixelY = Math.floor(y / this.pixelSize);
+                
+                // Get the color at the clicked pixel
+                const imageData = this.ctx.getImageData(pixelX * this.pixelSize, pixelY * this.pixelSize, this.pixelSize, this.pixelSize);
+                const targetColor = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
+                
+                if (targetColor === this.selectedColor) return;
+                
+                this.floodFill(pixelX, pixelY, targetColor);
+            }
+
+            floodFill(startX, startY, targetColor) {
+                const stack = [[startX, startY]];
+                
+                while (stack.length > 0) {
+                    const [x, y] = stack.pop();
+                    
+                    if (x < 0 || x >= this.canvasSize || y < 0 || y >= this.canvasSize) continue;
+                    
+                    const imageData = this.ctx.getImageData(x * this.pixelSize, y * this.pixelSize, this.pixelSize, this.pixelSize);
+                    const currentColor = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
+                    
+                    if (currentColor !== targetColor) continue;
+                    
+                    this.ctx.fillStyle = this.selectedColor;
+                    this.ctx.fillRect(x * this.pixelSize, y * this.pixelSize, this.pixelSize, this.pixelSize);
+                    
+                    stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+                }
+            }
+
+            pickColor(x, y) {
+                const pixelX = Math.floor(x / this.pixelSize) * this.pixelSize;
+                const pixelY = Math.floor(y / this.pixelSize) * this.pixelSize;
+                
+                const imageData = this.ctx.getImageData(pixelX, pixelY, this.pixelSize, this.pixelSize);
+                const color = this.rgbToHex(imageData.data[0], imageData.data[1], imageData.data[2]);
+                
+                this.selectedColor = color;
+                document.querySelectorAll('.color-swatch').forEach(swatch => {
+                    swatch.classList.remove('selected');
+                    if (swatch.dataset.color === color) {
+                        swatch.classList.add('selected');
+                    }
+                });
+                this.updateInfo();
+            }
+
+            drawRectangle(x1, y1, x2, y2) {
+                const pixelX1 = Math.floor(x1 / this.pixelSize) * this.pixelSize;
+                const pixelY1 = Math.floor(y1 / this.pixelSize) * this.pixelSize;
+                const pixelX2 = Math.floor(x2 / this.pixelSize) * this.pixelSize;
+                const pixelY2 = Math.floor(y2 / this.pixelSize) * this.pixelSize;
+                
+                const width = pixelX2 - pixelX1;
+                const height = pixelY2 - pixelY1;
+                
+                this.ctx.fillStyle = this.selectedColor;
+                this.ctx.fillRect(pixelX1, pixelY1, width, height);
+            }
+
+            drawCircle(x1, y1, x2, y2) {
+                const centerX = (x1 + x2) / 2;
+                const centerY = (y1 + y2) / 2;
+                const radius = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2)) / 2;
+                
+                this.ctx.fillStyle = this.selectedColor;
+                this.ctx.beginPath();
+                this.ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                this.ctx.fill();
+            }
+
+            rgbToHex(r, g, b) {
+                return '#' + [r, g, b].map(x => {
+                    const hex = x.toString(16);
+                    return hex.length === 1 ? '0' + hex : hex;
+                }).join('');
+            }
+
+            exportAsPNG() {
+                const link = document.createElement('a');
+                link.download = `wplace-pixel-art-${this.canvasSize}x${this.canvasSize}.png`;
+                link.href = this.canvas.toDataURL();
+                link.click();
+            }
+
+            updateInfo() {
+                document.getElementById('canvasSizeInfo').textContent = `${this.canvasSize}x${this.canvasSize}`;
+                document.getElementById('pixelSizeInfo').textContent = `${this.pixelSize}px`;
+                document.getElementById('selectedColorInfo').textContent = this.selectedColor;
+                document.getElementById('currentToolInfo').textContent = this.currentTool.charAt(0).toUpperCase() + this.currentTool.slice(1);
+            }
+        }
+
+        // Initialize the pixel planner when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new PixelPlanner();
+        });
+    </script>
+</body>
+</html>

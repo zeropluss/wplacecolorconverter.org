@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Apps - Wplace Color Converter</title>
+    <meta name="description" content="Get WPlace on your mobile device for pixel art creation on the go. iOS and Android apps coming soon with native interfaces and offline capabilities.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="canonical" href="https://wplacecolorconverter.org/mobile-apps.html">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Analytics -->
+    <script defer data-domain="wplacecolorconverter.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVTD6JN9XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PVTD6JN9XZ');
+    </script>
+    
+    <style>
+        .content-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-4);
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            background: linear-gradient(135deg, var(--primary-600), var(--accent-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-6);
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-8);
+            margin-bottom: var(--space-12);
+        }
+        
+        .app-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .app-card:hover {
+            border-color: var(--primary-300);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .app-info {
+            flex: 1;
+        }
+        
+        .app-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .app-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: var(--space-3);
+        }
+        
+        .app-status {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            background: var(--accent-50);
+            color: var(--accent-700);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .app-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-6);
+        }
+        
+        .app-features {
+            margin-bottom: var(--space-6);
+        }
+        
+        .features-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-4);
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+            padding: var(--space-3);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+        
+        .feature-icon {
+            color: var(--primary-500);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .feature-text {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        .app-actions {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: var(--primary-600);
+            color: white;
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--border-light);
+            transition: all var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-300);
+            text-decoration: none;
+        }
+        
+        .btn-disabled {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--border-light);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        .web-version-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-12);
+            text-align: center;
+        }
+        
+        .web-version-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+        
+        .web-version-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .web-version-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+        
+        .web-feature {
+            text-align: center;
+            padding: var(--space-4);
+        }
+        
+        .web-feature-icon {
+            font-size: 2rem;
+            margin-bottom: var(--space-3);
+            color: var(--primary-500);
+        }
+        
+        .web-feature-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .web-feature-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .access-web-btn {
+            background: var(--primary-600);
+            color: white;
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .access-web-btn:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        .updates-section {
+            background: linear-gradient(135deg, var(--primary-50), var(--accent-50));
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-8);
+        }
+        
+        .updates-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: var(--space-6);
+            color: var(--text-primary);
+            text-align: center;
+        }
+        
+        .updates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+        }
+        
+        .update-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            border: 1px solid var(--border-light);
+        }
+        
+        .update-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+        
+        .update-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-600);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .update-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .update-description {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .app-card {
+                padding: var(--space-6);
+            }
+            
+            .app-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .web-version-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .updates-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-page">
+        <a href="../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="page-header">
+            <h1 class="page-title">Mobile Apps</h1>
+            <p class="page-subtitle">Get WPlace on your mobile device for pixel art creation on the go. Native apps with optimized interfaces and offline capabilities.</p>
+        </div>
+        
+        <div class="apps-grid">
+            <!-- iOS App -->
+            <div class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">📱</div>
+                    <div class="app-info">
+                        <h2 class="app-title">iOS App</h2>
+                        <p class="app-subtitle">Native iOS interface optimized for touch</p>
+                        <div class="app-status">
+                            <span>🚧</span>
+                            <span>In Development</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="app-description">
+                    Experience Wplace pixel art creation with a native iOS interface designed specifically for iPhone and iPad. Optimized for touch interactions and Apple's design guidelines.
+                </p>
+                
+                <div class="app-features">
+                    <h3 class="features-title">Key Features</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">📱</span>
+                            <span class="feature-text">Native iOS interface optimized for touch</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📴</span>
+                            <span class="feature-text">Offline mode for viewing and planning</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🔔</span>
+                            <span class="feature-text">Push notifications for community events</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🎨</span>
+                            <span class="feature-text">Full color palette and drawing tools</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📱</span>
+                            <span class="feature-text">iPhone and iPad optimized</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🔄</span>
+                            <span class="feature-text">iCloud sync for your projects</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="app-actions">
+                    <a href="#" class="btn-disabled">
+                        <span>Coming Soon to App Store</span>
+                    </a>
+                    <a href="https://apps.apple.com" class="btn-secondary" target="_blank">
+                        <span>Visit App Store</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Android App -->
+            <div class="app-card">
+                <div class="app-header">
+                    <div class="app-icon">🤖</div>
+                    <div class="app-info">
+                        <h2 class="app-title">Android App</h2>
+                        <p class="app-subtitle">Material Design following Android guidelines</p>
+                        <div class="app-status">
+                            <span>🚧</span>
+                            <span>In Development</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="app-description">
+                    Create pixel art on Android devices with our native app featuring Material Design principles. Optimized for all Android screen sizes and hardware capabilities.
+                </p>
+                
+                <div class="app-features">
+                    <h3 class="features-title">Key Features</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">🎨</span>
+                            <span class="feature-text">Material Design following Android guidelines</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📱</span>
+                            <span class="feature-text">Widget support for quick canvas access</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🔄</span>
+                            <span class="feature-text">Background sync for real-time updates</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📊</span>
+                            <span class="feature-text">Google Play Games integration</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">💾</span>
+                            <span class="feature-text">Local storage and cloud backup</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🔔</span>
+                            <span class="feature-text">Customizable notifications</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="app-actions">
+                    <a href="#" class="btn-disabled">
+                        <span>Coming Soon to Google Play</span>
+                    </a>
+                    <a href="https://play.google.com" class="btn-secondary" target="_blank">
+                        <span>Visit Google Play</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Web Version Section -->
+        <div class="web-version-section">
+            <h2 class="web-version-title">Currently Available: Web Version</h2>
+            <p class="web-version-description">
+                While waiting for the official Wplace mobile apps, you can access WPlace through your mobile browser. The Wplace web version is fully optimized for mobile devices and provides the complete WPlace experience.
+            </p>
+            
+            <div class="web-version-features">
+                <div class="web-feature">
+                    <div class="web-feature-icon">📱</div>
+                    <h3 class="web-feature-title">Mobile Optimized</h3>
+                    <p class="web-feature-description">Fully responsive design that works perfectly on all mobile devices</p>
+                </div>
+                <div class="web-feature">
+                    <div class="web-feature-icon">🎨</div>
+                    <h3 class="web-feature-title">Full Features</h3>
+                    <p class="web-feature-description">Access to all tools including color converter, pixel planner, and palette</p>
+                </div>
+                <div class="web-feature">
+                    <div class="web-feature-icon">⚡</div>
+                    <h3 class="web-feature-title">Fast Performance</h3>
+                    <p class="web-feature-description">Optimized for mobile browsers with fast loading and smooth interactions</p>
+                </div>
+                <div class="web-feature">
+                    <div class="web-feature-icon">🔒</div>
+                    <h3 class="web-feature-title">Secure</h3>
+                    <p class="web-feature-description">HTTPS encryption and privacy-first design for safe usage</p>
+                </div>
+            </div>
+            
+            <a href="../index.html" class="access-web-btn">
+                <span>🌐</span>
+                <span>Access Web Version</span>
+            </a>
+        </div>
+        
+        <!-- Development Updates -->
+        <div class="updates-section">
+            <h2 class="updates-title">Development Updates</h2>
+            <div class="updates-grid">
+                <div class="update-card">
+                    <div class="update-header">
+                        <div class="update-icon">📱</div>
+                        <h3 class="update-title">iOS Development</h3>
+                    </div>
+                    <p class="update-description">
+                        Native iOS app development is in progress with focus on touch optimization, offline capabilities, and seamless integration with Apple's ecosystem.
+                    </p>
+                </div>
+                <div class="update-card">
+                    <div class="update-header">
+                        <div class="update-icon">🤖</div>
+                        <h3 class="update-title">Android Development</h3>
+                    </div>
+                    <p class="update-description">
+                        Android app development is underway with Material Design implementation, widget support, and Google Play Games integration.
+                    </p>
+                </div>
+                <div class="update-card">
+                    <div class="update-header">
+                        <div class="update-icon">🔄</div>
+                        <h3 class="update-title">Cross-Platform Sync</h3>
+                    </div>
+                    <p class="update-description">
+                        Working on seamless synchronization between web and mobile apps, allowing you to continue your work across all devices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -8,16 +8,28 @@
     <meta name="robots" content="index, follow">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="canonical" href="https://wplacecolorconverter.org/faq.html">
     
     <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Analytics -->
+    <script defer data-domain="wplacecolorconverter.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVTD6JN9XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PVTD6JN9XZ');
+    </script>
     
     <style>
         .content-page {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: var(--space-8) var(--space-4);
         }
@@ -37,6 +49,13 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+        }
+        
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
         }
         
         .back-link {
@@ -86,6 +105,7 @@
             color: var(--text-secondary);
             cursor: pointer;
             font-weight: 500;
+            transition: all var(--transition-base);
         }
         
         .category-btn:hover,
@@ -93,43 +113,55 @@
             border-color: var(--primary-500);
             background: var(--primary-50);
             color: var(--primary-600);
+            transform: translateY(-1px);
         }
         
         .faq-section {
-            margin-bottom: var(--space-8);
+            margin-bottom: var(--space-12);
         }
         
         .section-title {
-            font-size: 1.5rem;
+            font-size: 1.75rem;
             font-weight: 600;
             margin-bottom: var(--space-6);
-            color: var(--primary-600);
-            display: flex;
-            align-items: center;
-            gap: var(--space-3);
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: var(--space-3);
         }
         
         .faq-item {
-            background: var(--bg-primary);
+            margin-bottom: var(--space-6);
             border: 1px solid var(--border-light);
-            border-radius: var(--radius-xl);
-            margin-bottom: var(--space-4);
+            border-radius: var(--radius-lg);
             overflow: hidden;
             transition: all var(--transition-base);
         }
         
         .faq-item:hover {
             box-shadow: var(--shadow-md);
+            border-color: var(--primary-200);
         }
         
         .faq-question {
-            padding: var(--space-6);
+            padding: var(--space-4) var(--space-6);
+            background: var(--bg-secondary);
             cursor: pointer;
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--text-primary);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-weight: 600;
-            font-size: 1.125rem;
+            transition: all var(--transition-base);
+        }
+        
+        .faq-question:hover {
+            background: var(--primary-50);
+        }
+        
+        .faq-question.active {
+            background: var(--primary-100);
+            color: var(--primary-700);
         }
         
         .faq-toggle {
@@ -137,320 +169,504 @@
             transition: transform var(--transition-base);
         }
         
-        .faq-item.open .faq-toggle {
+        .faq-question.active .faq-toggle {
             transform: rotate(45deg);
         }
         
         .faq-answer {
-            padding: 0 var(--space-6) var(--space-6);
-            display: none;
+            padding: 0 var(--space-6);
+            max-height: 0;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        
+        .faq-answer.active {
+            padding: var(--space-4) var(--space-6) var(--space-6);
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            margin-bottom: var(--space-3);
+            line-height: 1.6;
             color: var(--text-secondary);
-            line-height: 1.7;
         }
         
-        .faq-item.open .faq-answer {
-            display: block;
+        .faq-answer ul {
+            margin: var(--space-3) 0;
+            padding-left: var(--space-6);
         }
         
-        .highlight-tip {
+        .faq-answer li {
+            margin-bottom: var(--space-2);
+            line-height: 1.6;
+        }
+        
+        .highlight-box {
             background: var(--primary-50);
-            border-left: 4px solid var(--primary-500);
+            border: 1px solid var(--primary-200);
+            border-radius: var(--radius-md);
             padding: var(--space-4);
             margin: var(--space-4) 0;
-            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        }
+        
+        .highlight-box h4 {
+            color: var(--primary-700);
+            margin-bottom: var(--space-2);
+            font-weight: 600;
+        }
+        
+        .code-block {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-3);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: var(--space-3) 0;
         }
         
         .contact-section {
-            background: var(--bg-tertiary);
-            padding: var(--space-8);
-            border-radius: var(--radius-xl);
             text-align: center;
             margin-top: var(--space-12);
+            padding: var(--space-8);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
         }
         
         .contact-section h3 {
+            font-size: 1.5rem;
             margin-bottom: var(--space-4);
-            color: var(--primary-600);
+            color: var(--text-primary);
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-4);
+            background: var(--primary-600);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            transition: all var(--transition-base);
+        }
+        
+        .contact-link:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .faq-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-question {
+                font-size: 1rem;
+                padding: var(--space-3) var(--space-4);
+            }
+            
+            .faq-answer {
+                padding: 0 var(--space-4);
+            }
+            
+            .faq-answer.active {
+                padding: var(--space-3) var(--space-4) var(--space-4);
+            }
         }
     </style>
 </head>
 <body>
     <div class="content-page">
-        <a href="/" class="back-link">
-            ← Back to Converter
-        </a>
+        <a href="../index.html" class="back-link">← Back to Home</a>
         
         <div class="page-header">
             <h1 class="page-title">Frequently Asked Questions</h1>
-            <p class="page-subtitle">Get answers to common questions about using Wplace Color Converter</p>
+            <p class="page-subtitle">Find answers to common questions about Wplace Color Converter and pixel art creation</p>
         </div>
-
-        <!-- Search -->
+        
         <div class="faq-search">
-            <input type="text" class="search-input" placeholder="🔍 Search questions..." id="faqSearch">
+            <input type="text" class="search-input" placeholder="Search questions..." id="faqSearch">
         </div>
-
-        <!-- Categories -->
+        
         <div class="faq-categories">
             <button class="category-btn active" data-category="all">All Questions</button>
-            <button class="category-btn" data-category="getting-started">Getting Started</button>
-            <button class="category-btn" data-category="features">Features</button>
+            <button class="category-btn" data-category="general">General</button>
+            <button class="category-btn" data-category="converter">Color Converter</button>
+            <button class="category-btn" data-category="palette">Color Palette</button>
+            <button class="category-btn" data-category="planner">Pixel Planner</button>
             <button class="category-btn" data-category="technical">Technical</button>
-            <button class="category-btn" data-category="legal">Legal & Privacy</button>
         </div>
-
-        <!-- Getting Started -->
-        <div class="faq-section" data-category="getting-started">
-            <h2 class="section-title">🚀 Getting Started</h2>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    What is Wplace Color Converter?
-                    <span class="faq-toggle">+</span>
+        
+        <div class="faq-content">
+            <!-- General Questions -->
+            <div class="faq-section" data-category="general">
+                <h2 class="section-title">General Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is Wplace Color Converter?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Wplace Color Converter is a powerful web-based tool designed specifically for Wplace.live pixel art creation. It helps you convert images to pixel art using the official Wplace 64-color palette, ensuring your artwork meets the platform's requirements.</p>
+                        <p>The tool includes advanced features like color matching algorithms, dithering options, and real-time preview to help you create high-quality pixel art efficiently.</p>
+                    </div>
                 </div>
-                <div class="faq-answer">
-                    <p>Wplace Color Converter is a free, browser-based tool that converts any image into pixel art using Wplace's 64-color palette. It's made by community fans to help create artwork for the Wplace platform.</p>
-                    <div class="highlight-tip">
-                        <strong>Key features:</strong> AI optimization, batch processing, privacy-first design, and real-time preview.
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is Wplace Color Converter free to use?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes, Wplace Color Converter is completely free to use!</strong> All features including the color converter, pixel planner, and color palette are available at no cost.</p>
+                        <div class="highlight-box">
+                            <h4>What's Included:</h4>
+                            <ul>
+                                <li>Image to pixel art conversion</li>
+                                <li>64-color Wplace palette</li>
+                                <li>Pixel planner tool</li>
+                                <li>Color matching algorithms</li>
+                                <li>Export functionality</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I get started with Wplace Color Converter?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Getting started is easy! Follow these simple steps:</p>
+                        <ol>
+                            <li><strong>Upload an image</strong> - Drag and drop or click to select your image file</li>
+                            <li><strong>Adjust settings</strong> - Choose your preferred conversion method and quality</li>
+                            <li><strong>Preview and refine</strong> - Use the real-time preview to fine-tune your settings</li>
+                            <li><strong>Download result</strong> - Export your pixel art as PNG file</li>
+                        </ol>
+                        <p>For more detailed instructions, check out our <a href="tutorial.html">tutorial page</a>.</p>
                     </div>
                 </div>
             </div>
             
-            <div class="faq-item">
-                <div class="faq-question">
-                    How do I convert my first image?
-                    <span class="faq-toggle">+</span>
+            <!-- Color Converter Questions -->
+            <div class="faq-section" data-category="converter">
+                <h2 class="section-title">Color Converter</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What image formats are supported?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Wplace Color Converter supports all major image formats:</p>
+                        <ul>
+                            <li><strong>JPEG/JPG</strong> - Most common format for photos</li>
+                            <li><strong>PNG</strong> - Best for images with transparency</li>
+                            <li><strong>GIF</strong> - Animated images (first frame will be used)</li>
+                            <li><strong>WebP</strong> - Modern web image format</li>
+                            <li><strong>BMP</strong> - Bitmap format</li>
+                        </ul>
+                        <p><strong>Maximum file size:</strong> 10MB per image</p>
+                    </div>
                 </div>
-                <div class="faq-answer">
-                    <p>It's simple! Just:</p>
-                    <ol>
-                        <li>Click "Choose Files" or drag an image to the upload zone</li>
-                        <li>Adjust the pixel size and settings if needed</li>
-                        <li>Watch the live preview update automatically</li>
-                        <li>Click "Download PNG" to save your pixel art</li>
-                    </ol>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What are the different conversion methods?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer several conversion methods to suit different needs:</p>
+                        <ul>
+                            <li><strong>Nearest Neighbor</strong> - Fastest method, good for simple images</li>
+                            <li><strong>Bilinear Interpolation</strong> - Smooth scaling, good for photos</li>
+                            <li><strong>Lanczos Resampling</strong> - Highest quality, best for detailed images</li>
+                            <li><strong>Floyd-Steinberg Dithering</strong> - Reduces color banding, creates texture</li>
+                        </ul>
+                        <p>Each method has different trade-offs between speed and quality. Experiment to find what works best for your image!</p>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    What image formats are supported?
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>We support all common image formats:</p>
-                    <ul>
-                        <li><strong>PNG</strong> - Best for images with transparency</li>
-                        <li><strong>JPG/JPEG</strong> - Good for photos</li>
-                        <li><strong>GIF</strong> - Animated GIFs supported</li>
-                        <li><strong>SVG</strong> - Vector graphics</li>
-                        <li><strong>WebP</strong> - Modern format</li>
-                    </ul>
-                    <p>Maximum file size: 50MB</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Features -->
-        <div class="faq-section" data-category="features">
-            <h2 class="section-title">⚡ Features</h2>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    What does AI Optimization do?
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>AI Optimization analyzes your image and suggests the best settings for quality vs cost balance:</p>
-                    <ul>
-                        <li><strong>Pixel Size:</strong> Optimal size based on image complexity</li>
-                        <li><strong>Scaling Method:</strong> Best algorithm for your image type</li>
-                        <li><strong>Dithering:</strong> Whether to enable for better gradients</li>
-                        <li><strong>Cost Analysis:</strong> Estimates free vs premium color usage</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    How does batch processing work?
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Batch processing allows you to convert multiple images with the same settings:</p>
-                    <ol>
-                        <li>Switch to "Batch Process" mode</li>
-                        <li>Upload multiple images at once</li>
-                        <li>Configure settings that apply to all images</li>
-                        <li>Download all converted images as a ZIP file</li>
-                    </ol>
-                    <p>Perfect for converting entire art collections!</p>
-                </div>
-            </div>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    What's the difference between scaling methods?
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <ul>
-                        <li><strong>Nearest Neighbor:</strong> Crisp, sharp pixels. Best for pixel art and logos.</li>
-                        <li><strong>Bilinear:</strong> Smooth scaling. Good for photos with soft details.</li>
-                        <li><strong>Lanczos:</strong> High-quality scaling. Best for detailed images but slower.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- Technical -->
-        <div class="faq-section" data-category="technical">
-            <h2 class="section-title">🔧 Technical</h2>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    Are my images uploaded to a server?
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p><strong>No!</strong> All image processing happens locally in your browser. Your images never leave your device.</p>
-                    <div class="highlight-tip">
-                        <strong>Privacy-first design:</strong> We can't see your images, and there's no risk of data breaches or privacy violations.
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How does color matching work?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our color matching uses advanced algorithms to find the closest Wplace color for each pixel:</p>
+                        <ul>
+                            <li><strong>Delta-E Color Matching</strong> - Calculates perceptual color difference</li>
+                            <li><strong>RGB Distance</strong> - Simple but effective color distance calculation</li>
+                            <li><strong>HSL Matching</strong> - Matches based on hue, saturation, and lightness</li>
+                        </ul>
+                        <p>The system automatically selects the best matching algorithm based on your image characteristics.</p>
                     </div>
                 </div>
             </div>
             
-            <div class="faq-item">
-                <div class="faq-question">
-                    Why is the tool slow with large images?
-                    <span class="faq-toggle">+</span>
+            <!-- Color Palette Questions -->
+            <div class="faq-section" data-category="palette">
+                <h2 class="section-title">Color Palette</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What colors are available in the Wplace palette?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The Wplace palette includes 64 carefully selected colors:</p>
+                        <ul>
+                            <li><strong>16 Free Colors</strong> - Available to all users</li>
+                            <li><strong>48 Premium Colors</strong> - Unlocked through gameplay</li>
+                        </ul>
+                        <p>Colors range from basic black and white to vibrant reds, blues, greens, and special colors like gold and purple. Each color has been optimized for pixel art creation.</p>
+                    </div>
                 </div>
-                <div class="faq-answer">
-                    <p>Processing happens in your browser, so performance depends on:</p>
-                    <ul>
-                        <li><strong>Image size:</strong> Larger images take more processing power</li>
-                        <li><strong>Device performance:</strong> Newer devices are faster</li>
-                        <li><strong>Settings:</strong> High-quality scaling takes more time</li>
-                    </ul>
-                    <p><strong>Tips:</strong> Use AI Optimization for recommended settings, or reduce pixel size for faster processing.</p>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I copy color hex codes?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Copying color hex codes is simple:</p>
+                        <ol>
+                            <li>Visit our <a href="color-palette.html">Color Palette page</a></li>
+                            <li>Click on any color you want to copy</li>
+                            <li>The hex code will be automatically copied to your clipboard</li>
+                            <li>You'll see a confirmation message</li>
+                        </ol>
+                        <p>You can also use the search and filter functions to find specific colors quickly.</p>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    What browsers are supported?
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Wplace Color Converter works on all modern browsers:</p>
-                    <ul>
-                        <li>✅ Chrome 80+</li>
-                        <li>✅ Firefox 75+</li>
-                        <li>✅ Safari 13+</li>
-                        <li>✅ Edge 80+</li>
-                        <li>✅ Mobile browsers (iOS Safari, Chrome Mobile)</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- Legal & Privacy -->
-        <div class="faq-section" data-category="legal">
-            <h2 class="section-title">🔒 Legal & Privacy</h2>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    Is this tool officially affiliated with Wplace?
-                    <span class="faq-toggle">+</span>
-                </div>
-                <div class="faq-answer">
-                    <p><strong>No.</strong> This is a community-made project by Wplace fans. We have no official affiliation with Wplace.live.</p>
-                    <div class="highlight-tip">
-                        <strong>Important:</strong> For official Wplace support, visit <a href="https://wplace.live" target="_blank">wplace.live</a>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I use Wplace colors outside the platform?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes!</strong> The Wplace color palette is free to use for any purpose. You can use these colors in:</p>
+                        <ul>
+                            <li>Other pixel art software</li>
+                            <li>Graphic design projects</li>
+                            <li>Web design</li>
+                            <li>Game development</li>
+                            <li>Any creative project</li>
+                        </ul>
+                        <p>The colors are optimized for pixel art but work great in any digital art context.</p>
                     </div>
                 </div>
             </div>
             
-            <div class="faq-item">
-                <div class="faq-question">
-                    Can I use this for commercial projects?
-                    <span class="faq-toggle">+</span>
+            <!-- Pixel Planner Questions -->
+            <div class="faq-section" data-category="planner">
+                <h2 class="section-title">Pixel Planner</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is the Pixel Planner tool?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The Pixel Planner is an interactive drawing tool that lets you create pixel art from scratch using the Wplace color palette. It's perfect for:</p>
+                        <ul>
+                            <li>Planning your Wplace artwork</li>
+                            <li>Creating pixel art designs</li>
+                            <li>Experimenting with colors</li>
+                            <li>Learning pixel art techniques</li>
+                        </ul>
+                        <p>Features include multiple drawing tools, grid display, and export functionality.</p>
+                    </div>
                 </div>
-                <div class="faq-answer">
-                    <p>Yes! The tool is free for both personal and commercial use. However:</p>
-                    <ul>
-                        <li>Make sure you have rights to the original images you convert</li>
-                        <li>Respect copyright and trademark laws</li>
-                        <li>The converted art inherits the rights of the original image</li>
-                    </ul>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What drawing tools are available?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The Pixel Planner includes a comprehensive set of drawing tools:</p>
+                        <ul>
+                            <li><strong>🖌️ Brush</strong> - Freehand drawing</li>
+                            <li><strong>🧽 Eraser</strong> - Remove pixels</li>
+                            <li><strong>🪣 Fill</strong> - Fill connected areas</li>
+                            <li><strong>🎨 Eyedropper</strong> - Pick colors from canvas</li>
+                            <li><strong>📏 Line</strong> - Draw straight lines</li>
+                            <li><strong>⬜ Rectangle</strong> - Draw rectangles</li>
+                            <li><strong>⭕ Circle</strong> - Draw circles</li>
+                            <li><strong>✋ Move</strong> - Pan around canvas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I export my pixel art from the planner?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes!</strong> You can export your pixel art in several ways:</p>
+                        <ul>
+                            <li><strong>PNG Export</strong> - High-quality image file</li>
+                            <li><strong>Copy to Clipboard</strong> - Quick sharing</li>
+                            <li><strong>Save Project</strong> - Continue working later</li>
+                        </ul>
+                        <p>Exported images maintain their pixel-perfect quality and can be used anywhere.</p>
+                    </div>
                 </div>
             </div>
             
-            <div class="faq-item">
-                <div class="faq-question">
-                    What data do you collect?
-                    <span class="faq-toggle">+</span>
+            <!-- Technical Questions -->
+            <div class="faq-section" data-category="technical">
+                <h2 class="section-title">Technical</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What browsers are supported?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Wplace Color Converter works on all modern browsers:</p>
+                        <ul>
+                            <li><strong>Chrome</strong> - Recommended for best performance</li>
+                            <li><strong>Firefox</strong> - Full feature support</li>
+                            <li><strong>Safari</strong> - Compatible with all features</li>
+                            <li><strong>Edge</strong> - Full compatibility</li>
+                        </ul>
+                        <p><strong>Note:</strong> Internet Explorer is not supported. Please use a modern browser for the best experience.</p>
+                    </div>
                 </div>
-                <div class="faq-answer">
-                    <p>We collect minimal, anonymized analytics:</p>
-                    <ul>
-                        <li>Page views and user sessions (anonymized)</li>
-                        <li>General location (country level only)</li>
-                        <li>Browser type and device information</li>
-                        <li>Feature usage statistics</li>
-                    </ul>
-                    <p><strong>We do NOT collect:</strong> Personal information, email addresses, or your images.</p>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I troubleshoot performance issues?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If you experience slow performance, try these solutions:</p>
+                        <ul>
+                            <li><strong>Reduce image size</strong> - Use smaller images for faster processing</li>
+                            <li><strong>Close other tabs</strong> - Free up browser memory</li>
+                            <li><strong>Update browser</strong> - Ensure you're using the latest version</li>
+                            <li><strong>Clear cache</strong> - Clear browser cache and cookies</li>
+                            <li><strong>Use different method</strong> - Try "Nearest Neighbor" for faster conversion</li>
+                        </ul>
+                        <p>For very large images, consider resizing them before uploading.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is my data secure?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes, your data is completely secure!</strong> Here's how we protect your privacy:</p>
+                        <ul>
+                            <li><strong>No server storage</strong> - All processing happens in your browser</li>
+                            <li><strong>No data collection</strong> - We don't store or track your images</li>
+                            <li><strong>HTTPS encryption</strong> - All data is encrypted in transit</li>
+                            <li><strong>Privacy focused</strong> - No cookies or tracking scripts</li>
+                        </ul>
+                        <p>Your images never leave your device - they're processed locally for maximum security.</p>
+                    </div>
                 </div>
             </div>
         </div>
-
-        <!-- Contact Section -->
+        
         <div class="contact-section">
             <h3>Still have questions?</h3>
-            <p>We're here to help! Reach out through:</p>
-            <div style="margin-top: var(--space-4);">
-                <a href="https://github.com/wplace-community/color-converter/issues" target="_blank" style="margin: 0 var(--space-4);">GitHub Issues</a>
-                <a href="mailto:support@wplacecolorconverter.org" style="margin: 0 var(--space-4);">Email Support</a>
-                <a href="#discord" style="margin: 0 var(--space-4);">Discord Community</a>
+            <p>If you can't find the answer you're looking for, feel free to reach out to our community:</p>
+            <div class="contact-links">
+                <a href="https://discord.gg/wplace" class="contact-link" target="_blank">
+                    💬 Join Discord
+                </a>
+                <a href="https://reddit.com/r/wplace" class="contact-link" target="_blank">
+                    🔴 Reddit Community
+                </a>
+                <a href="https://youtube.com/@wplace" class="contact-link" target="_blank">
+                    📺 YouTube Channel
+                </a>
             </div>
         </div>
     </div>
 
     <script>
-        // FAQ Functionality
+        // FAQ functionality
         document.addEventListener('DOMContentLoaded', function() {
-            // FAQ Toggle
-            document.querySelectorAll('.faq-question').forEach(question => {
-                question.addEventListener('click', function() {
-                    const item = this.parentElement;
-                    item.classList.toggle('open');
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const searchInput = document.getElementById('faqSearch');
+            const faqItems = document.querySelectorAll('.faq-item');
+            const faqSections = document.querySelectorAll('.faq-section');
+
+            // Toggle FAQ answers
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const isActive = question.classList.contains('active');
+                    
+                    // Close all other answers
+                    faqQuestions.forEach(q => {
+                        q.classList.remove('active');
+                        q.nextElementSibling.classList.remove('active');
+                    });
+                    
+                    // Toggle current answer
+                    if (!isActive) {
+                        question.classList.add('active');
+                        answer.classList.add('active');
+                    }
                 });
             });
 
-            // Category Filter
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
+            // Category filtering
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.dataset.category;
+                    
                     // Update active button
-                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-
-                    // Filter sections
-                    const category = this.dataset.category;
-                    document.querySelectorAll('.faq-section').forEach(section => {
-                        if (category === 'all' || section.dataset.category === category) {
-                            section.style.display = 'block';
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Filter items
+                    faqItems.forEach(item => {
+                        const itemCategory = item.closest('.faq-section').dataset.category;
+                        if (category === 'all' || itemCategory === category) {
+                            item.style.display = 'block';
                         } else {
-                            section.style.display = 'none';
+                            item.style.display = 'none';
                         }
                     });
+                    
+                    // Clear search
+                    searchInput.value = '';
                 });
             });
 
-            // Search Functionality
-            const searchInput = document.getElementById('faqSearch');
-            searchInput.addEventListener('input', function() {
-                const searchTerm = this.value.toLowerCase();
-                document.querySelectorAll('.faq-item').forEach(item => {
+            // Search functionality
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                
+                faqItems.forEach(item => {
                     const question = item.querySelector('.faq-question').textContent.toLowerCase();
                     const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
                     
@@ -460,6 +676,10 @@
                         item.style.display = 'none';
                     }
                 });
+                
+                // Reset category buttons
+                categoryBtns.forEach(btn => btn.classList.remove('active'));
+                categoryBtns[0].classList.add('active');
             });
         });
     </script>

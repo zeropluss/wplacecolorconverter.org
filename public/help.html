@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - Wplace Color Converter</title>
+    <meta name="description" content="Get help and support for Wplace Color Converter. Find answers to common questions, report issues, and join our community.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="canonical" href="https://wplacecolorconverter.org/help.html">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Analytics -->
+    <script defer data-domain="wplacecolorconverter.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVTD6JN9XZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PVTD6JN9XZ');
+    </script>
+    
+    <style>
+        .content-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-4);
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            background: linear-gradient(135deg, var(--primary-600), var(--accent-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-6);
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* 2x2 Grid Layout */
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-8);
+            margin-bottom: var(--space-12);
+        }
+        
+        .help-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            text-align: center;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .help-card:hover {
+            border-color: var(--primary-300);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        
+        .help-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-4);
+        }
+        
+        .help-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--space-3);
+            color: var(--text-primary);
+        }
+        
+        .help-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-6);
+        }
+        
+        .help-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 600;
+            padding: var(--space-3) var(--space-6);
+            border: 2px solid var(--primary-600);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+        }
+        
+        .help-link:hover {
+            background: var(--primary-600);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-8);
+        }
+        
+        .faq-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: var(--space-6);
+            color: var(--text-primary);
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+        }
+        
+        .faq-item {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            border: 1px solid var(--border-light);
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-3);
+        }
+        
+        .faq-answer {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: var(--space-8);
+            background: linear-gradient(135deg, var(--primary-50), var(--accent-50));
+            border-radius: var(--radius-xl);
+        }
+        
+        .contact-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+        
+        .contact-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-6);
+            background: var(--primary-600);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            transition: all var(--transition-base);
+        }
+        
+        .contact-link:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .help-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-6);
+            }
+            
+            .help-card {
+                padding: var(--space-6);
+            }
+            
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-page">
+        <a href="../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="page-header">
+            <h1 class="page-title">Help & Support</h1>
+            <p class="page-subtitle">Get help with Wplace Color Converter, report issues, and connect with our community</p>
+        </div>
+        
+        <!-- Help Grid - 2x2 Layout -->
+        <div class="help-grid">
+            <!-- Report Issues -->
+            <div class="help-card">
+                <div class="help-icon">🐛</div>
+                <h3 class="help-title">Report Issues</h3>
+                <p class="help-description">
+                    Found a bug or have a feature request? Let us know on GitHub and help improve the tool for everyone.
+                </p>
+                <a href="https://github.com/wplace-community/color-converter/issues" class="help-link" target="_blank">
+                    GitHub Issues
+                </a>
+            </div>
+            
+            <!-- Discord Community -->
+            <div class="help-card">
+                <div class="help-icon">💬</div>
+                <h3 class="help-title">Discord Community</h3>
+                <p class="help-description">
+                    Join our Discord server for discussions, tips, and community support. Connect with other pixel artists.
+                </p>
+                <a href="https://discord.gg/wplace" class="help-link" target="_blank">
+                    Join Discord
+                </a>
+            </div>
+            
+            <!-- Learn More -->
+            <div class="help-card">
+                <div class="help-icon">📚</div>
+                <h3 class="help-title">Learn More</h3>
+                <p class="help-description">
+                    Check out our tutorial and FAQ for detailed guides and help. Master pixel art creation techniques.
+                </p>
+                <a href="tutorial.html" class="help-link">
+                    View Tutorial
+                </a>
+            </div>
+            
+            <!-- Community Resources -->
+            <div class="help-card">
+                <div class="help-icon">🌟</div>
+                <h3 class="help-title">Community Resources</h3>
+                <p class="help-description">
+                    Explore our tools, color palette, and pixel planner. Access all resources for pixel art creation.
+                </p>
+                <a href="tools.html" class="help-link">
+                    Browse Tools
+                </a>
+            </div>
+        </div>
+        
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4 class="faq-question">How do I convert an image to pixel art?</h4>
+                    <p class="faq-answer">Upload your image, adjust the pixel size and scaling method, then click convert. The tool will automatically match colors to the Wplace palette.</p>
+                </div>
+                <div class="faq-item">
+                    <h4 class="faq-question">What file formats are supported?</h4>
+                    <p class="faq-answer">We support PNG, JPG, GIF, and SVG files up to 50MB. The output is always in PNG format for best quality.</p>
+                </div>
+                <div class="faq-item">
+                    <h4 class="faq-question">Is my data safe?</h4>
+                    <p class="faq-answer">Yes! All processing happens locally in your browser. We never upload or store your images on our servers.</p>
+                </div>
+                <div class="faq-item">
+                    <h4 class="faq-question">How do I use the color palette?</h4>
+                    <p class="faq-answer">Visit our Color Palette page to explore all 64 Wplace colors, search by name, and see which colors are free vs premium.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2 class="contact-title">Still Need Help?</h2>
+            <p class="contact-description">
+                Can't find what you're looking for? Reach out to us through any of these channels and we'll get back to you as soon as possible.
+            </p>
+            <div class="contact-links">
+                <a href="https://github.com/wplace-community/color-converter" class="contact-link" target="_blank">
+                    💻 GitHub
+                </a>
+                <a href="https://discord.gg/wplace" class="contact-link" target="_blank">
+                    💬 Discord
+                </a>
+                <a href="https://reddit.com/r/wplace" class="contact-link" target="_blank">
+                    🔴 Reddit
+                </a>
+                <a href="faq.html" class="contact-link">
+                    ❓ FAQ
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
