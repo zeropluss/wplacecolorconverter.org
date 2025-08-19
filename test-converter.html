@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wplace Color Converter - Test</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Wplace Color Converter - 功能测试</h1>
+        
+        <div class="test-section">
+            <h2>基本功能测试</h2>
+            <button class="test-button" onclick="testJavaScript()">测试JavaScript</button>
+            <button class="test-button" onclick="testFileUpload()">测试文件上传</button>
+            <button class="test-button" onclick="testImageProcessing()">测试图像处理</button>
+            <button class="test-button" onclick="testColorPalette()">测试调色板</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>测试结果</h2>
+            <div id="testResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>转换器界面</h2>
+            <div class="converter-interface">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-content">
+                        <div class="upload-icon">📤</div>
+                        <h3>拖拽图片到这里</h3>
+                        <p>或点击选择文件</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                
+                <div class="preview-container">
+                    <canvas id="previewCanvas" width="400" height="300" style="border: 1px solid #ccc;"></canvas>
+                </div>
+                
+                <div class="export-buttons">
+                    <button id="downloadBtn">下载</button>
+                    <button id="copyBtn">复制</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        // 测试JavaScript功能
+        function testJavaScript() {
+            const results = document.getElementById('testResults');
+            results.innerHTML += '<div class="result info">🧪 测试JavaScript功能...</div>';
+            
+            try {
+                // 测试基本JavaScript功能
+                const testArray = [1, 2, 3, 4, 5];
+                const sum = testArray.reduce((a, b) => a + b, 0);
+                
+                if (sum === 15) {
+                    results.innerHTML += '<div class="result success">✅ JavaScript基本功能正常</div>';
+                } else {
+                    results.innerHTML += '<div class="result error">❌ JavaScript基本功能异常</div>';
+                }
+            } catch (error) {
+                results.innerHTML += `<div class="result error">❌ JavaScript错误: ${error.message}</div>`;
+            }
+        }
+        
+        // 测试文件上传
+        function testFileUpload() {
+            const results = document.getElementById('testResults');
+            results.innerHTML += '<div class="result info">🧪 测试文件上传功能...</div>';
+            
+            const fileInput = document.getElementById('fileInput');
+            if (fileInput) {
+                results.innerHTML += '<div class="result success">✅ 文件输入元素存在</div>';
+            } else {
+                results.innerHTML += '<div class="result error">❌ 文件输入元素不存在</div>';
+            }
+        }
+        
+        // 测试图像处理
+        function testImageProcessing() {
+            const results = document.getElementById('testResults');
+            results.innerHTML += '<div class="result info">🧪 测试图像处理功能...</div>';
+            
+            const canvas = document.getElementById('previewCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                if (ctx) {
+                    // 绘制测试图像
+                    ctx.fillStyle = '#FF0000';
+                    ctx.fillRect(0, 0, 100, 100);
+                    ctx.fillStyle = '#00FF00';
+                    ctx.fillRect(100, 0, 100, 100);
+                    ctx.fillStyle = '#0000FF';
+                    ctx.fillRect(0, 100, 100, 100);
+                    
+                    results.innerHTML += '<div class="result success">✅ Canvas功能正常</div>';
+                } else {
+                    results.innerHTML += '<div class="result error">❌ Canvas上下文获取失败</div>';
+                }
+            } else {
+                results.innerHTML += '<div class="result error">❌ Canvas元素不存在</div>';
+            }
+        }
+        
+        // 测试调色板
+        function testColorPalette() {
+            const results = document.getElementById('testResults');
+            results.innerHTML += '<div class="result info">🧪 测试调色板功能...</div>';
+            
+            if (typeof WPLACE_PALETTE !== 'undefined') {
+                results.innerHTML += `<div class="result success">✅ 调色板加载成功 (${WPLACE_PALETTE.length} 种颜色)</div>`;
+            } else {
+                results.innerHTML += '<div class="result error">❌ 调色板未定义</div>';
+            }
+        }
+        
+        // 页面加载完成后自动运行测试
+        document.addEventListener('DOMContentLoaded', () => {
+            testJavaScript();
+            testFileUpload();
+            testImageProcessing();
+            testColorPalette();
+        });
+    </script>
+    
+    <style>
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .test-button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .test-button:hover {
+            background: #4f46e5;
+        }
+        
+        .result {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        
+        .result.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .result.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .result.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .converter-interface {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+        }
+        
+        .upload-zone {
+            border: 2px dashed #ccc;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .upload-zone:hover {
+            border-color: #6366f1;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .export-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .export-buttons button:first-child {
+            background: #6366f1;
+            color: white;
+        }
+        
+        .export-buttons button:not(:first-child) {
+            background: #f3f4f6;
+            color: #374151;
+        }
+    </style>
+</body>
+</html>

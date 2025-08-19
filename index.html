@@ -49,6 +49,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
+<!-- Optimized CSS -->
+<link rel="stylesheet" href="assets/css/optimized.css">
+
+<!-- Styles -->
+<link rel="stylesheet" href="assets/css/main.css">
+
 <!-- Analytics -->
 <script defer data-domain="wplacecolorconverter.org" src="https://click.pageview.click/js/script.js"></script>
 <!-- Google tag (gtag.js) -->
@@ -1147,6 +1153,8 @@ body {
   border-radius: 4px;
   outline: none;
   -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
   cursor: pointer;
   position: relative;
 }
@@ -1159,6 +1167,8 @@ body {
 
 .range-input::-webkit-slider-thumb {
   -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
   width: 24px;
   height: 24px;
   background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
@@ -2225,6 +2235,260 @@ body {
     font-size: 1rem;
   }
 }
+
+/* Export Buttons */
+.export-buttons {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.export-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.export-btn.primary {
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.export-btn.primary:hover {
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.export-btn.secondary {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-medium);
+}
+
+.export-btn.secondary:hover {
+  background: var(--bg-tertiary);
+  color: var(--primary-600);
+  border-color: var(--primary-500);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Batch Processing Progress */
+.batch-progress {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-500), var(--accent-500));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-text {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Notification System */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--primary-500);
+  color: white;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 10000;
+  max-width: 300px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.notification.error {
+  background: #ef4444;
+}
+
+.notification.success {
+  background: #10b981;
+}
+
+.notification.warning {
+  background: #f59e0b;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.notification-close:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Mode-specific styles */
+.mode-batch .upload-zone {
+  border-color: var(--accent-500);
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.mode-ai .upload-zone {
+  border-color: var(--primary-500);
+  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+}
+
+/* Processing state styles */
+.processing .upload-zone {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.processing .upload-zone::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--primary-600);
+}
+
+/* Enhanced mobile responsiveness */
+@media (max-width: 640px) {
+  .export-buttons {
+    flex-direction: column;
+  }
+  
+  .export-btn {
+    min-width: auto;
+  }
+  
+  .notification {
+    left: 20px;
+    right: 20px;
+    max-width: none;
+  }
+  
+  .batch-progress {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+  }
+}
+
+/* Accessibility improvements */
+.export-btn:focus,
+.notification-close:focus {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .notification {
+    border: 2px solid currentColor;
+  }
+  
+  .progress-fill {
+    border: 1px solid white;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .notification {
+    animation: none;
+  }
+  
+  .progress-fill::after {
+    animation: none;
+  }
+  
+  .export-btn:hover {
+    transform: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -2357,18 +2621,18 @@ body {
             <!-- Left Panel: Upload & Controls -->
             <div class="left-panel panel" role="region" aria-label="Upload and controls">
                 <div class="panel-header">
-                    <h2 class="panel-title"><span role="img" aria-label="Image converter icon">🎨</span> Image Converter</h2>
+                    <h2 class="panel-title"><span role="img" aria-label="Image converter icon">🎨</span> 图片转换器</h2>
                 </div>
                 <div class="panel-content">
                     <div class="mode-selector" role="radiogroup" aria-label="Conversion mode">
                         <button class="mode-btn active" data-mode="single" role="radio" aria-checked="true">
-                            Single Image
+                            单张图片
                         </button>
                         <button class="mode-btn" data-mode="batch" role="radio" aria-checked="false">
-                            Batch Process
+                            批量处理
                         </button>
                         <button class="mode-btn" data-mode="ai" role="radio" aria-checked="false">
-                            AI Optimize
+                            AI优化
                         </button>
                     </div>
                     
@@ -2377,12 +2641,12 @@ body {
                          aria-label="Upload images by clicking or dragging files here">
                         <div class="upload-content">
                             <div class="upload-icon" role="img" aria-label="Upload file icon">📤</div>
-                            <h3 class="upload-title">Drop your images here</h3>
-                            <p class="upload-subtitle">or click to browse files</p>
+                            <h3 class="upload-title">拖放图片到这里</h3>
+                            <p class="upload-subtitle">或点击浏览文件</p>
                             <div class="upload-info">
-                                <span>PNG, JPG, GIF, SVG • Up to 50MB</span>
+                                <span>PNG, JPG, GIF, SVG • 最大 50MB</span>
                             </div>
-                            <button class="upload-button">Choose Files</button>
+                            <button class="upload-button">选择文件</button>
                         </div>
                         <input type="file" id="fileInput" multiple accept="image/*" class="file-input" 
                                aria-label="Select image files">
@@ -2391,31 +2655,31 @@ body {
                     <!-- Control Panel -->
                     <div class="controls-panel" role="group" aria-label="Conversion settings">
                         <div class="control-group">
-                            <label for="pixelSize" class="control-label">Pixel Size</label>
+                            <label for="pixelSize" class="control-label">像素大小</label>
                             <div class="range-control">
                                 <input type="range" id="pixelSize" class="range-input" 
                                        min="1" max="128" value="8" step="1"
                                        aria-describedby="pixelSizeValue">
                                 <span id="pixelSizeValue" class="range-value">8px</span>
                             </div>
-                            <div class="control-help">Controls the size of each pixel in the output</div>
+                            <div class="control-help">控制输出中每个像素的大小</div>
                         </div>
                         
                         <div class="control-group">
-                            <label for="scalingMethod" class="control-label">Scaling Method</label>
+                            <label for="scalingMethod" class="control-label">缩放方法</label>
                             <select id="scalingMethod" class="select-control" aria-describedby="scalingMethodHelp">
-                                <option value="nearest">Nearest Neighbor (Crisp)</option>
-                                <option value="bilinear">Bilinear (Smooth)</option>
-                                <option value="lanczos">Lanczos (High Quality)</option>
+                                <option value="nearest">最近邻 (清晰)</option>
+                                <option value="bilinear">双线性 (平滑)</option>
+                                <option value="lanczos">Lanczos (高质量)</option>
                             </select>
                             <div id="scalingMethodHelp" class="control-help">
-                                Choose how images are resized before pixelization
+                                选择像素化前图片的缩放方式
                             </div>
                         </div>
                         
                         <div class="control-group">
                             <label for="dithering" class="control-label">
-                                Dithering
+                                抖动效果
                                 <div class="toggle-control">
                                     <input type="checkbox" id="dithering" class="toggle-input" 
                                            aria-describedby="ditheringHelp">
@@ -2423,16 +2687,16 @@ body {
                                 </div>
                             </label>
                             <div id="ditheringHelp" class="control-help">
-                                Improves color transitions and detail preservation
+                                改善颜色过渡和细节保留
                             </div>
                         </div>
                         
                         <button class="ai-optimize-btn" id="aiOptimizeBtn" 
                                 aria-describedby="aiOptimizeHelp">
-                            🤖 AI Optimize Settings
+                            🤖 AI优化设置
                         </button>
                         <div id="aiOptimizeHelp" class="control-help">
-                            Let AI suggest optimal settings for quality vs cost
+                            让AI为质量和成本平衡建议最佳设置
                         </div>
                     </div>
                 </div>
@@ -2441,7 +2705,7 @@ body {
             <!-- Center Panel: Preview -->
             <div class="center-panel panel" role="region" aria-label="Image preview">
                 <div class="panel-header">
-                    <h2 class="panel-title"><span role="img" aria-label="Live preview icon">👁️</span> Live Preview</h2>
+                    <h2 class="panel-title"><span role="img" aria-label="Live preview icon">👁️</span> 实时预览</h2>
                     <div class="preview-tools" role="toolbar" aria-label="Preview tools">
                         <button class="tool-btn" id="zoomIn" aria-label="Zoom in" title="Zoom in">🔍+</button>
                         <button class="tool-btn" id="zoomOut" aria-label="Zoom out" title="Zoom out">🔍-</button>
@@ -2453,12 +2717,25 @@ body {
                     <div class="preview-container" role="img" aria-label="Converted image preview">
                         <div class="preview-placeholder">
                             <div class="placeholder-icon" role="img" aria-label="Pixel art palette icon">🎨</div>
-                            <p class="placeholder-text">Upload an image to see the preview</p>
+                            <p class="placeholder-text">上传图片查看预览</p>
                         </div>
                         <canvas id="previewCanvas" class="preview-canvas hidden" 
                                 aria-label="Pixel art preview canvas"
                                 width="800" height="600"
                                 style="max-width: 100%; height: auto;"></canvas>
+                    </div>
+                    
+                    <!-- Export Buttons -->
+                    <div class="export-buttons" role="group" aria-label="Export options">
+                        <button id="downloadBtn" class="export-btn primary" aria-label="Download pixel art">
+                            📥 下载 PNG
+                        </button>
+                        <button id="copyBtn" class="export-btn secondary" aria-label="Copy to clipboard">
+                            📋 复制
+                        </button>
+                        <button id="shareBtn" class="export-btn secondary" aria-label="Share image">
+                            📤 分享
+                        </button>
                     </div>
                 </div>
             </div>
@@ -2468,22 +2745,22 @@ body {
                 <div class="panel-content">
                     <!-- Statistics -->
                     <div class="stats-section">
-                        <h2 class="panel-title"><span role="img" aria-label="Statistics icon">📊</span> Statistics</h2>
+                        <h2 class="panel-title"><span role="img" aria-label="Statistics icon">📊</span> 统计信息</h2>
                         <div class="stats-grid" role="group" aria-label="Conversion statistics">
                             <div class="stat-card">
-                                <span class="stat-label">Grid Size</span>
+                                <span class="stat-label">网格大小</span>
                                 <span class="stat-value" id="gridSize" aria-live="polite">0 × 0</span>
                             </div>
                             <div class="stat-card">
-                                <span class="stat-label">Total Pixels</span>
+                                <span class="stat-label">总像素数</span>
                                 <span class="stat-value" id="totalPixels" aria-live="polite">0</span>
                             </div>
                             <div class="stat-card">
-                                <span class="stat-label">Colors Used</span>
+                                <span class="stat-label">使用颜色</span>
                                 <span class="stat-value" id="colorsUsed" aria-live="polite">0/64</span>
                             </div>
                             <div class="stat-card">
-                                <span class="stat-label">Est. Cost</span>
+                                <span class="stat-label">预估成本</span>
                                 <span class="stat-value" id="estimatedCost" aria-live="polite">0 droplets</span>
                             </div>
                         </div>
@@ -2757,683 +3034,23 @@ body {
     <div class="loading-text">Processing...</div>
 </div>
 
+<!-- Load the main application JavaScript -->
+<script src="assets/js/app.js"></script>
+
+<!-- Register Service Worker -->
 <script>
-// Enhanced functionality with improved mobile navigation
-class WplaceConverter {
-    constructor() {
-        this.initializeApp();
-        this.setupEventListeners();
-        this.setupMobileNavigation();
-    }
-
-    initializeApp() {
-        console.log('🎨 Wplace Color Converter initialized!');
-        this.currentZoom = 1;
-        this.maxZoom = 5;
-        this.minZoom = 0.1;
-    }
-
-    setupEventListeners() {
-        // File upload handling
-        this.setupFileUpload();
-        
-        // Control panel interactions
-        this.setupControls();
-        
-        // Preview tools
-        this.setupPreviewTools();
-        
-        // Mode selection
-        this.setupModeSelection();
-        
-        // Smooth scrolling
-        this.setupSmoothScrolling();
-    }
-
-    setupMobileNavigation() {
-        const mobileToggle = document.querySelector('.mobile-menu-toggle');
-        const mobileNav = document.querySelector('.mobile-nav');
-        
-        if (!mobileToggle || !mobileNav) return;
-
-        mobileToggle.addEventListener('click', (e) => {
-            e.preventDefault();
-            
-            const isOpen = mobileNav.classList.contains('open');
-            const newState = !isOpen;
-            
-            // Update button state
-            mobileToggle.classList.toggle('active', newState);
-            mobileToggle.setAttribute('aria-expanded', newState.toString());
-            
-            // Update navigation state
-            mobileNav.classList.toggle('open', newState);
-            
-            // Prevent body scroll when menu is open
-            document.body.style.overflow = newState ? 'hidden' : '';
-        });
-
-        // Close mobile menu when clicking on links
-        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileNav.classList.remove('open');
-                mobileToggle.classList.remove('active');
-                mobileToggle.setAttribute('aria-expanded', 'false');
-                document.body.style.overflow = '';
-            });
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!mobileToggle.contains(e.target) && !mobileNav.contains(e.target)) {
-                mobileNav.classList.remove('open');
-                mobileToggle.classList.remove('active');
-                mobileToggle.setAttribute('aria-expanded', 'false');
-                document.body.style.overflow = '';
-            }
-        });
-
-        // Handle escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
-                mobileNav.classList.remove('open');
-                mobileToggle.classList.remove('active');
-                mobileToggle.setAttribute('aria-expanded', 'false');
-                document.body.style.overflow = '';
-            }
-        });
-
-        // Setup dropdown navigation for desktop
-        this.setupDropdownNavigation();
-    }
-
-    setupDropdownNavigation() {
-        const dropdowns = document.querySelectorAll('.nav-dropdown');
-        
-        dropdowns.forEach(dropdown => {
-            const toggle = dropdown.querySelector('.nav-dropdown-toggle');
-            const menu = dropdown.querySelector('.nav-dropdown-menu');
-            
-            if (!toggle || !menu) return;
-            
-            // Handle click events for mobile compatibility
-            toggle.addEventListener('click', (e) => {
-                if (window.innerWidth < 768) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-                }
-            });
-            
-            // Handle hover events for desktop
-            if (window.innerWidth >= 768) {
-                dropdown.addEventListener('mouseenter', () => {
-                    try {
-                        menu.style.opacity = '1';
-                        menu.style.visibility = 'visible';
-                        menu.style.transform = 'translateY(0)';
-                    } catch (error) {
-                        console.error('Dropdown hover error:', error);
-                    }
-                });
-                
-                dropdown.addEventListener('mouseleave', () => {
-                    try {
-                        menu.style.opacity = '0';
-                        menu.style.visibility = 'hidden';
-                        menu.style.transform = 'translateY(-10px)';
-                    } catch (error) {
-                        console.error('Dropdown leave error:', error);
-                    }
-                });
-            }
-        });
-    }
-
-    setupFileUpload() {
-        const uploadZone = document.getElementById('uploadZone');
-        const fileInput = document.getElementById('fileInput');
-
-        if (!uploadZone || !fileInput) return;
-
-        // Click to upload
-        uploadZone.addEventListener('click', () => fileInput.click());
-
-        // Drag and drop
-        uploadZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadZone.classList.add('dragover');
-        });
-
-        uploadZone.addEventListener('dragleave', () => {
-            uploadZone.classList.remove('dragover');
-        });
-
-        uploadZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadZone.classList.remove('dragover');
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                this.handleFiles(files);
-            }
-        });
-
-        // File input change
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                this.handleFiles(e.target.files);
-            }
-        });
-    }
-
-    handleFiles(files) {
-        console.log('Files selected:', files);
-        
-        if (!files || files.length === 0) {
-            console.log('No files selected');
-            return;
-        }
-
-        const file = files[0]; // 处理第一个文件
-        console.log('Processing file:', file.name, file.type, file.size);
-
-        // 验证文件类型
-        if (!file.type.startsWith('image/')) {
-            this.showError('请选择图片文件（PNG, JPG, GIF, SVG）');
-            return;
-        }
-
-        // 验证文件大小（50MB限制）
-        if (file.size > 50 * 1024 * 1024) {
-            this.showError('文件大小不能超过50MB');
-            return;
-        }
-
-        // 显示加载状态
-        this.showLoading(true);
-
-        // 读取文件
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            try {
-                this.processImage(e.target.result, file.name);
-            } catch (error) {
-                console.error('Error processing image:', error);
-                this.showError('图片处理失败，请重试');
-            }
-        };
-
-        reader.onerror = () => {
-            this.showError('文件读取失败，请重试');
-            this.showLoading(false);
-        };
-
-        reader.readAsDataURL(file);
-    }
-
-    processImage(imageData, fileName) {
-        console.log('Processing image:', fileName);
-        
-        // 创建图片元素
-        const img = new Image();
-        img.onload = () => {
-            try {
-                this.displayImage(img, fileName);
-                this.updateStatistics(img);
-                this.showLoading(false);
-            } catch (error) {
-                console.error('Error displaying image:', error);
-                this.showError('图片显示失败，请重试');
-                this.showLoading(false);
-            }
-        };
-
-        img.onerror = () => {
-            this.showError('图片加载失败，请检查文件格式');
-            this.showLoading(false);
-        };
-
-        img.src = imageData;
-    }
-
-    displayImage(img, fileName) {
-        const previewContainer = document.querySelector('.preview-container');
-        if (!previewContainer) return;
-
-        // 清空预览区域
-        previewContainer.innerHTML = '';
-
-        // 创建canvas用于显示
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        
-        // 设置canvas尺寸
-        const maxWidth = 400;
-        const maxHeight = 400;
-        let { width, height } = img;
-        
-        // 保持宽高比
-        if (width > height) {
-            if (width > maxWidth) {
-                height = (height * maxWidth) / width;
-                width = maxWidth;
-            }
-        } else {
-            if (height > maxHeight) {
-                width = (width * maxHeight) / height;
-                height = maxHeight;
-            }
-        }
-
-        canvas.width = width;
-        canvas.height = height;
-        canvas.style.maxWidth = '100%';
-        canvas.style.height = 'auto';
-        canvas.style.border = '2px solid #e2e8f0';
-        canvas.style.borderRadius = '8px';
-
-        // 绘制图片
-        ctx.drawImage(img, 0, 0, width, height);
-
-        // 添加到预览区域
-        previewContainer.appendChild(canvas);
-
-        // 显示文件名
-        const fileNameDiv = document.createElement('div');
-        fileNameDiv.style.cssText = `
-            margin-top: 10px;
-            font-size: 14px;
-            color: #64748b;
-            text-align: center;
-        `;
-        fileNameDiv.textContent = `已上传: ${fileName}`;
-        previewContainer.appendChild(fileNameDiv);
-
-        console.log('Image displayed successfully');
-    }
-
-    updateStatistics(img) {
-        // 更新统计信息
-        const gridSizeEl = document.getElementById('gridSize');
-        const totalPixelsEl = document.getElementById('totalPixels');
-        const colorsUsedEl = document.getElementById('colorsUsed');
-        const estCostEl = document.getElementById('estimatedCost');
-
-        if (gridSizeEl) gridSizeEl.textContent = `${img.width} × ${img.height}`;
-        if (totalPixelsEl) totalPixelsEl.textContent = (img.width * img.height).toLocaleString();
-        if (colorsUsedEl) colorsUsedEl.textContent = '计算中...';
-        if (estCostEl) estCostEl.textContent = '计算中...';
-
-        // 简单估算成本（每像素0.1 droplet）
-        const totalPixels = img.width * img.height;
-        const estimatedCost = Math.ceil(totalPixels * 0.1);
-        if (estCostEl) estCostEl.textContent = `${estimatedCost} droplets`;
-
-        console.log('Statistics updated:', {
-            gridSize: `${img.width} × ${img.height}`,
-            totalPixels: (img.width * img.height).toLocaleString(),
-            estimatedCost: `${estimatedCost} droplets`
-        });
-    }
-
-    showLoading(show) {
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        if (loadingOverlay) {
-            loadingOverlay.classList.toggle('hidden', !show);
-        }
-    }
-
-    showError(message) {
-        console.error('Error:', message);
-        
-        // 创建错误提示
-        const errorDiv = document.createElement('div');
-        errorDiv.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #ef4444;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            z-index: 10000;
-            font-weight: 500;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        `;
-        errorDiv.textContent = message;
-        
-        document.body.appendChild(errorDiv);
-        
-        // 3秒后自动移除
-        setTimeout(() => {
-            if (errorDiv.parentNode) {
-                errorDiv.parentNode.removeChild(errorDiv);
-            }
-        }, 3000);
-    }
-
-    setupControls() {
-        // Pixel size control
-        const pixelSizeInput = document.getElementById('pixelSize');
-        const pixelSizeValue = document.getElementById('pixelSizeValue');
-        
-        if (pixelSizeInput && pixelSizeValue) {
-            pixelSizeInput.addEventListener('input', (e) => {
-                pixelSizeValue.textContent = e.target.value + 'px';
-            });
-        }
-
-        // AI optimize button
-        const aiOptimizeBtn = document.getElementById('aiOptimizeBtn');
-        if (aiOptimizeBtn) {
-            aiOptimizeBtn.addEventListener('click', () => {
-                console.log('AI optimization requested');
-                // TODO: Implement AI optimization
-            });
-        }
-    }
-
-    setupPreviewTools() {
-        // Zoom controls
-        const zoomIn = document.getElementById('zoomIn');
-        const zoomOut = document.getElementById('zoomOut');
-        const fitToScreen = document.getElementById('fitToScreen');
-        const toggleGrid = document.getElementById('toggleGrid');
-
-        if (zoomIn) zoomIn.addEventListener('click', () => this.zoomIn());
-        if (zoomOut) zoomOut.addEventListener('click', () => this.zoomOut());
-        if (fitToScreen) fitToScreen.addEventListener('click', () => this.fitToScreen());
-        if (toggleGrid) toggleGrid.addEventListener('click', () => this.toggleGrid());
-    }
-
-    setupModeSelection() {
-        const modeButtons = document.querySelectorAll('.mode-btn');
-        console.log('Found mode buttons:', modeButtons.length);
-        
-        modeButtons.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                
-                console.log('Mode button clicked:', e.target.textContent.trim());
-                
-                // Remove active class from all buttons
-                modeButtons.forEach(b => {
-                    b.classList.remove('active');
-                    b.setAttribute('aria-checked', 'false');
-                });
-                
-                // Add active class to clicked button
-                e.target.classList.add('active');
-                e.target.setAttribute('aria-checked', 'true');
-                
-                // Handle mode-specific logic
-                const mode = e.target.getAttribute('data-mode');
-                this.handleModeChange(mode);
-            });
-        });
-    }
-    
-    handleModeChange(mode) {
-        console.log('Mode changed to:', mode);
-        
-        switch(mode) {
-            case 'single':
-                // Single image mode logic
-                document.getElementById('fileInput').removeAttribute('multiple');
-                break;
-            case 'batch':
-                // Batch processing mode logic
-                document.getElementById('fileInput').setAttribute('multiple', 'true');
-                break;
-            case 'ai':
-                // AI optimization mode logic
-                document.getElementById('fileInput').removeAttribute('multiple');
-                break;
-        }
-    }
-
-    setupSmoothScrolling() {
-        const links = document.querySelectorAll('a[href^="#"]');
-        links.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const target = document.querySelector(link.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-    }
-
-    zoomIn() {
-        this.currentZoom = Math.min(this.currentZoom * 1.2, this.maxZoom);
-        this.updateZoom();
-    }
-
-    zoomOut() {
-        this.currentZoom = Math.max(this.currentZoom / 1.2, this.minZoom);
-        this.updateZoom();
-    }
-
-    fitToScreen() {
-        this.currentZoom = 1;
-        this.updateZoom();
-    }
-
-    toggleGrid() {
-        const canvas = document.getElementById('previewCanvas');
-        if (canvas) {
-            canvas.classList.toggle('show-grid');
-        }
-    }
-
-    updateZoom() {
-        const canvas = document.getElementById('previewCanvas');
-        if (canvas) {
-            canvas.style.transform = `scale(${this.currentZoom})`;
-        }
-    }
-
-    // Initialize color palette
-    initializeColorPalette() {
-        const paletteGrid = document.getElementById('paletteGrid');
-        if (!paletteGrid) return;
-
-        // Sample colors from Wplace palette
-        const sampleColors = [
-            '#000000', '#FFFFFF', '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF',
-            '#808080', '#800000', '#008000', '#000080', '#808000', '#800080', '#008080', '#C0C0C0',
-            '#FF4444', '#44FF44', '#4444FF', '#FFAA44', '#AA44FF', '#44AAFF', '#FF8888', '#88FF88'
-        ];
-
-        paletteGrid.innerHTML = sampleColors.map((color, index) => {
-            const isPremium = index >= 16;
-            return `
-                <div class="palette-color ${isPremium ? 'premium' : ''}" 
-                     style="background-color: ${color};" 
-                     title="${color}">
-                </div>
-            `;
-        }).join('');
-
-        // Add click handlers
-        const colorElements = paletteGrid.querySelectorAll('.palette-color');
-        colorElements.forEach(colorEl => {
-            colorEl.addEventListener('click', () => {
-                colorElements.forEach(el => el.classList.remove('selected'));
-                colorEl.classList.add('selected');
-            });
-        });
-    }
+// Register service worker for offline support
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then((registration) => {
+        console.log('Service Worker registered successfully:', registration.scope);
+      })
+      .catch((error) => {
+        console.error('Service Worker registration failed:', error);
+      });
+  });
 }
-
-// Global error handler to prevent crashes
-window.addEventListener('error', (event) => {
-    console.error('Global error caught:', event.error);
-    // 防止页面崩溃
-    event.preventDefault();
-});
-
-window.addEventListener('unhandledrejection', (event) => {
-    console.error('Unhandled promise rejection:', event.reason);
-    // 防止未处理的Promise错误
-    event.preventDefault();
-});
-
-// Initialize the application
-document.addEventListener('DOMContentLoaded', () => {
-    console.log('DOM Content Loaded - Starting application initialization...');
-    
-    // 立即测试基本功能
-    testBasicFunctionality();
-    
-    try {
-        console.log('Creating WplaceConverter instance...');
-        const app = new WplaceConverter();
-        
-        console.log('Initializing color palette...');
-        app.initializeColorPalette();
-        
-        console.log('Application initialized successfully!');
-        
-        // 检查关键元素是否存在
-        const modeButtons = document.querySelectorAll('.mode-btn');
-        const uploadZone = document.getElementById('uploadZone');
-        const fileInput = document.getElementById('fileInput');
-        
-        console.log('Mode buttons found:', modeButtons.length);
-        console.log('Upload zone found:', !!uploadZone);
-        console.log('File input found:', !!fileInput);
-        
-        // 强制重新绑定事件
-        if (modeButtons.length > 0) {
-            console.log('Re-binding mode button events...');
-            modeButtons.forEach(btn => {
-                btn.onclick = (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    console.log('Mode button clicked:', e.target.textContent.trim());
-                    
-                    modeButtons.forEach(b => {
-                        b.classList.remove('active');
-                        b.setAttribute('aria-checked', 'false');
-                    });
-                    
-                    e.target.classList.add('active');
-                    e.target.setAttribute('aria-checked', 'true');
-                };
-            });
-        }
-        
-        if (uploadZone && fileInput) {
-            console.log('Re-binding upload events...');
-            uploadZone.onclick = () => {
-                console.log('Upload zone clicked');
-                fileInput.click();
-            };
-            
-            fileInput.onchange = (e) => {
-                console.log('File input changed:', e.target.files);
-                if (e.target.files.length > 0) {
-                    app.handleFiles(e.target.files);
-                }
-            };
-        }
-        
-        // 添加一些调试信息到页面
-        const debugInfo = document.createElement('div');
-        debugInfo.style.cssText = `
-            position: fixed;
-            top: 10px;
-            right: 10px;
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 10px;
-            border-radius: 5px;
-            font-size: 12px;
-            z-index: 10000;
-            display: block;
-        `;
-        debugInfo.innerHTML = `
-            <div>✅ App Loaded</div>
-            <div>Mode Buttons: ${modeButtons.length}</div>
-            <div>Upload Zone: ${!!uploadZone}</div>
-            <div>File Input: ${!!fileInput}</div>
-            <div>Click to test!</div>
-        `;
-        document.body.appendChild(debugInfo);
-        
-        // 点击调试信息测试功能
-        debugInfo.onclick = () => {
-            console.log('Debug info clicked - testing functionality...');
-            if (uploadZone) {
-                uploadZone.click();
-            }
-        };
-        
-    } catch (error) {
-        console.error('Application initialization error:', error);
-        // 显示友好的错误消息
-        const errorDiv = document.createElement('div');
-        errorDiv.style.cssText = `
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: #ef4444;
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            z-index: 10000;
-            font-weight: bold;
-            text-align: center;
-            max-width: 400px;
-        `;
-        errorDiv.innerHTML = `
-            <div>应用加载失败</div>
-            <div style="font-size: 14px; margin-top: 10px;">错误: ${error.message}</div>
-            <button onclick="location.reload()" style="margin-top: 10px; padding: 8px 16px; border: none; border-radius: 4px; background: white; color: #ef4444; cursor: pointer;">刷新页面</button>
-        `;
-        document.body.appendChild(errorDiv);
-    }
-});
-
-// 测试基本功能
-function testBasicFunctionality() {
-    console.log('Testing basic functionality...');
-    
-    // 测试DOM元素是否存在
-    const testElements = [
-        '.mode-btn',
-        '#uploadZone', 
-        '#fileInput',
-        '.preview-container'
-    ];
-    
-    testElements.forEach(selector => {
-        const element = document.querySelector(selector);
-        console.log(`${selector}: ${element ? '✅ Found' : '❌ Not found'}`);
-    });
-}
-
-// Global function for scrolling to converter
-function scrollToConverter() {
-    try {
-        const converterSection = document.getElementById('converter');
-        if (converterSection) {
-            converterSection.scrollIntoView({ 
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    } catch (error) {
-        console.error('Scroll error:', error);
-        // 降级到简单滚动
-        const converterSection = document.getElementById('converter');
-        if (converterSection) {
-            converterSection.scrollIntoView();
-        }
-    }
-}
+</script>
+</body>
+</html>

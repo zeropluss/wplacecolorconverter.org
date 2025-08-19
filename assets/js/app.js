@@ -89,6 +89,9 @@ const appState = {
     selectedColor: WPLACE_PALETTE[0],
     usedColors: new Set(),
     mode: 'single',
+    isProcessing: false, // 防止重复处理
+    batchQueue: [], // 批量处理队列
+    batchProgress: 0, // 批量处理进度
     stats: {
         gridWidth: 0,
         gridHeight: 0,
@@ -98,6 +101,122 @@ const appState = {
         premiumCost: 0
     }
 };
+
+// ==========================================================================
+// Error Handling & Utilities
+// ==========================================================================
+
+class ErrorHandler {
+    static showError(message, duration = 5000) {
+        console.error('Application Error:', message);
+        
+        // Remove existing error messages
+        const existingErrors = document.querySelectorAll('.error-message');
+        existingErrors.forEach(error => error.remove());
+        
+        // Create error element
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            z-index: 10000;
+            font-weight: 600;
+            box-shadow: 0 8px 32px rgba(239, 68, 68, 0.3);
+            max-width: 400px;
+            animation: slideInRight 0.3s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        `;
+        errorDiv.textContent = message;
+        
+        // Add close button
+        const closeBtn = document.createElement('button');
+        closeBtn.innerHTML = '×';
+        closeBtn.style.cssText = `
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        `;
+        closeBtn.onmouseover = () => closeBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+        closeBtn.onmouseout = () => closeBtn.style.backgroundColor = 'transparent';
+        closeBtn.onclick = () => errorDiv.remove();
+        
+        errorDiv.appendChild(closeBtn);
+        document.body.appendChild(errorDiv);
+        
+        // Auto remove after duration
+        setTimeout(() => {
+            if (errorDiv.parentNode) {
+                errorDiv.style.animation = 'slideOutRight 0.3s ease-in';
+                setTimeout(() => errorDiv.remove(), 300);
+            }
+        }, duration);
+    }
+    
+    static showSuccess(message, duration = 3000) {
+        console.log('Success:', message);
+        
+        const successDiv = document.createElement('div');
+        successDiv.className = 'success-message';
+        successDiv.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            z-index: 10000;
+            font-weight: 600;
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);
+            max-width: 400px;
+            animation: slideInRight 0.3s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        `;
+        successDiv.textContent = message;
+        
+        document.body.appendChild(successDiv);
+        
+        setTimeout(() => {
+            if (successDiv.parentNode) {
+                successDiv.style.animation = 'slideOutRight 0.3s ease-in';
+                setTimeout(() => successDiv.remove(), 300);
+            }
+        }, duration);
+    }
+}
+
+// Add CSS animations for error/success messages
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideInRight {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOutRight {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
 
 // ==========================================================================
 // Utility Functions
@@ -189,12 +308,73 @@ const FileUtils = {
 
 const NotificationSystem = {
     show(message, type = 'info') {
-        // Simple alert for now - can be enhanced later
-        if (type === 'error') {
-            alert('Error: ' + message);
-        } else {
-            console.log(`${type.toUpperCase()}: ${message}`);
-        }
+        // 创建通知元素
+        const notification = document.createElement('div');
+        notification.className = `notification notification-${type}`;
+        notification.innerHTML = `
+            <div class="notification-content">
+                <span class="notification-message">${message}</span>
+                <button class="notification-close" onclick="this.parentElement.parentElement.remove()">×</button>
+            </div>
+        `;
+        
+        // 添加样式
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: ${type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#3b82f6'};
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10000;
+            max-width: 300px;
+            animation: slideIn 0.3s ease-out;
+        `;
+        
+        // 添加动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            .notification-content {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .notification-close {
+                background: none;
+                border: none;
+                color: white;
+                font-size: 18px;
+                cursor: pointer;
+                padding: 0;
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                transition: background-color 0.2s;
+            }
+            .notification-close:hover {
+                background: rgba(255,255,255,0.2);
+            }
+        `;
+        document.head.appendChild(style);
+        
+        document.body.appendChild(notification);
+        
+        // 自动移除
+        setTimeout(() => {
+            if (notification.parentElement) {
+                notification.remove();
+            }
+        }, 5000);
     },
 
     success(message) {
@@ -333,11 +513,31 @@ class ImageProcessor {
 
 class UploadZone {
     constructor() {
-        this.element = document.getElementById('uploadZone');
-        this.fileInput = document.getElementById('fileInput');
+        this.element = null;
+        this.fileInput = null;
         this.processor = new ImageProcessor();
+        this.isInitialized = false;
         
-        this.initializeEventListeners();
+        // 延迟初始化，确保DOM已加载
+        this.initWhenReady();
+    }
+
+    initWhenReady() {
+        const checkElements = () => {
+            this.element = document.getElementById('uploadZone');
+            this.fileInput = document.getElementById('fileInput');
+            
+            if (this.element && this.fileInput && !this.isInitialized) {
+                this.initializeEventListeners();
+                this.isInitialized = true;
+                console.log('✅ Upload zone initialized successfully');
+            } else if (!this.element || !this.fileInput) {
+                // 如果元素还没准备好，继续等待
+                setTimeout(checkElements, 100);
+            }
+        };
+        
+        checkElements();
     }
 
     initializeEventListeners() {
@@ -346,41 +546,100 @@ class UploadZone {
             return;
         }
 
-        // Click to upload
-        this.element.addEventListener('click', () => {
+        // 清除可能存在的旧事件监听器
+        this.element.replaceWith(this.element.cloneNode(true));
+        this.fileInput.replaceWith(this.fileInput.cloneNode(true));
+        
+        // 重新获取元素引用
+        this.element = document.getElementById('uploadZone');
+        this.fileInput = document.getElementById('fileInput');
+
+        // Click to upload - 使用事件委托防止重复绑定
+        this.element.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // 防止重复点击
+            if (appState.isProcessing) {
+                NotificationSystem.warning('请等待当前处理完成');
+                return;
+            }
+            
             this.fileInput.click();
-        });
+        }, { once: false });
 
         // File input change
         this.fileInput.addEventListener('change', (e) => {
+            e.preventDefault();
             this.handleFiles(e.target.files);
-        });
+        }, { once: false });
 
         // Drag and drop
         this.element.addEventListener('dragover', (e) => {
             e.preventDefault();
+            e.stopPropagation();
             this.element.classList.add('dragover');
         });
 
         this.element.addEventListener('dragleave', (e) => {
             e.preventDefault();
+            e.stopPropagation();
             this.element.classList.remove('dragover');
         });
 
         this.element.addEventListener('drop', (e) => {
             e.preventDefault();
+            e.stopPropagation();
             this.element.classList.remove('dragover');
             this.handleFiles(e.dataTransfer.files);
         });
+
+        // 添加上传按钮事件
+        const uploadButton = this.element.querySelector('.upload-button');
+        if (uploadButton) {
+            uploadButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                if (appState.isProcessing) {
+                    NotificationSystem.warning('请等待当前处理完成');
+                    return;
+                }
+                
+                this.fileInput.click();
+            });
+        }
     }
 
     async handleFiles(files) {
         if (!files || files.length === 0) return;
 
-        const file = files[0];
-        
+        // 防止重复处理
+        if (appState.isProcessing) {
+            NotificationSystem.warning('请等待当前处理完成');
+            return;
+        }
+
+        appState.isProcessing = true;
+
         try {
-            showLoading('Loading image...');
+            if (appState.mode === 'batch') {
+                await this.handleBatchFiles(files);
+            } else {
+                const file = files[0];
+                await this.handleSingleFile(file);
+            }
+        } catch (error) {
+            console.error('Error handling files:', error);
+            NotificationSystem.error(error.message);
+        } finally {
+            appState.isProcessing = false;
+        }
+    }
+
+    async handleSingleFile(file) {
+        try {
+            showLoading('正在加载图片...');
             
             const img = await FileUtils.loadImageFromFile(file);
             appState.currentImage = img;
@@ -388,7 +647,7 @@ class UploadZone {
             // Process image immediately
             await this.processImage(img);
             
-            NotificationSystem.success('Image loaded successfully!');
+            NotificationSystem.success('图片加载成功！');
         } catch (error) {
             console.error('Error loading image:', error);
             NotificationSystem.error(error.message);
@@ -397,9 +656,80 @@ class UploadZone {
         }
     }
 
+    async handleBatchFiles(files) {
+        try {
+            showLoading(`正在处理 ${files.length} 个文件...`);
+            
+            appState.batchQueue = Array.from(files);
+            appState.batchProgress = 0;
+            
+            const results = [];
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                appState.batchProgress = ((i + 1) / files.length) * 100;
+                
+                try {
+                    const img = await FileUtils.loadImageFromFile(file);
+                    const processedCanvas = this.processor.pixelateImage(
+                        img,
+                        appState.pixelSize,
+                        appState.scalingMethod,
+                        appState.ditheringEnabled
+                    );
+                    
+                    results.push({
+                        name: file.name,
+                        canvas: processedCanvas,
+                        success: true
+                    });
+                    
+                    // 更新进度
+                    updateBatchProgress();
+                    
+                } catch (error) {
+                    results.push({
+                        name: file.name,
+                        error: error.message,
+                        success: false
+                    });
+                }
+            }
+            
+            // 显示批量处理结果
+            this.showBatchResults(results);
+            
+        } catch (error) {
+            console.error('Error in batch processing:', error);
+            NotificationSystem.error('批量处理失败');
+        } finally {
+            hideLoading();
+        }
+    }
+
+    showBatchResults(results) {
+        const successCount = results.filter(r => r.success).length;
+        const errorCount = results.length - successCount;
+        
+        let message = `批量处理完成！\n成功: ${successCount} 个文件`;
+        if (errorCount > 0) {
+            message += `\n失败: ${errorCount} 个文件`;
+        }
+        
+        NotificationSystem.success(message);
+        
+        // 如果有成功的文件，显示第一个作为预览
+        const firstSuccess = results.find(r => r.success);
+        if (firstSuccess) {
+            appState.processedImage = firstSuccess.canvas;
+            updatePreview(firstSuccess.canvas);
+            updateStats();
+        }
+    }
+
     async processImage(img) {
         try {
-            showLoading('Converting to pixel art...');
+            showLoading('正在转换为像素艺术...');
             
             const processedCanvas = this.processor.pixelateImage(
                 img,
@@ -416,7 +746,7 @@ class UploadZone {
             
         } catch (error) {
             console.error('Error processing image:', error);
-            NotificationSystem.error('Failed to process image');
+            NotificationSystem.error('图片处理失败');
         } finally {
             hideLoading();
         }
@@ -467,9 +797,7 @@ function updateStats() {
         gridSize: document.getElementById('gridSize'),
         totalPixels: document.getElementById('totalPixels'),
         colorsUsed: document.getElementById('colorsUsed'),
-        estimatedCost: document.getElementById('estimatedCost'),
-        freeCost: document.getElementById('freeCost'),
-        premiumCost: document.getElementById('premiumCost')
+        estimatedCost: document.getElementById('estimatedCost')
     };
     
     if (elements.gridSize) {
@@ -484,37 +812,39 @@ function updateStats() {
     if (elements.estimatedCost) {
         elements.estimatedCost.textContent = `${stats.premiumCost} droplets`;
     }
-    if (elements.freeCost) {
-        elements.freeCost.textContent = `${stats.freeCost} pixels`;
-    }
-    if (elements.premiumCost) {
-        elements.premiumCost.textContent = `${stats.premiumCost} pixels`;
+}
+
+function updateBatchProgress() {
+    const progress = appState.batchProgress;
+    const loadingText = document.querySelector('.loading-text');
+    if (loadingText) {
+        loadingText.textContent = `批量处理中... ${Math.round(progress)}%`;
     }
 }
 
 function generateColorPalette() {
-    const colorGrid = document.getElementById('colorPalette');
-    if (!colorGrid) return;
+    const paletteGrid = document.getElementById('paletteGrid');
+    if (!paletteGrid) return;
     
-    colorGrid.innerHTML = '';
+    paletteGrid.innerHTML = '';
     
     WPLACE_PALETTE.forEach((color, index) => {
         const swatch = document.createElement('div');
-        swatch.className = 'color-swatch';
+        swatch.className = 'palette-color';
         swatch.style.backgroundColor = color.hex;
         swatch.setAttribute('data-color', color.hex);
         swatch.setAttribute('data-cost', color.cost);
         swatch.title = `${color.name} (${color.cost})`;
         
         if (color.cost === 'premium') {
-            swatch.classList.add('locked');
+            swatch.classList.add('premium');
         }
         
         swatch.addEventListener('click', () => {
             selectColor(color);
         });
         
-        colorGrid.appendChild(swatch);
+        paletteGrid.appendChild(swatch);
     });
 }
 
@@ -522,27 +852,18 @@ function selectColor(color) {
     appState.selectedColor = color;
     
     // Update visual selection
-    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+    document.querySelectorAll('.palette-color').forEach(s => s.classList.remove('selected'));
     const selectedSwatch = document.querySelector(`[data-color="${color.hex}"]`);
     if (selectedSwatch) {
         selectedSwatch.classList.add('selected');
     }
-    
-    // Update color info panel
-    const preview = document.getElementById('selectedColorPreview');
-    const hex = document.getElementById('selectedColorHex');
-    const type = document.getElementById('selectedColorType');
-    
-    if (preview) preview.style.backgroundColor = color.hex;
-    if (hex) hex.textContent = color.hex;
-    if (type) type.textContent = color.cost === 'free' ? 'Free' : 'Premium';
 }
 
 // ==========================================================================
 // Loading System
 // ==========================================================================
 
-function showLoading(message = 'Loading...') {
+function showLoading(message = '加载中...') {
     const overlay = document.getElementById('loadingOverlay');
     const text = overlay?.querySelector('.loading-text');
     
@@ -573,7 +894,12 @@ function initializeControls() {
             const value = parseInt(e.target.value);
             appState.pixelSize = value;
             pixelSizeValue.textContent = `${value}px`;
-            processCurrentImage();
+            
+            // 防抖处理
+            clearTimeout(window.pixelSizeTimeout);
+            window.pixelSizeTimeout = setTimeout(() => {
+                processCurrentImage();
+            }, 300);
         });
     }
 
@@ -603,23 +929,62 @@ function initializeControls() {
         });
     }
 
-    // Mode selector
+    // Mode selector - 修复模式切换
     const modeButtons = document.querySelectorAll('.mode-btn');
     modeButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
-            modeButtons.forEach(b => b.classList.remove('active'));
+            e.preventDefault();
+            
+            // 移除所有活动状态
+            modeButtons.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-checked', 'false');
+            });
+            
+            // 设置当前按钮为活动状态
             btn.classList.add('active');
+            btn.setAttribute('aria-checked', 'true');
             
             const mode = btn.getAttribute('data-mode');
             appState.mode = mode;
+            
+            // 根据模式更新UI
+            updateModeUI(mode);
+            
+            console.log(`切换到模式: ${mode}`);
         });
     });
 }
 
+function updateModeUI(mode) {
+    const uploadZone = document.getElementById('uploadZone');
+    const uploadTitle = uploadZone?.querySelector('.upload-title');
+    const uploadSubtitle = uploadZone?.querySelector('.upload-subtitle');
+    
+    if (!uploadZone || !uploadTitle || !uploadSubtitle) return;
+    
+    switch (mode) {
+        case 'single':
+            uploadTitle.textContent = '拖放图片到这里';
+            uploadSubtitle.textContent = '或点击浏览文件';
+            break;
+        case 'batch':
+            uploadTitle.textContent = '拖放多个图片到这里';
+            uploadSubtitle.textContent = '或点击浏览多个文件';
+            break;
+        case 'ai':
+            uploadTitle.textContent = 'AI优化模式';
+            uploadSubtitle.textContent = '上传图片进行智能优化';
+            break;
+    }
+}
+
 async function processCurrentImage() {
-    if (!appState.currentImage) return;
+    if (!appState.currentImage || appState.isProcessing) return;
 
     try {
+        appState.isProcessing = true;
+        
         const processor = new ImageProcessor();
         const processedCanvas = processor.pixelateImage(
             appState.currentImage,
@@ -634,37 +999,48 @@ async function processCurrentImage() {
         
     } catch (error) {
         console.error('Error processing image:', error);
-        NotificationSystem.error('Failed to process image');
+        NotificationSystem.error('图片处理失败');
+    } finally {
+        appState.isProcessing = false;
     }
 }
 
 function showAIOptimization() {
     if (!appState.currentImage) {
-        NotificationSystem.warning('Please upload an image first');
+        NotificationSystem.warning('请先上传图片');
         return;
     }
 
-    // Simple AI optimization simulation
+    // 增强的AI优化算法
     const img = appState.currentImage;
     const area = (img.width || img.naturalWidth) * (img.height || img.naturalHeight);
     
     let recommendedPixelSize;
     let recommendedMethod;
+    let recommendedDithering;
     
-    if (area > 1000000) {
+    // 基于图片复杂度的AI建议
+    if (area > 2000000) { // 大图片
         recommendedPixelSize = 16;
         recommendedMethod = 'nearest';
-    } else if (area > 100000) {
+        recommendedDithering = false;
+    } else if (area > 500000) { // 中等图片
         recommendedPixelSize = 8;
         recommendedMethod = 'bilinear';
-    } else {
+        recommendedDithering = true;
+    } else { // 小图片
         recommendedPixelSize = 4;
         recommendedMethod = 'lanczos';
+        recommendedDithering = true;
     }
 
-    const message = `AI recommends:\n• Pixel Size: ${recommendedPixelSize}px\n• Method: ${recommendedMethod}\n• Dithering: ${area > 500000 ? 'Enabled' : 'Disabled'}`;
-    
-    if (confirm(message + '\n\nApply these settings?')) {
+    const message = `🤖 AI优化建议：
+• 像素大小: ${recommendedPixelSize}px
+• 缩放方法: ${recommendedMethod === 'nearest' ? '最近邻(清晰)' : recommendedMethod === 'bilinear' ? '双线性(平滑)' : 'Lanczos(高质量)'}
+• 抖动效果: ${recommendedDithering ? '启用' : '禁用'}
+• 预估成本: ${Math.ceil(area / (recommendedPixelSize * recommendedPixelSize))} droplets`;
+
+    if (confirm(message + '\n\n是否应用这些设置？')) {
         const pixelSizeSlider = document.getElementById('pixelSize');
         const pixelSizeValue = document.getElementById('pixelSizeValue');
         const scalingMethodSelect = document.getElementById('scalingMethod');
@@ -678,15 +1054,15 @@ function showAIOptimization() {
             scalingMethodSelect.value = recommendedMethod;
         }
         if (ditheringToggle) {
-            ditheringToggle.checked = area > 500000;
+            ditheringToggle.checked = recommendedDithering;
         }
         
         appState.pixelSize = recommendedPixelSize;
         appState.scalingMethod = recommendedMethod;
-        appState.ditheringEnabled = area > 500000;
+        appState.ditheringEnabled = recommendedDithering;
         
         processCurrentImage();
-        NotificationSystem.success('AI optimization applied!');
+        NotificationSystem.success('AI优化设置已应用！');
     }
 }
 
@@ -714,7 +1090,7 @@ function initializeExportButtons() {
 
 function downloadImage() {
     if (!appState.processedImage) {
-        NotificationSystem.warning('No image to download');
+        NotificationSystem.warning('没有可下载的图片');
         return;
     }
 
@@ -727,16 +1103,16 @@ function downloadImage() {
         link.click();
         document.body.removeChild(link);
         
-        NotificationSystem.success('Image downloaded successfully!');
+        NotificationSystem.success('图片下载成功！');
     } catch (error) {
         console.error('Error downloading image:', error);
-        NotificationSystem.error('Failed to download image');
+        NotificationSystem.error('下载失败');
     }
 }
 
 async function copyToClipboard() {
     if (!appState.processedImage) {
-        NotificationSystem.warning('No image to copy');
+        NotificationSystem.warning('没有可复制的图片');
         return;
     }
 
@@ -746,21 +1122,21 @@ async function copyToClipboard() {
                 await navigator.clipboard.write([
                     new ClipboardItem({ 'image/png': blob })
                 ]);
-                NotificationSystem.success('Image copied to clipboard!');
+                NotificationSystem.success('图片已复制到剪贴板！');
             } catch (error) {
                 console.error('Error copying to clipboard:', error);
-                NotificationSystem.error('Failed to copy image');
+                NotificationSystem.error('复制失败');
             }
         });
     } catch (error) {
         console.error('Error preparing image for clipboard:', error);
-        NotificationSystem.error('Failed to copy image');
+        NotificationSystem.error('复制失败');
     }
 }
 
 function shareImage() {
     if (!appState.processedImage) {
-        NotificationSystem.warning('No image to share');
+        NotificationSystem.warning('没有可分享的图片');
         return;
     }
 
@@ -769,8 +1145,8 @@ function shareImage() {
             try {
                 const file = new File([blob], 'wplace-pixel-art.png', { type: 'image/png' });
                 await navigator.share({
-                    title: 'Wplace Pixel Art',
-                    text: 'Check out this pixel art created with Wplace Color Converter!',
+                    title: 'Wplace像素艺术',
+                    text: '看看我用Wplace颜色转换器创建的像素艺术！',
                     files: [file]
                 });
             } catch (error) {
@@ -785,13 +1161,13 @@ function shareImage() {
 
 function fallbackShare() {
     const url = window.location.href;
-    const text = 'Check out this amazing Wplace Color Converter tool!';
+    const text = '看看这个超棒的Wplace颜色转换器工具！';
     
     if (navigator.clipboard) {
         navigator.clipboard.writeText(`${text} ${url}`);
-        NotificationSystem.success('Share link copied to clipboard!');
+        NotificationSystem.success('分享链接已复制到剪贴板！');
     } else {
-        NotificationSystem.success(`Share this link: ${url}`);
+        NotificationSystem.success(`分享这个链接: ${url}`);
     }
 }
 
@@ -801,13 +1177,14 @@ function fallbackShare() {
 
 function initializeMobileMenu() {
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-    const mainNav = document.querySelector('.main-nav');
+    const mobileNav = document.querySelector('.mobile-nav');
 
-    if (mobileMenuToggle && mainNav) {
+    if (mobileMenuToggle && mobileNav) {
         mobileMenuToggle.addEventListener('click', () => {
             const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
             mobileMenuToggle.setAttribute('aria-expanded', !isExpanded);
-            mainNav.classList.toggle('mobile-open');
+            mobileMenuToggle.classList.toggle('active');
+            mobileNav.classList.toggle('open');
         });
     }
 }
@@ -837,7 +1214,7 @@ window.scrollToConverter = scrollToConverter;
 let uploadZoneComponent;
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🎨 Wplace Color Converter - Initializing...');
+    console.log('🎨 Wplace Color Converter - 正在初始化...');
     
     try {
         // Initialize components
@@ -852,28 +1229,31 @@ document.addEventListener('DOMContentLoaded', () => {
         // Set initial color
         selectColor(WPLACE_PALETTE[0]);
         
-        console.log('✅ Application initialized successfully!');
+        // 初始化模式UI
+        updateModeUI('single');
+        
+        console.log('✅ 应用程序初始化成功！');
         
         // Show welcome message
         setTimeout(() => {
-            console.log('Welcome to Wplace Color Converter! Upload an image to get started.');
+            console.log('欢迎使用Wplace颜色转换器！上传图片开始使用。');
         }, 1000);
         
     } catch (error) {
-        console.error('❌ Error initializing application:', error);
-        NotificationSystem.error('Failed to initialize application');
+        console.error('❌ 应用程序初始化错误:', error);
+        NotificationSystem.error('应用程序初始化失败');
     }
 });
 
 // Error handling
 window.addEventListener('error', (e) => {
     console.error('Global error:', e.error);
-    NotificationSystem.error('An unexpected error occurred');
+    NotificationSystem.error('发生意外错误');
 });
 
 window.addEventListener('unhandledrejection', (e) => {
     console.error('Unhandled promise rejection:', e.reason);
-    NotificationSystem.error('An unexpected error occurred');
+    NotificationSystem.error('发生意外错误');
 });
 
 // Export for debugging
@@ -885,4 +1265,4 @@ window.WplaceConverter = {
     WPLACE_PALETTE
 };
 
-console.log('🎨 Wplace Color Converter loaded successfully!');
+console.log('🎨 Wplace Color Converter 加载成功！');
