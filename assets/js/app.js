@@ -817,60 +817,60 @@ class ImageProcessor {
         let imageData = tempCtx.getImageData(0, 0, gridWidth, gridHeight);
         
         // 图像预处理管道
-        console.log('🔄 开始图像预处理...');
+        console.log('🔄 Starting image preprocessing...');
         
-        // 1. 降噪处理
+        // 1. Denoise
         if (appState.advancedOptions.denoise) {
             imageData = ColorUtils.denoise(imageData, gridWidth, gridHeight);
-            console.log('✅ 降噪完成');
+            console.log('✅ Denoising completed');
         }
         
-        // 2. 对比度增强
+        // 2. Enhance contrast
         if (appState.advancedOptions.enhanceContrast) {
             imageData = ColorUtils.enhanceContrast(imageData, gridWidth, gridHeight, 1.3);
-            console.log('✅ 对比度增强完成');
+            console.log('✅ Contrast enhancement completed');
         }
         
-        // 3. 锐化处理
+        // 3. Sharpen
         if (appState.advancedOptions.sharpen) {
             imageData = ColorUtils.sharpen(imageData, gridWidth, gridHeight, 0.4);
-            console.log('✅ 锐化完成');
+            console.log('✅ Sharpening completed');
         }
         
-        // 4. 颜色量化优化
+        // 4. Optimize color quantization
         imageData = ColorUtils.optimizeColorQuantization(imageData, gridWidth, gridHeight, 64);
-        console.log('✅ 颜色量化优化完成');
+        console.log('✅ Color quantization optimization completed');
         
-        // 应用边缘检测
+        // Apply edge detection
         const edges = appState.advancedOptions.edgePreservation ? 
             ColorUtils.detectEdges(imageData, gridWidth, gridHeight) : 
             new Uint8Array(gridWidth * gridHeight);
-        console.log('✅ 边缘检测完成');
+        console.log('✅ Edge detection completed');
         
-        // 如果启用抖动，应用专业的Floyd-Steinberg算法
+        // If dithering is enabled, apply the professional Floyd-Steinberg algorithm
         let processedImageData = imageData;
         if (enableDithering) {
-            console.log('🔄 应用Floyd-Steinberg抖动...');
+            console.log('🔄 Applying Floyd-Steinberg dithering...');
             processedImageData = ColorUtils.applyDithering(imageData, gridWidth, gridHeight, WPLACE_PALETTE);
-            console.log('✅ 抖动处理完成');
+            console.log('✅ Dithering completed');
         }
         
-        // 创建输出画布
+        // Create output canvas
         const outputCanvas = document.createElement('canvas');
         const outputCtx = outputCanvas.getContext('2d');
         outputCanvas.width = gridWidth * pixelSize;
         outputCanvas.height = gridHeight * pixelSize;
         
-        // 禁用平滑以获得像素完美渲染
+        // Disable smoothing for pixel-perfect rendering
         outputCtx.imageSmoothingEnabled = false;
         
         const usedColors = new Set();
         let freeCost = 0;
         let premiumCost = 0;
         
-        console.log('🔄 开始像素化处理...');
+        console.log('🔄 Starting pixelation processing...');
         
-        // 处理每个像素
+        // Process each pixel
         for (let y = 0; y < gridHeight; y++) {
             for (let x = 0; x < gridWidth; x++) {
                 const index = (y * gridWidth + x) * 4;
@@ -879,41 +879,41 @@ class ImageProcessor {
                 const b = processedImageData.data[index + 2];
                 const a = processedImageData.data[index + 3];
                 
-                if (a === 0) continue; // 跳过透明像素
+                if (a === 0) continue; // Skip transparent pixels
                 
                 const originalColor = ColorUtils.rgbToHex(r, g, b);
                 
-                // 检查是否为边缘像素
+                // Check if it's an edge pixel
                 const isEdge = edges[y * gridWidth + x] > 0;
                 
-                // 找到最接近的Wplace颜色
+                // Find the closest Wplace color
                 let wplaceColor;
                 if (isEdge && enableDithering) {
-                    // 边缘像素使用更精确的颜色匹配
+                    // Edge pixels use more precise color matching
                     wplaceColor = ColorUtils.findClosestWplaceColor(originalColor);
                 } else {
-                    // 非边缘像素使用标准匹配
+                    // Non-edge pixels use standard matching
                     wplaceColor = ColorUtils.findClosestWplaceColor(originalColor);
                 }
                 
                 usedColors.add(wplaceColor.hex);
                 
-                // 计算成本
+                // Calculate cost
                 if (wplaceColor.cost === 'free') {
                     freeCost++;
                 } else {
                     premiumCost++;
                 }
                 
-                // 绘制像素
+                // Draw pixel
                 outputCtx.fillStyle = wplaceColor.hex;
                 outputCtx.fillRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
             }
         }
         
-        console.log('✅ 像素化处理完成');
+        console.log('✅ Pixelation processing completed');
         
-        // 更新统计信息
+        // Update statistics
         appState.stats = {
             gridWidth,
             gridHeight,
@@ -982,7 +982,7 @@ class UploadZone {
             
             // 防止重复点击
             if (appState.isProcessing) {
-                NotificationSystem.warning('请等待当前处理完成');
+                NotificationSystem.warning('Please wait for the current processing to complete');
                 return;
             }
             
@@ -1023,7 +1023,7 @@ class UploadZone {
                 e.stopPropagation();
                 
                 if (appState.isProcessing) {
-                    NotificationSystem.warning('请等待当前处理完成');
+                    NotificationSystem.warning('Please wait for the current processing to complete');
                     return;
                 }
                 
@@ -1037,7 +1037,7 @@ class UploadZone {
 
         // 防止重复处理
         if (appState.isProcessing) {
-            NotificationSystem.warning('请等待当前处理完成');
+            NotificationSystem.warning('Please wait for the current processing to complete');
             return;
         }
 
@@ -1060,7 +1060,7 @@ class UploadZone {
 
     async handleSingleFile(file) {
         try {
-            showLoading('正在加载图片...');
+            showLoading('Loading image...');
             
             const img = await FileUtils.loadImageFromFile(file);
             appState.currentImage = img;
@@ -1068,7 +1068,7 @@ class UploadZone {
             // Process image immediately
             await this.processImage(img);
             
-            NotificationSystem.success('图片加载成功！');
+            NotificationSystem.success('Image loaded successfully!');
         } catch (error) {
             console.error('Error loading image:', error);
             NotificationSystem.error(error.message);
@@ -1079,7 +1079,7 @@ class UploadZone {
 
     async handleBatchFiles(files) {
         try {
-            showLoading(`正在处理 ${files.length} 个文件...`);
+            showLoading(`Processing ${files.length} files...`);
             
             appState.batchQueue = Array.from(files);
             appState.batchProgress = 0;
@@ -1122,7 +1122,7 @@ class UploadZone {
             
         } catch (error) {
             console.error('Error in batch processing:', error);
-            NotificationSystem.error('批量处理失败');
+            NotificationSystem.error('Batch processing failed');
         } finally {
             hideLoading();
         }
@@ -1132,9 +1132,9 @@ class UploadZone {
         const successCount = results.filter(r => r.success).length;
         const errorCount = results.length - successCount;
         
-        let message = `批量处理完成！\n成功: ${successCount} 个文件`;
+        let message = `Batch processing completed!\nSuccess: ${successCount} files`;
         if (errorCount > 0) {
-            message += `\n失败: ${errorCount} 个文件`;
+            message += `\nFailed: ${errorCount} files`;
         }
         
         NotificationSystem.success(message);
@@ -1150,7 +1150,7 @@ class UploadZone {
 
     async processImage(img) {
         try {
-            showLoading('正在转换为像素艺术...');
+            showLoading('Converting to pixel art...');
             
             const processedCanvas = this.processor.pixelateImage(
                 img,
@@ -1167,7 +1167,7 @@ class UploadZone {
             
         } catch (error) {
             console.error('Error processing image:', error);
-            NotificationSystem.error('图片处理失败');
+            NotificationSystem.error('Image processing failed');
         } finally {
             hideLoading();
         }
@@ -1239,7 +1239,7 @@ function updateBatchProgress() {
     const progress = appState.batchProgress;
     const loadingText = document.querySelector('.loading-text');
     if (loadingText) {
-        loadingText.textContent = `批量处理中... ${Math.round(progress)}%`;
+        loadingText.textContent = `Batch processing... ${Math.round(progress)}%`;
     }
 }
 
@@ -1284,7 +1284,7 @@ function selectColor(color) {
 // Loading System
 // ==========================================================================
 
-function showLoading(message = '加载中...') {
+function showLoading(message = 'Loading...') {
     const overlay = document.getElementById('loadingOverlay');
     const text = overlay?.querySelector('.loading-text');
     
@@ -1390,7 +1390,7 @@ function initializeControls() {
             // 根据模式更新UI
             updateModeUI(mode);
             
-            console.log(`切换到模式: ${mode}`);
+            console.log(`Switched to mode: ${mode}`);
         });
     });
 }
@@ -1404,16 +1404,16 @@ function updateModeUI(mode) {
     
     switch (mode) {
         case 'single':
-            uploadTitle.textContent = '拖放图片到这里';
-            uploadSubtitle.textContent = '或点击浏览文件';
+            uploadTitle.textContent = 'Drop image here';
+            uploadSubtitle.textContent = 'or click to browse';
             break;
         case 'batch':
-            uploadTitle.textContent = '拖放多个图片到这里';
-            uploadSubtitle.textContent = '或点击浏览多个文件';
+            uploadTitle.textContent = 'Drop multiple images here';
+            uploadSubtitle.textContent = 'or click to browse multiple files';
             break;
         case 'ai':
-            uploadTitle.textContent = 'AI优化模式';
-            uploadSubtitle.textContent = '上传图片进行智能优化';
+            uploadTitle.textContent = 'AI Optimization Mode';
+            uploadSubtitle.textContent = 'Upload image for intelligent optimization';
             break;
     }
 }
@@ -1438,7 +1438,7 @@ async function processCurrentImage() {
         
     } catch (error) {
         console.error('Error processing image:', error);
-        NotificationSystem.error('图片处理失败');
+        NotificationSystem.error('Image processing failed');
     } finally {
         appState.isProcessing = false;
     }
@@ -1446,11 +1446,11 @@ async function processCurrentImage() {
 
 function showAIOptimization() {
     if (!appState.currentImage) {
-        NotificationSystem.warning('请先上传图片');
+        NotificationSystem.warning('Please upload an image first');
         return;
     }
 
-    // 增强的AI优化算法
+    // Enhanced AI optimization algorithm
     const img = appState.currentImage;
     const area = (img.width || img.naturalWidth) * (img.height || img.naturalHeight);
     
@@ -1464,16 +1464,16 @@ function showAIOptimization() {
         edgePreservation: true
     };
     
-    // 基于图片复杂度的AI建议
-    if (area > 2000000) { // 大图片
+    // AI suggestion based on image complexity
+    if (area > 2000000) { // Large images
         recommendedPixelSize = 16;
         recommendedMethod = 'nearest';
         recommendedDithering = false;
         recommendedAdvancedOptions.denoise = true;
-        recommendedAdvancedOptions.enhanceContrast = false; // 大图片避免过度增强
-        recommendedAdvancedOptions.sharpen = false; // 避免噪点
+        recommendedAdvancedOptions.enhanceContrast = false; // Avoid excessive enhancement for large images
+        recommendedAdvancedOptions.sharpen = false; // Avoid noise
         recommendedAdvancedOptions.edgePreservation = true;
-    } else if (area > 500000) { // 中等图片
+    } else if (area > 500000) { // Medium images
         recommendedPixelSize = 8;
         recommendedMethod = 'bilinear';
         recommendedDithering = true;
@@ -1481,27 +1481,27 @@ function showAIOptimization() {
         recommendedAdvancedOptions.enhanceContrast = true;
         recommendedAdvancedOptions.sharpen = true;
         recommendedAdvancedOptions.edgePreservation = true;
-    } else { // 小图片
+    } else { // Small images
         recommendedPixelSize = 4;
         recommendedMethod = 'lanczos';
         recommendedDithering = true;
-        recommendedAdvancedOptions.denoise = false; // 小图片通常不需要降噪
+        recommendedAdvancedOptions.denoise = false; // Small images usually don't need denoising
         recommendedAdvancedOptions.enhanceContrast = true;
         recommendedAdvancedOptions.sharpen = true;
         recommendedAdvancedOptions.edgePreservation = true;
     }
 
-    const message = `🤖 AI优化建议：
-• 像素大小: ${recommendedPixelSize}px
-• 缩放方法: ${recommendedMethod === 'nearest' ? '最近邻(清晰)' : recommendedMethod === 'bilinear' ? '双线性(平滑)' : 'Lanczos(高质量)'}
-• 抖动效果: ${recommendedDithering ? '启用' : '禁用'}
-• 降噪处理: ${recommendedAdvancedOptions.denoise ? '启用' : '禁用'}
-• 对比度增强: ${recommendedAdvancedOptions.enhanceContrast ? '启用' : '禁用'}
-• 锐化处理: ${recommendedAdvancedOptions.sharpen ? '启用' : '禁用'}
-• 边缘保持: ${recommendedAdvancedOptions.edgePreservation ? '启用' : '禁用'}
-• 预估成本: ${Math.ceil(area / (recommendedPixelSize * recommendedPixelSize))} droplets`;
+    const message = `🤖 AI Optimization Suggestion:
+• Pixel Size: ${recommendedPixelSize}px
+• Scaling Method: ${recommendedMethod === 'nearest' ? 'Nearest Neighbor (Sharp)' : recommendedMethod === 'bilinear' ? 'Bilinear (Smooth)' : 'Lanczos (High Quality)'}
+• Dithering Effect: ${recommendedDithering ? 'Enabled' : 'Disabled'}
+• Denoising: ${recommendedAdvancedOptions.denoise ? 'Enabled' : 'Disabled'}
+• Contrast Enhancement: ${recommendedAdvancedOptions.enhanceContrast ? 'Enabled' : 'Disabled'}
+• Sharpening: ${recommendedAdvancedOptions.sharpen ? 'Enabled' : 'Disabled'}
+• Edge Preservation: ${recommendedAdvancedOptions.edgePreservation ? 'Enabled' : 'Disabled'}
+• Estimated Cost: ${Math.ceil(area / (recommendedPixelSize * recommendedPixelSize))} droplets`;
 
-    if (confirm(message + '\n\n是否应用这些设置？')) {
+    if (confirm(message + '\n\nDo you want to apply these settings?')) {
         const pixelSizeSlider = document.getElementById('pixelSize');
         const pixelSizeValue = document.getElementById('pixelSizeValue');
         const scalingMethodSelect = document.getElementById('scalingMethod');
@@ -1518,7 +1518,7 @@ function showAIOptimization() {
             ditheringToggle.checked = recommendedDithering;
         }
         
-        // 设置高级选项
+        // Set advanced options
         Object.keys(recommendedAdvancedOptions).forEach(option => {
             const element = document.getElementById(option);
             if (element) {
@@ -1532,7 +1532,7 @@ function showAIOptimization() {
         appState.advancedOptions = { ...recommendedAdvancedOptions };
         
         processCurrentImage();
-        NotificationSystem.success('AI优化设置已应用！');
+        NotificationSystem.success('AI optimization settings applied!');
     }
 }
 
@@ -1560,7 +1560,7 @@ function initializeExportButtons() {
 
 function downloadImage() {
     if (!appState.processedImage) {
-        NotificationSystem.warning('没有可下载的图片');
+        NotificationSystem.warning('No image to download');
         return;
     }
 
@@ -1573,16 +1573,16 @@ function downloadImage() {
         link.click();
         document.body.removeChild(link);
         
-        NotificationSystem.success('图片下载成功！');
+        NotificationSystem.success('Image downloaded successfully!');
     } catch (error) {
         console.error('Error downloading image:', error);
-        NotificationSystem.error('下载失败');
+        NotificationSystem.error('Download failed');
     }
 }
 
 async function copyToClipboard() {
     if (!appState.processedImage) {
-        NotificationSystem.warning('没有可复制的图片');
+        NotificationSystem.warning('No image to copy');
         return;
     }
 
@@ -1592,21 +1592,21 @@ async function copyToClipboard() {
                 await navigator.clipboard.write([
                     new ClipboardItem({ 'image/png': blob })
                 ]);
-                NotificationSystem.success('图片已复制到剪贴板！');
+                NotificationSystem.success('Image copied to clipboard!');
             } catch (error) {
                 console.error('Error copying to clipboard:', error);
-                NotificationSystem.error('复制失败');
+                NotificationSystem.error('Copy failed');
             }
         });
     } catch (error) {
         console.error('Error preparing image for clipboard:', error);
-        NotificationSystem.error('复制失败');
+        NotificationSystem.error('Copy failed');
     }
 }
 
 function shareImage() {
     if (!appState.processedImage) {
-        NotificationSystem.warning('没有可分享的图片');
+        NotificationSystem.warning('No image to share');
         return;
     }
 
@@ -1615,8 +1615,8 @@ function shareImage() {
             try {
                 const file = new File([blob], 'wplace-pixel-art.png', { type: 'image/png' });
                 await navigator.share({
-                    title: 'Wplace像素艺术',
-                    text: '看看我用Wplace颜色转换器创建的像素艺术！',
+                    title: 'Wplace Pixel Art',
+                    text: 'Check out my Wplace Color Converter pixel art!',
                     files: [file]
                 });
             } catch (error) {
@@ -1631,13 +1631,13 @@ function shareImage() {
 
 function fallbackShare() {
     const url = window.location.href;
-    const text = '看看这个超棒的Wplace颜色转换器工具！';
+    const text = 'Check out this awesome Wplace Color Converter tool!';
     
     if (navigator.clipboard) {
         navigator.clipboard.writeText(`${text} ${url}`);
-        NotificationSystem.success('分享链接已复制到剪贴板！');
+        NotificationSystem.success('Share link copied to clipboard!');
     } else {
-        NotificationSystem.success(`分享这个链接: ${url}`);
+        NotificationSystem.success(`Share this link: ${url}`);
     }
 }
 
@@ -1684,7 +1684,7 @@ window.scrollToConverter = scrollToConverter;
 let uploadZoneComponent;
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🎨 Wplace Color Converter - 正在初始化...');
+    console.log('🎨 Wplace Color Converter - Initializing...');
     
     try {
         // Initialize components
@@ -1702,28 +1702,28 @@ document.addEventListener('DOMContentLoaded', () => {
         // 初始化模式UI
         updateModeUI('single');
         
-        console.log('✅ 应用程序初始化成功！');
+        console.log('✅ Application initialized successfully!');
         
         // Show welcome message
         setTimeout(() => {
-            console.log('欢迎使用Wplace颜色转换器！上传图片开始使用。');
+            console.log('Welcome to Wplace Color Converter! Upload an image to start using.');
         }, 1000);
         
     } catch (error) {
-        console.error('❌ 应用程序初始化错误:', error);
-        NotificationSystem.error('应用程序初始化失败');
+        console.error('❌ Application initialization error:', error);
+        NotificationSystem.error('Application initialization failed');
     }
 });
 
 // Error handling
 window.addEventListener('error', (e) => {
     console.error('Global error:', e.error);
-    NotificationSystem.error('发生意外错误');
+    NotificationSystem.error('An unexpected error occurred');
 });
 
 window.addEventListener('unhandledrejection', (e) => {
     console.error('Unhandled promise rejection:', e.reason);
-    NotificationSystem.error('发生意外错误');
+    NotificationSystem.error('An unexpected error occurred');
 });
 
 // Export for debugging
@@ -1735,4 +1735,4 @@ window.WplaceConverter = {
     WPLACE_PALETTE
 };
 
-console.log('🎨 Wplace Color Converter 加载成功！');
+console.log('🎨 Wplace Color Converter loaded successfully!');

@@ -2688,65 +2688,68 @@ body {
             <!-- Left Panel: Upload & Controls -->
             <div class="left-panel panel" role="region" aria-label="Upload and controls">
                 <div class="panel-header">
-                    <h2 class="panel-title"><span role="img" aria-label="Image converter icon">🎨</span> 图片转换器</h2>
+                                            <h2 class="panel-title"><span role="img" aria-label="Image converter icon">🎨</span> Image Converter</h2>
                 </div>
                 <div class="panel-content">
-                    <div class="mode-selector" role="radiogroup" aria-label="Conversion mode">
-                        <button class="mode-btn active" data-mode="single" role="radio" aria-checked="true">
-                            单张图片
+                    <!-- Mode Selector -->
+                    <div class="mode-selector" role="tablist" aria-label="Conversion modes">
+                        <button class="mode-btn active" data-mode="single" role="tab" aria-selected="true">
+                            Single Image
                         </button>
-                        <button class="mode-btn" data-mode="batch" role="radio" aria-checked="false">
-                            批量处理
+                        <button class="mode-btn" data-mode="batch" role="tab" aria-selected="false">
+                            Batch Process
                         </button>
-                        <button class="mode-btn" data-mode="ai" role="radio" aria-checked="false">
-                            AI优化
+                        <button class="mode-btn" data-mode="ai" role="tab" aria-selected="false">
+                            AI Optimize
                         </button>
                     </div>
                     
                     <!-- Upload Zone -->
-                    <div class="upload-zone" id="uploadZone" role="button" tabindex="0" 
-                         aria-label="Upload images by clicking or dragging files here">
+                    <div id="uploadZone" class="upload-zone" role="button" tabindex="0" 
+                         aria-describedby="uploadHelp">
                         <div class="upload-content">
-                            <div class="upload-icon" role="img" aria-label="Upload file icon">📤</div>
-                            <h3 class="upload-title">拖放图片到这里</h3>
-                            <p class="upload-subtitle">或点击浏览文件</p>
-                            <div class="upload-info">
-                                <span>PNG, JPG, GIF, SVG • 最大 50MB</span>
-                            </div>
-                            <button class="upload-button">选择文件</button>
+                            <div class="upload-icon">📁</div>
+                            <h3 class="upload-title">Drag and drop image here</h3>
+                            <p class="upload-subtitle">Or click to browse files</p>
+                            <p class="upload-formats">PNG, JPG, GIF, SVG • Max 50MB</p>
+                            <button class="upload-button">Select File</button>
                         </div>
-                        <input type="file" id="fileInput" multiple accept="image/*" class="file-input" 
-                               aria-label="Select image files">
+                        <input type="file" id="fileInput" accept="image/*" multiple 
+                               aria-describedby="uploadHelp" style="display: none;">
+                    </div>
+                    <div id="uploadHelp" class="upload-help">
+                        Supported formats: PNG, JPG, GIF, SVG. Maximum file size: 50MB
                     </div>
                     
                     <!-- Control Panel -->
                     <div class="controls-panel" role="group" aria-label="Conversion settings">
                         <div class="control-group">
-                            <label for="pixelSize" class="control-label">像素大小</label>
-                            <div class="range-control">
-                                <input type="range" id="pixelSize" class="range-input" 
-                                       min="1" max="128" value="8" step="1"
-                                       aria-describedby="pixelSizeValue">
-                                <span id="pixelSizeValue" class="range-value">8px</span>
+                            <label for="pixelSize" class="control-label">
+                                Pixel Size
+                                <span id="pixelSizeValue">8px</span>
+                            </label>
+                            <input type="range" id="pixelSize" min="2" max="32" value="8" 
+                                   class="control-slider" aria-describedby="pixelSizeHelp">
+                            <div id="pixelSizeHelp" class="control-help">
+                                Control the size of each pixel in the output
                             </div>
-                            <div class="control-help">控制输出中每个像素的大小</div>
                         </div>
-                        
+
                         <div class="control-group">
-                            <label for="scalingMethod" class="control-label">缩放方法</label>
-                            <select id="scalingMethod" class="select-control" aria-describedby="scalingMethodHelp">
-                                <option value="nearest">最近邻 (清晰)</option>
-                                <option value="bilinear">双线性 (平滑)</option>
-                                <option value="lanczos">Lanczos (高质量)</option>
+                            <label for="scalingMethod" class="control-label">Scaling Method</label>
+                            <select id="scalingMethod" class="control-select" aria-describedby="scalingMethodHelp">
+                                <option value="nearest">Nearest Neighbor (Sharp)</option>
+                                <option value="bilinear">Bilinear (Smooth)</option>
+                                <option value="lanczos">Lanczos (High Quality)</option>
                             </select>
                             <div id="scalingMethodHelp" class="control-help">
-                                选择像素化前图片的缩放方式
+                                Select the scaling method for the image before pixelation
                             </div>
                         </div>
-                        
+
                         <div class="control-group">
                             <label for="dithering" class="control-label">
-                                抖动效果
+                                Dithering Effect
                                 <div class="toggle-control">
                                     <input type="checkbox" id="dithering" class="toggle-input" 
                                            aria-describedby="ditheringHelp">
@@ -2754,54 +2757,54 @@ body {
                                 </div>
                             </label>
                             <div id="ditheringHelp" class="control-help">
-                                改善颜色过渡和细节保留
+                                Improve color transitions and detail retention
                             </div>
                         </div>
                         
-                        <!-- 高级处理选项 -->
+                        <!-- Advanced Processing Options -->
                         <div class="control-group">
-                            <label class="control-label">高级处理选项</label>
+                            <label class="control-label">Advanced Processing Options</label>
                             <div class="advanced-options">
                                 <div class="option-item">
                                     <label for="denoise" class="option-label">
                                         <input type="checkbox" id="denoise" class="option-checkbox" checked>
-                                        降噪处理
+                                        Denoise Processing
                                     </label>
-                                    <div class="option-help">减少图像噪点，提升清晰度</div>
+                                    <div class="option-help">Reduce image noise, improve clarity</div>
                                 </div>
                                 
                                 <div class="option-item">
                                     <label for="enhanceContrast" class="option-label">
                                         <input type="checkbox" id="enhanceContrast" class="option-checkbox" checked>
-                                        对比度增强
+                                        Contrast Enhancement
                                     </label>
-                                    <div class="option-help">增强图像对比度，突出细节</div>
+                                    <div class="option-help">Enhance image contrast, highlight details</div>
                                 </div>
                                 
                                 <div class="option-item">
                                     <label for="sharpen" class="option-label">
                                         <input type="checkbox" id="sharpen" class="option-checkbox" checked>
-                                        锐化处理
+                                        Sharpening
                                     </label>
-                                    <div class="option-help">增强边缘清晰度</div>
+                                    <div class="option-help">Enhance edge clarity</div>
                                 </div>
                                 
                                 <div class="option-item">
                                     <label for="edgePreservation" class="option-label">
                                         <input type="checkbox" id="edgePreservation" class="option-checkbox" checked>
-                                        边缘保持
+                                        Edge Preservation
                                     </label>
-                                    <div class="option-help">保持重要边缘细节</div>
+                                    <div class="option-help">Preserve important edge details</div>
                                 </div>
                             </div>
                         </div>
                         
                         <button class="ai-optimize-btn" id="aiOptimizeBtn" 
                                 aria-describedby="aiOptimizeHelp">
-                            🤖 AI优化设置
+                            🤖 AI Optimization Settings
                         </button>
                         <div id="aiOptimizeHelp" class="control-help">
-                            让AI为质量和成本平衡建议最佳设置
+                            Let AI suggest optimal settings for quality and cost balance
                         </div>
                     </div>
                 </div>
@@ -2810,7 +2813,7 @@ body {
             <!-- Center Panel: Preview -->
             <div class="center-panel panel" role="region" aria-label="Image preview">
                 <div class="panel-header">
-                    <h2 class="panel-title"><span role="img" aria-label="Live preview icon">👁️</span> 实时预览</h2>
+                                            <h2 class="panel-title"><span role="img" aria-label="Live preview icon">👁️</span> Live Preview</h2>
                     <div class="preview-tools" role="toolbar" aria-label="Preview tools">
                         <button class="tool-btn" id="zoomIn" aria-label="Zoom in" title="Zoom in">🔍+</button>
                         <button class="tool-btn" id="zoomOut" aria-label="Zoom out" title="Zoom out">🔍-</button>
@@ -2822,7 +2825,7 @@ body {
                     <div class="preview-container" role="img" aria-label="Converted image preview">
                         <div class="preview-placeholder">
                             <div class="placeholder-icon" role="img" aria-label="Pixel art palette icon">🎨</div>
-                            <p class="placeholder-text">上传图片查看预览</p>
+                            <p class="placeholder-text">Upload image to view preview</p>
                         </div>
                         <canvas id="previewCanvas" class="preview-canvas hidden" 
                                 aria-label="Pixel art preview canvas"
@@ -2850,22 +2853,22 @@ body {
                 <div class="panel-content">
                     <!-- Statistics -->
                     <div class="stats-section">
-                        <h2 class="panel-title"><span role="img" aria-label="Statistics icon">📊</span> 统计信息</h2>
+                        <h2 class="panel-title"><span role="img" aria-label="Statistics icon">📊</span> Statistics</h2>
                         <div class="stats-grid" role="group" aria-label="Conversion statistics">
                             <div class="stat-card">
-                                <span class="stat-label">网格大小</span>
+                                <span class="stat-label">Grid Size</span>
                                 <span class="stat-value" id="gridSize" aria-live="polite">0 × 0</span>
                             </div>
                             <div class="stat-card">
-                                <span class="stat-label">总像素数</span>
+                                <span class="stat-label">Total Pixels</span>
                                 <span class="stat-value" id="totalPixels" aria-live="polite">0</span>
                             </div>
                             <div class="stat-card">
-                                <span class="stat-label">使用颜色</span>
+                                <span class="stat-label">Colors Used</span>
                                 <span class="stat-value" id="colorsUsed" aria-live="polite">0/64</span>
                             </div>
                             <div class="stat-card">
-                                <span class="stat-label">预估成本</span>
+                                <span class="stat-label">Estimated Cost</span>
                                 <span class="stat-value" id="estimatedCost" aria-live="polite">0 droplets</span>
                             </div>
                         </div>
@@ -2873,17 +2876,17 @@ body {
                     
                     <!-- Color Palette Preview -->
                     <div class="palette-section">
-                        <h2 class="panel-title"><span role="img" aria-label="Color palette icon">🎨</span> 颜色调色板</h2>
+                        <h2 class="panel-title"><span role="img" aria-label="Color palette icon">🎨</span> Color Palette</h2>
                         <div class="palette-preview">
                             <div class="palette-grid" id="paletteGrid" role="group" aria-label="Wplace color palette">
                                 <!-- Colors will be populated by JavaScript -->
                             </div>
                             <div class="palette-info">
                                 <p class="palette-description">
-                                    <strong>16个免费</strong> + <strong>48个高级</strong> 颜色可用
+                                    <strong>16 free</strong> + <strong>48 premium</strong> colors available
                                 </p>
                                 <a href="public/color-palette.html" class="palette-link">
-                                    查看完整调色板 →
+                                    View full palette →
                                 </a>
                             </div>
                         </div>
@@ -2891,7 +2894,7 @@ body {
                     
                     <!-- Pixel Planner Preview -->
                     <div class="planner-section">
-                        <h2 class="panel-title"><span role="img" aria-label="Pixel planner icon">🎨</span> 像素规划器</h2>
+                        <h2 class="panel-title"><span role="img" aria-label="Pixel planner icon">🎨</span> Pixel Planner</h2>
                         <div class="planner-preview">
                             <div class="planner-canvas-preview">
                                 <div class="mini-canvas">
@@ -2918,10 +2921,10 @@ body {
                             </div>
                             <div class="planner-info">
                                 <p class="planner-description">
-                                    使用我们的交互式规划器从头创建像素艺术
+                                    Use our interactive planner to create pixel art from scratch
                                 </p>
                                 <a href="public/pixel-planner.html" class="planner-link">
-                                    打开像素规划器 →
+                                    Open Pixel Planner →
                                 </a>
                             </div>
                         </div>
