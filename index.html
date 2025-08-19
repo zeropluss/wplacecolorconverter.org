@@ -2929,7 +2929,188 @@ class WplaceConverter {
 
     handleFiles(files) {
         console.log('Files selected:', files);
-        // TODO: Implement file processing
+        
+        if (!files || files.length === 0) {
+            console.log('No files selected');
+            return;
+        }
+
+        const file = files[0]; // 处理第一个文件
+        console.log('Processing file:', file.name, file.type, file.size);
+
+        // 验证文件类型
+        if (!file.type.startsWith('image/')) {
+            this.showError('请选择图片文件（PNG, JPG, GIF, SVG）');
+            return;
+        }
+
+        // 验证文件大小（50MB限制）
+        if (file.size > 50 * 1024 * 1024) {
+            this.showError('文件大小不能超过50MB');
+            return;
+        }
+
+        // 显示加载状态
+        this.showLoading(true);
+
+        // 读取文件
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                this.processImage(e.target.result, file.name);
+            } catch (error) {
+                console.error('Error processing image:', error);
+                this.showError('图片处理失败，请重试');
+            }
+        };
+
+        reader.onerror = () => {
+            this.showError('文件读取失败，请重试');
+            this.showLoading(false);
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    processImage(imageData, fileName) {
+        console.log('Processing image:', fileName);
+        
+        // 创建图片元素
+        const img = new Image();
+        img.onload = () => {
+            try {
+                this.displayImage(img, fileName);
+                this.updateStatistics(img);
+                this.showLoading(false);
+            } catch (error) {
+                console.error('Error displaying image:', error);
+                this.showError('图片显示失败，请重试');
+                this.showLoading(false);
+            }
+        };
+
+        img.onerror = () => {
+            this.showError('图片加载失败，请检查文件格式');
+            this.showLoading(false);
+        };
+
+        img.src = imageData;
+    }
+
+    displayImage(img, fileName) {
+        const previewContainer = document.querySelector('.preview-container');
+        if (!previewContainer) return;
+
+        // 清空预览区域
+        previewContainer.innerHTML = '';
+
+        // 创建canvas用于显示
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 设置canvas尺寸
+        const maxWidth = 400;
+        const maxHeight = 400;
+        let { width, height } = img;
+        
+        // 保持宽高比
+        if (width > height) {
+            if (width > maxWidth) {
+                height = (height * maxWidth) / width;
+                width = maxWidth;
+            }
+        } else {
+            if (height > maxHeight) {
+                width = (width * maxHeight) / height;
+                height = maxHeight;
+            }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.maxWidth = '100%';
+        canvas.style.height = 'auto';
+        canvas.style.border = '2px solid #e2e8f0';
+        canvas.style.borderRadius = '8px';
+
+        // 绘制图片
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // 添加到预览区域
+        previewContainer.appendChild(canvas);
+
+        // 显示文件名
+        const fileNameDiv = document.createElement('div');
+        fileNameDiv.style.cssText = `
+            margin-top: 10px;
+            font-size: 14px;
+            color: #64748b;
+            text-align: center;
+        `;
+        fileNameDiv.textContent = `已上传: ${fileName}`;
+        previewContainer.appendChild(fileNameDiv);
+
+        console.log('Image displayed successfully');
+    }
+
+    updateStatistics(img) {
+        // 更新统计信息
+        const gridSizeEl = document.getElementById('gridSize');
+        const totalPixelsEl = document.getElementById('totalPixels');
+        const colorsUsedEl = document.getElementById('colorsUsed');
+        const estCostEl = document.getElementById('estimatedCost');
+
+        if (gridSizeEl) gridSizeEl.textContent = `${img.width} × ${img.height}`;
+        if (totalPixelsEl) totalPixelsEl.textContent = (img.width * img.height).toLocaleString();
+        if (colorsUsedEl) colorsUsedEl.textContent = '计算中...';
+        if (estCostEl) estCostEl.textContent = '计算中...';
+
+        // 简单估算成本（每像素0.1 droplet）
+        const totalPixels = img.width * img.height;
+        const estimatedCost = Math.ceil(totalPixels * 0.1);
+        if (estCostEl) estCostEl.textContent = `${estimatedCost} droplets`;
+
+        console.log('Statistics updated:', {
+            gridSize: `${img.width} × ${img.height}`,
+            totalPixels: (img.width * img.height).toLocaleString(),
+            estimatedCost: `${estimatedCost} droplets`
+        });
+    }
+
+    showLoading(show) {
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        if (loadingOverlay) {
+            loadingOverlay.classList.toggle('hidden', !show);
+        }
+    }
+
+    showError(message) {
+        console.error('Error:', message);
+        
+        // 创建错误提示
+        const errorDiv = document.createElement('div');
+        errorDiv.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ef4444;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 10000;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        `;
+        errorDiv.textContent = message;
+        
+        document.body.appendChild(errorDiv);
+        
+        // 3秒后自动移除
+        setTimeout(() => {
+            if (errorDiv.parentNode) {
+                errorDiv.parentNode.removeChild(errorDiv);
+            }
+        }, 3000);
     }
 
     setupControls() {
