@@ -1,0 +1,48 @@
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/index.html b/index.html[m
+[1mindex 3cce9a3..fde3528 100644[m
+[1m--- a/index.html[m
+[1m+++ b/index.html[m
+[36m@@ -2768,17 +2768,17 @@[m [mbody {[m
+                     [m
+                     <!-- Color Palette Preview -->[m
+                     <div class="palette-section">[m
+[31m-                        <h2 class="panel-title"><span role="img" aria-label="Color palette icon">🎨</span> Color Palette</h2>[m
+[32m+[m[32m                        <h2 class="panel-title"><span role="img" aria-label="Color palette icon">🎨</span> 颜色调色板</h2>[m
+                         <div class="palette-preview">[m
+                             <div class="palette-grid" id="paletteGrid" role="group" aria-label="Wplace color palette">[m
+                                 <!-- Colors will be populated by JavaScript -->[m
+                             </div>[m
+                             <div class="palette-info">[m
+                                 <p class="palette-description">[m
+[31m-                                    <strong>16 Free</strong> + <strong>48 Premium</strong> colors available[m
+[32m+[m[32m                                    <strong>16个免费</strong> + <strong>48个高级</strong> 颜色可用[m
+                                 </p>[m
+                                 <a href="public/color-palette.html" class="palette-link">[m
+[31m-                                    View Full Palette →[m
+[32m+[m[32m                                    查看完整调色板 →[m
+                                 </a>[m
+                             </div>[m
+                         </div>[m
+[36m@@ -2786,7 +2786,7 @@[m [mbody {[m
+                     [m
+                     <!-- Pixel Planner Preview -->[m
+                     <div class="planner-section">[m
+[31m-                        <h2 class="panel-title"><span role="img" aria-label="Pixel planner icon">🎨</span> Pixel Planner</h2>[m
+[32m+[m[32m                        <h2 class="panel-title"><span role="img" aria-label="Pixel planner icon">🎨</span> 像素规划器</h2>[m
+                         <div class="planner-preview">[m
+                             <div class="planner-canvas-preview">[m
+                                 <div class="mini-canvas">[m
+[36m@@ -2813,10 +2813,10 @@[m [mbody {[m
+                             </div>[m
+                             <div class="planner-info">[m
+                                 <p class="planner-description">[m
+[31m-                                    Create pixel art from scratch with our interactive planner[m
+[32m+[m[32m                                    使用我们的交互式规划器从头创建像素艺术[m
+                                 </p>[m
+                                 <a href="public/pixel-planner.html" class="planner-link">[m
+[31m-                                    Open Pixel Planner →[m
+[32m+[m[32m                                    打开像素规划器 →[m
+                                 </a>[m
+                             </div>[m
+                         </div>[m

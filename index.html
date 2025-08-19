@@ -2489,6 +2489,73 @@ body {
     transform: none;
   }
 }
+
+/* 高级处理选项 */
+.advanced-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
+}
+
+.option-item:hover {
+  background: var(--bg-secondary);
+  border-color: var(--primary-500);
+  transform: translateX(2px);
+}
+
+.option-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex: 1;
+}
+
+.option-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-500);
+  cursor: pointer;
+}
+
+.option-help {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  max-width: 200px;
+  line-height: 1.3;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .advanced-options {
+    gap: var(--space-2);
+  }
+  
+  .option-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  
+  .option-help {
+    max-width: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -2691,6 +2758,44 @@ body {
                             </div>
                         </div>
                         
+                        <!-- 高级处理选项 -->
+                        <div class="control-group">
+                            <label class="control-label">高级处理选项</label>
+                            <div class="advanced-options">
+                                <div class="option-item">
+                                    <label for="denoise" class="option-label">
+                                        <input type="checkbox" id="denoise" class="option-checkbox" checked>
+                                        降噪处理
+                                    </label>
+                                    <div class="option-help">减少图像噪点，提升清晰度</div>
+                                </div>
+                                
+                                <div class="option-item">
+                                    <label for="enhanceContrast" class="option-label">
+                                        <input type="checkbox" id="enhanceContrast" class="option-checkbox" checked>
+                                        对比度增强
+                                    </label>
+                                    <div class="option-help">增强图像对比度，突出细节</div>
+                                </div>
+                                
+                                <div class="option-item">
+                                    <label for="sharpen" class="option-label">
+                                        <input type="checkbox" id="sharpen" class="option-checkbox" checked>
+                                        锐化处理
+                                    </label>
+                                    <div class="option-help">增强边缘清晰度</div>
+                                </div>
+                                
+                                <div class="option-item">
+                                    <label for="edgePreservation" class="option-label">
+                                        <input type="checkbox" id="edgePreservation" class="option-checkbox" checked>
+                                        边缘保持
+                                    </label>
+                                    <div class="option-help">保持重要边缘细节</div>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <button class="ai-optimize-btn" id="aiOptimizeBtn" 
                                 aria-describedby="aiOptimizeHelp">
                             🤖 AI优化设置
@@ -2768,17 +2873,17 @@ body {
                     
                     <!-- Color Palette Preview -->
                     <div class="palette-section">
-                        <h2 class="panel-title"><span role="img" aria-label="Color palette icon">🎨</span> Color Palette</h2>
+                        <h2 class="panel-title"><span role="img" aria-label="Color palette icon">🎨</span> 颜色调色板</h2>
                         <div class="palette-preview">
                             <div class="palette-grid" id="paletteGrid" role="group" aria-label="Wplace color palette">
                                 <!-- Colors will be populated by JavaScript -->
                             </div>
                             <div class="palette-info">
                                 <p class="palette-description">
-                                    <strong>16 Free</strong> + <strong>48 Premium</strong> colors available
+                                    <strong>16个免费</strong> + <strong>48个高级</strong> 颜色可用
                                 </p>
                                 <a href="public/color-palette.html" class="palette-link">
-                                    View Full Palette →
+                                    查看完整调色板 →
                                 </a>
                             </div>
                         </div>
@@ -2786,7 +2891,7 @@ body {
                     
                     <!-- Pixel Planner Preview -->
                     <div class="planner-section">
-                        <h2 class="panel-title"><span role="img" aria-label="Pixel planner icon">🎨</span> Pixel Planner</h2>
+                        <h2 class="panel-title"><span role="img" aria-label="Pixel planner icon">🎨</span> 像素规划器</h2>
                         <div class="planner-preview">
                             <div class="planner-canvas-preview">
                                 <div class="mini-canvas">
@@ -2813,10 +2918,10 @@ body {
                             </div>
                             <div class="planner-info">
                                 <p class="planner-description">
-                                    Create pixel art from scratch with our interactive planner
+                                    使用我们的交互式规划器从头创建像素艺术
                                 </p>
                                 <a href="public/pixel-planner.html" class="planner-link">
-                                    Open Pixel Planner →
+                                    打开像素规划器 →
                                 </a>
                             </div>
                         </div>

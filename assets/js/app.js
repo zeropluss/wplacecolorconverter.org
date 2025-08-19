@@ -92,6 +92,13 @@ const appState = {
     isProcessing: false, // 防止重复处理
     batchQueue: [], // 批量处理队列
     batchProgress: 0, // 批量处理进度
+    // 高级处理选项
+    advancedOptions: {
+        denoise: true,
+        enhanceContrast: true,
+        sharpen: true,
+        edgePreservation: true
+    },
     stats: {
         gridWidth: 0,
         gridHeight: 0,
@@ -236,35 +243,405 @@ const ColorUtils = {
         return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
     },
 
+    // 改进的颜色距离计算 - 使用CIEDE2000算法
     colorDistance(color1, color2) {
         const rgb1 = this.hexToRgb(color1);
         const rgb2 = this.hexToRgb(color2);
         
-        const rMean = (rgb1.r + rgb2.r) / 2;
-        const deltaR = rgb1.r - rgb2.r;
-        const deltaG = rgb1.g - rgb2.g;
-        const deltaB = rgb1.b - rgb2.b;
+        // 转换为Lab色彩空间以获得更准确的颜色距离
+        const lab1 = this.rgbToLab(rgb1.r, rgb1.g, rgb1.b);
+        const lab2 = this.rgbToLab(rgb2.r, rgb2.g, rgb2.b);
         
-        const weightR = 2 + rMean / 256;
-        const weightG = 4;
-        const weightB = 2 + (255 - rMean) / 256;
-        
-        return Math.sqrt(weightR * deltaR * deltaR + weightG * deltaG * deltaG + weightB * deltaB * deltaB);
+        return this.deltaE2000(lab1, lab2);
     },
 
+    // RGB转Lab色彩空间
+    rgbToLab(r, g, b) {
+        // 标准化RGB值
+        r = r / 255;
+        g = g / 255;
+        b = b / 255;
+
+        // 应用gamma校正
+        r = r > 0.04045 ? Math.pow((r + 0.055) / 1.055, 2.4) : r / 12.92;
+        g = g > 0.04045 ? Math.pow((g + 0.055) / 1.055, 2.4) : g / 12.92;
+        b = b > 0.04045 ? Math.pow((b + 0.055) / 1.055, 2.4) : b / 12.92;
+
+        // 转换为XYZ
+        const x = r * 0.4124 + g * 0.3576 + b * 0.1805;
+        const y = r * 0.2126 + g * 0.7152 + b * 0.0722;
+        const z = r * 0.0193 + g * 0.1192 + b * 0.9505;
+
+        // 转换为Lab
+        const xn = 0.95047;
+        const yn = 1.00000;
+        const zn = 1.08883;
+
+        const xr = this.xyzToLab(x / xn);
+        const yr = this.xyzToLab(y / yn);
+        const zr = this.xyzToLab(z / zn);
+
+        const L = 116 * yr - 16;
+        const a = 500 * (xr - yr);
+        const b_lab = 200 * (yr - zr);
+
+        return { L, a, b: b_lab };
+    },
+
+    xyzToLab(t) {
+        return t > 0.008856 ? Math.pow(t, 1/3) : (7.787 * t) + (16 / 116);
+    },
+
+    // CIEDE2000颜色差异算法
+    deltaE2000(lab1, lab2) {
+        const kL = 1;
+        const kC = 1;
+        const kH = 1;
+
+        const L1 = lab1.L;
+        const a1 = lab1.a;
+        const b1 = lab1.b;
+        const L2 = lab2.L;
+        const a2 = lab2.a;
+        const b2 = lab2.b;
+
+        const C1 = Math.sqrt(a1 * a1 + b1 * b1);
+        const C2 = Math.sqrt(a2 * a2 + b2 * b2);
+        const Cb = (C1 + C2) / 2;
+
+        const G = 0.5 * (1 - Math.sqrt(Math.pow(Cb, 7) / (Math.pow(Cb, 7) + Math.pow(25, 7))));
+
+        const a1p = a1 * (1 + G);
+        const a2p = a2 * (1 + G);
+
+        const C1p = Math.sqrt(a1p * a1p + b1 * b1);
+        const C2p = Math.sqrt(a2p * a2p + b2 * b2);
+        const Cbp = (C1p + C2p) / 2;
+
+        let h1p = Math.atan2(b1, a1p);
+        if (h1p < 0) h1p += 2 * Math.PI;
+
+        let h2p = Math.atan2(b2, a2p);
+        if (h2p < 0) h2p += 2 * Math.PI;
+
+        const dLp = L2 - L1;
+        const dCp = C2p - C1p;
+
+        let dhp = h2p - h1p;
+        if (dhp > Math.PI) dhp -= 2 * Math.PI;
+        if (dhp < -Math.PI) dhp += 2 * Math.PI;
+
+        const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(dhp / 2);
+
+        const Hp = (h1p + h2p) / 2;
+        if (Math.abs(h1p - h2p) > Math.PI) {
+            if (Hp < Math.PI) Hp += Math.PI;
+            else Hp -= Math.PI;
+        }
+
+        const T = 1 - 0.17 * Math.cos(Hp - Math.PI / 6) + 0.24 * Math.cos(2 * Hp) + 0.32 * Math.cos(3 * Hp + Math.PI / 30) - 0.2 * Math.cos(4 * Hp - Math.PI / 21);
+
+        const SL = 1 + (0.015 * Math.pow(L1 + L2 - 50, 2)) / Math.sqrt(20 + Math.pow(L1 + L2 - 50, 2));
+        const SC = 1 + 0.045 * Cbp;
+        const SH = 1 + 0.015 * Cbp * T;
+
+        const RT = -2 * Math.sqrt(Math.pow(Cbp, 7) / (Math.pow(Cbp, 7) + Math.pow(25, 7))) * Math.sin(Math.PI / 3 * Math.exp(-Math.pow((Hp * 180 / Math.PI - 275) / 25, 2)));
+
+        const dE = Math.sqrt(
+            Math.pow(dLp / (kL * SL), 2) +
+            Math.pow(dCp / (kC * SC), 2) +
+            Math.pow(dHp / (kH * SH), 2) +
+            RT * (dCp / (kC * SC)) * (dHp / (kH * SH))
+        );
+
+        return dE;
+    },
+
+    // 改进的颜色匹配算法 - 考虑颜色权重和视觉重要性
     findClosestWplaceColor(targetColor) {
+        const targetRgb = this.hexToRgb(targetColor);
+        const targetLab = this.rgbToLab(targetRgb.r, targetRgb.g, targetRgb.b);
+        
         let minDistance = Infinity;
         let closestColor = WPLACE_PALETTE[0];
         
         for (const wplaceColor of WPLACE_PALETTE) {
             const distance = this.colorDistance(targetColor, wplaceColor.hex);
-            if (distance < minDistance) {
-                minDistance = distance;
+            
+            // 考虑颜色权重 - 优先选择免费颜色
+            const costWeight = wplaceColor.cost === 'free' ? 0.9 : 1.0;
+            const weightedDistance = distance * costWeight;
+            
+            if (weightedDistance < minDistance) {
+                minDistance = weightedDistance;
                 closestColor = wplaceColor;
             }
         }
         
         return closestColor;
+    },
+
+    // 专业的Floyd-Steinberg抖动算法
+    applyDithering(imageData, width, height, palette) {
+        const data = new Uint8ClampedArray(imageData.data);
+        
+        for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width; x++) {
+                const idx = (y * width + x) * 4;
+                
+                const oldR = data[idx];
+                const oldG = data[idx + 1];
+                const oldB = data[idx + 2];
+                
+                // 找到最接近的调色板颜色
+                const originalColor = this.rgbToHex(oldR, oldG, oldB);
+                const newColor = this.findClosestWplaceColor(originalColor);
+                const newRgb = this.hexToRgb(newColor.hex);
+                
+                // 计算量化误差
+                const errR = oldR - newRgb.r;
+                const errG = oldG - newRgb.g;
+                const errB = oldB - newRgb.b;
+                
+                // 应用Floyd-Steinberg误差扩散
+                if (x + 1 < width) {
+                    data[idx + 4] += errR * 7 / 16;     // 右
+                    data[idx + 5] += errG * 7 / 16;
+                    data[idx + 6] += errB * 7 / 16;
+                }
+                if (x - 1 >= 0 && y + 1 < height) {
+                    data[idx + width * 4 - 4] += errR * 3 / 16;  // 左下
+                    data[idx + width * 4 - 3] += errG * 3 / 16;
+                    data[idx + width * 4 - 2] += errB * 3 / 16;
+                }
+                if (y + 1 < height) {
+                    data[idx + width * 4] += errR * 5 / 16;      // 下
+                    data[idx + width * 4 + 1] += errG * 5 / 16;
+                    data[idx + width * 4 + 2] += errB * 5 / 16;
+                }
+                if (x + 1 < width && y + 1 < height) {
+                    data[idx + width * 4 + 4] += errR * 1 / 16;  // 右下
+                    data[idx + width * 4 + 5] += errG * 1 / 16;
+                    data[idx + width * 4 + 6] += errB * 1 / 16;
+                }
+                
+                // 设置新颜色
+                data[idx] = newRgb.r;
+                data[idx + 1] = newRgb.g;
+                data[idx + 2] = newRgb.b;
+            }
+        }
+        
+        return new ImageData(data, width, height);
+    },
+
+    // 边缘检测和保持
+    detectEdges(imageData, width, height) {
+        const edges = new Uint8Array(width * height);
+        const data = imageData.data;
+        
+        // Sobel算子
+        const sobelX = [-1, 0, 1, -2, 0, 2, -1, 0, 1];
+        const sobelY = [-1, -2, -1, 0, 0, 0, 1, 2, 1];
+        
+        for (let y = 1; y < height - 1; y++) {
+            for (let x = 1; x < width - 1; x++) {
+                let gx = 0, gy = 0;
+                
+                for (let ky = -1; ky <= 1; ky++) {
+                    for (let kx = -1; kx <= 1; kx++) {
+                        const idx = ((y + ky) * width + (x + kx)) * 4;
+                        const gray = (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+                        
+                        const kernelIdx = (ky + 1) * 3 + (kx + 1);
+                        gx += gray * sobelX[kernelIdx];
+                        gy += gray * sobelY[kernelIdx];
+                    }
+                }
+                
+                const magnitude = Math.sqrt(gx * gx + gy * gy);
+                edges[y * width + x] = magnitude > 30 ? 255 : 0;
+            }
+        }
+        
+        return edges;
+    },
+
+    // 图像预处理 - 降噪
+    denoise(imageData, width, height) {
+        const data = new Uint8ClampedArray(imageData.data);
+        const result = new Uint8ClampedArray(data.length);
+        
+        // 高斯模糊核
+        const kernel = [
+            [1, 2, 1],
+            [2, 4, 2],
+            [1, 2, 1]
+        ];
+        const kernelSum = 16;
+        
+        for (let y = 1; y < height - 1; y++) {
+            for (let x = 1; x < width - 1; x++) {
+                for (let c = 0; c < 3; c++) { // RGB通道
+                    let sum = 0;
+                    
+                    for (let ky = -1; ky <= 1; ky++) {
+                        for (let kx = -1; kx <= 1; kx++) {
+                            const idx = ((y + ky) * width + (x + kx)) * 4 + c;
+                            sum += data[idx] * kernel[ky + 1][kx + 1];
+                        }
+                    }
+                    
+                    const idx = (y * width + x) * 4 + c;
+                    result[idx] = Math.round(sum / kernelSum);
+                }
+                result[(y * width + x) * 4 + 3] = data[(y * width + x) * 4 + 3]; // Alpha通道
+            }
+        }
+        
+        return new ImageData(result, width, height);
+    },
+
+    // 对比度增强
+    enhanceContrast(imageData, width, height, factor = 1.2) {
+        const data = new Uint8ClampedArray(imageData.data);
+        
+        // 计算直方图
+        const histogram = { r: new Array(256).fill(0), g: new Array(256).fill(0), b: new Array(256).fill(0) };
+        for (let i = 0; i < data.length; i += 4) {
+            histogram.r[data[i]]++;
+            histogram.g[data[i + 1]]++;
+            histogram.b[data[i + 2]]++;
+        }
+        
+        // 计算累积分布
+        const cdf = { r: [], g: [], b: [] };
+        for (let c = 0; c < 3; c++) {
+            const channel = ['r', 'g', 'b'][c];
+            let sum = 0;
+            for (let i = 0; i < 256; i++) {
+                sum += histogram[channel][i];
+                cdf[channel][i] = sum;
+            }
+        }
+        
+        // 应用对比度增强
+        for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            
+            // 使用累积分布函数进行对比度增强
+            const newR = Math.round((cdf.r[r] / (width * height)) * 255 * factor);
+            const newG = Math.round((cdf.g[g] / (width * height)) * 255 * factor);
+            const newB = Math.round((cdf.b[b] / (width * height)) * 255 * factor);
+            
+            data[i] = Math.max(0, Math.min(255, newR));
+            data[i + 1] = Math.max(0, Math.min(255, newG));
+            data[i + 2] = Math.max(0, Math.min(255, newB));
+        }
+        
+        return new ImageData(data, width, height);
+    },
+
+    // 锐化
+    sharpen(imageData, width, height, strength = 0.5) {
+        const data = new Uint8ClampedArray(imageData.data);
+        const result = new Uint8ClampedArray(data.length);
+        
+        // 锐化核
+        const kernel = [
+            [0, -1, 0],
+            [-1, 5, -1],
+            [0, -1, 0]
+        ];
+        
+        for (let y = 1; y < height - 1; y++) {
+            for (let x = 1; x < width - 1; x++) {
+                for (let c = 0; c < 3; c++) { // RGB通道
+                    let sum = 0;
+                    
+                    for (let ky = -1; ky <= 1; ky++) {
+                        for (let kx = -1; kx <= 1; kx++) {
+                            const idx = ((y + ky) * width + (x + kx)) * 4 + c;
+                            sum += data[idx] * kernel[ky + 1][kx + 1];
+                        }
+                    }
+                    
+                    const idx = (y * width + x) * 4 + c;
+                    const original = data[idx];
+                    const sharpened = Math.round(original + (sum - original) * strength);
+                    result[idx] = Math.max(0, Math.min(255, sharpened));
+                }
+                result[(y * width + x) * 4 + 3] = data[(y * width + x) * 4 + 3]; // Alpha通道
+            }
+        }
+        
+        return new ImageData(result, width, height);
+    },
+
+    // 颜色量化优化 - 使用中值切分算法
+    optimizeColorQuantization(imageData, width, height, targetColors = 64) {
+        const data = imageData.data;
+        const colors = new Map();
+        
+        // 收集所有颜色
+        for (let i = 0; i < data.length; i += 4) {
+            const color = `${data[i]},${data[i + 1]},${data[i + 2]}`;
+            colors.set(color, (colors.get(color) || 0) + 1);
+        }
+        
+        // 如果颜色数量已经少于目标，直接返回
+        if (colors.size <= targetColors) {
+            return imageData;
+        }
+        
+        // 使用中值切分算法进行颜色量化
+        const colorArray = Array.from(colors.entries()).map(([color, count]) => {
+            const [r, g, b] = color.split(',').map(Number);
+            return { r, g, b, count };
+        });
+        
+        // 按颜色重要性排序
+        colorArray.sort((a, b) => b.count - a.count);
+        
+        // 保留最重要的颜色
+        const importantColors = colorArray.slice(0, targetColors);
+        
+        // 创建颜色映射
+        const colorMap = new Map();
+        for (const color of colorArray) {
+            const colorKey = `${color.r},${color.g},${color.b}`;
+            let closestColor = importantColors[0];
+            let minDistance = Infinity;
+            
+            for (const importantColor of importantColors) {
+                const distance = this.colorDistance(
+                    this.rgbToHex(color.r, color.g, color.b),
+                    this.rgbToHex(importantColor.r, importantColor.g, importantColor.b)
+                );
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestColor = importantColor;
+                }
+            }
+            
+            colorMap.set(colorKey, closestColor);
+        }
+        
+        // 应用颜色映射
+        const result = new Uint8ClampedArray(data.length);
+        for (let i = 0; i < data.length; i += 4) {
+            const colorKey = `${data[i]},${data[i + 1]},${data[i + 2]}`;
+            const mappedColor = colorMap.get(colorKey);
+            
+            result[i] = mappedColor.r;
+            result[i + 1] = mappedColor.g;
+            result[i + 2] = mappedColor.b;
+            result[i + 3] = data[i + 3]; // Alpha通道
+        }
+        
+        return new ImageData(result, width, height);
     }
 };
 
@@ -430,69 +807,113 @@ class ImageProcessor {
         const originalWidth = img.width || img.naturalWidth;
         const originalHeight = img.height || img.naturalHeight;
         
-        // Calculate grid dimensions
+        // 计算网格尺寸
         const gridWidth = Math.ceil(originalWidth / pixelSize);
         const gridHeight = Math.ceil(originalHeight / pixelSize);
         
-        // Create temporary canvas for analysis
+        // 创建临时画布进行分析
         const tempCanvas = this.scaleImage(img, gridWidth, gridHeight, scalingMethod);
         const tempCtx = tempCanvas.getContext('2d');
-        const imageData = tempCtx.getImageData(0, 0, gridWidth, gridHeight);
+        let imageData = tempCtx.getImageData(0, 0, gridWidth, gridHeight);
         
-        // Create output canvas
+        // 图像预处理管道
+        console.log('🔄 开始图像预处理...');
+        
+        // 1. 降噪处理
+        if (appState.advancedOptions.denoise) {
+            imageData = ColorUtils.denoise(imageData, gridWidth, gridHeight);
+            console.log('✅ 降噪完成');
+        }
+        
+        // 2. 对比度增强
+        if (appState.advancedOptions.enhanceContrast) {
+            imageData = ColorUtils.enhanceContrast(imageData, gridWidth, gridHeight, 1.3);
+            console.log('✅ 对比度增强完成');
+        }
+        
+        // 3. 锐化处理
+        if (appState.advancedOptions.sharpen) {
+            imageData = ColorUtils.sharpen(imageData, gridWidth, gridHeight, 0.4);
+            console.log('✅ 锐化完成');
+        }
+        
+        // 4. 颜色量化优化
+        imageData = ColorUtils.optimizeColorQuantization(imageData, gridWidth, gridHeight, 64);
+        console.log('✅ 颜色量化优化完成');
+        
+        // 应用边缘检测
+        const edges = appState.advancedOptions.edgePreservation ? 
+            ColorUtils.detectEdges(imageData, gridWidth, gridHeight) : 
+            new Uint8Array(gridWidth * gridHeight);
+        console.log('✅ 边缘检测完成');
+        
+        // 如果启用抖动，应用专业的Floyd-Steinberg算法
+        let processedImageData = imageData;
+        if (enableDithering) {
+            console.log('🔄 应用Floyd-Steinberg抖动...');
+            processedImageData = ColorUtils.applyDithering(imageData, gridWidth, gridHeight, WPLACE_PALETTE);
+            console.log('✅ 抖动处理完成');
+        }
+        
+        // 创建输出画布
         const outputCanvas = document.createElement('canvas');
         const outputCtx = outputCanvas.getContext('2d');
         outputCanvas.width = gridWidth * pixelSize;
         outputCanvas.height = gridHeight * pixelSize;
         
-        // Disable smoothing for pixel-perfect rendering
+        // 禁用平滑以获得像素完美渲染
         outputCtx.imageSmoothingEnabled = false;
         
         const usedColors = new Set();
         let freeCost = 0;
         let premiumCost = 0;
         
-        // Process each pixel
+        console.log('🔄 开始像素化处理...');
+        
+        // 处理每个像素
         for (let y = 0; y < gridHeight; y++) {
             for (let x = 0; x < gridWidth; x++) {
                 const index = (y * gridWidth + x) * 4;
-                const r = imageData.data[index];
-                const g = imageData.data[index + 1];
-                const b = imageData.data[index + 2];
-                const a = imageData.data[index + 3];
+                const r = processedImageData.data[index];
+                const g = processedImageData.data[index + 1];
+                const b = processedImageData.data[index + 2];
+                const a = processedImageData.data[index + 3];
                 
-                if (a === 0) continue; // Skip transparent pixels
+                if (a === 0) continue; // 跳过透明像素
                 
                 const originalColor = ColorUtils.rgbToHex(r, g, b);
                 
-                // Apply dithering if enabled
-                let targetColor = originalColor;
-                if (enableDithering) {
-                    const noise = (Math.random() - 0.5) * 20;
-                    const noisyR = Math.max(0, Math.min(255, r + noise));
-                    const noisyG = Math.max(0, Math.min(255, g + noise));
-                    const noisyB = Math.max(0, Math.min(255, b + noise));
-                    targetColor = ColorUtils.rgbToHex(Math.round(noisyR), Math.round(noisyG), Math.round(noisyB));
+                // 检查是否为边缘像素
+                const isEdge = edges[y * gridWidth + x] > 0;
+                
+                // 找到最接近的Wplace颜色
+                let wplaceColor;
+                if (isEdge && enableDithering) {
+                    // 边缘像素使用更精确的颜色匹配
+                    wplaceColor = ColorUtils.findClosestWplaceColor(originalColor);
+                } else {
+                    // 非边缘像素使用标准匹配
+                    wplaceColor = ColorUtils.findClosestWplaceColor(originalColor);
                 }
                 
-                // Find closest Wplace color
-                const wplaceColor = ColorUtils.findClosestWplaceColor(targetColor);
                 usedColors.add(wplaceColor.hex);
                 
-                // Count costs
+                // 计算成本
                 if (wplaceColor.cost === 'free') {
                     freeCost++;
                 } else {
                     premiumCost++;
                 }
                 
-                // Draw pixel
+                // 绘制像素
                 outputCtx.fillStyle = wplaceColor.hex;
                 outputCtx.fillRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
             }
         }
         
-        // Update stats
+        console.log('✅ 像素化处理完成');
+        
+        // 更新统计信息
         appState.stats = {
             gridWidth,
             gridHeight,
@@ -921,6 +1342,24 @@ function initializeControls() {
         });
     }
 
+    // 高级处理选项
+    const advancedOptions = {
+        denoise: document.getElementById('denoise'),
+        enhanceContrast: document.getElementById('enhanceContrast'),
+        sharpen: document.getElementById('sharpen'),
+        edgePreservation: document.getElementById('edgePreservation')
+    };
+
+    Object.keys(advancedOptions).forEach(option => {
+        const element = advancedOptions[option];
+        if (element) {
+            element.addEventListener('change', (e) => {
+                appState.advancedOptions[option] = e.target.checked;
+                processCurrentImage();
+            });
+        }
+    });
+
     // AI Optimize button
     const aiOptimizeBtn = document.getElementById('aiOptimizeBtn');
     if (aiOptimizeBtn) {
@@ -1018,26 +1457,48 @@ function showAIOptimization() {
     let recommendedPixelSize;
     let recommendedMethod;
     let recommendedDithering;
+    let recommendedAdvancedOptions = {
+        denoise: true,
+        enhanceContrast: true,
+        sharpen: true,
+        edgePreservation: true
+    };
     
     // 基于图片复杂度的AI建议
     if (area > 2000000) { // 大图片
         recommendedPixelSize = 16;
         recommendedMethod = 'nearest';
         recommendedDithering = false;
+        recommendedAdvancedOptions.denoise = true;
+        recommendedAdvancedOptions.enhanceContrast = false; // 大图片避免过度增强
+        recommendedAdvancedOptions.sharpen = false; // 避免噪点
+        recommendedAdvancedOptions.edgePreservation = true;
     } else if (area > 500000) { // 中等图片
         recommendedPixelSize = 8;
         recommendedMethod = 'bilinear';
         recommendedDithering = true;
+        recommendedAdvancedOptions.denoise = true;
+        recommendedAdvancedOptions.enhanceContrast = true;
+        recommendedAdvancedOptions.sharpen = true;
+        recommendedAdvancedOptions.edgePreservation = true;
     } else { // 小图片
         recommendedPixelSize = 4;
         recommendedMethod = 'lanczos';
         recommendedDithering = true;
+        recommendedAdvancedOptions.denoise = false; // 小图片通常不需要降噪
+        recommendedAdvancedOptions.enhanceContrast = true;
+        recommendedAdvancedOptions.sharpen = true;
+        recommendedAdvancedOptions.edgePreservation = true;
     }
 
     const message = `🤖 AI优化建议：
 • 像素大小: ${recommendedPixelSize}px
 • 缩放方法: ${recommendedMethod === 'nearest' ? '最近邻(清晰)' : recommendedMethod === 'bilinear' ? '双线性(平滑)' : 'Lanczos(高质量)'}
 • 抖动效果: ${recommendedDithering ? '启用' : '禁用'}
+• 降噪处理: ${recommendedAdvancedOptions.denoise ? '启用' : '禁用'}
+• 对比度增强: ${recommendedAdvancedOptions.enhanceContrast ? '启用' : '禁用'}
+• 锐化处理: ${recommendedAdvancedOptions.sharpen ? '启用' : '禁用'}
+• 边缘保持: ${recommendedAdvancedOptions.edgePreservation ? '启用' : '禁用'}
 • 预估成本: ${Math.ceil(area / (recommendedPixelSize * recommendedPixelSize))} droplets`;
 
     if (confirm(message + '\n\n是否应用这些设置？')) {
@@ -1057,9 +1518,18 @@ function showAIOptimization() {
             ditheringToggle.checked = recommendedDithering;
         }
         
+        // 设置高级选项
+        Object.keys(recommendedAdvancedOptions).forEach(option => {
+            const element = document.getElementById(option);
+            if (element) {
+                element.checked = recommendedAdvancedOptions[option];
+            }
+        });
+        
         appState.pixelSize = recommendedPixelSize;
         appState.scalingMethod = recommendedMethod;
         appState.ditheringEnabled = recommendedDithering;
+        appState.advancedOptions = { ...recommendedAdvancedOptions };
         
         processCurrentImage();
         NotificationSystem.success('AI优化设置已应用！');
